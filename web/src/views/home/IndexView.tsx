@@ -3,7 +3,6 @@ import {
   DockerOutlined,
   DownOutlined,
   GlobalOutlined,
-  HeartOutlined,
   ProjectOutlined,
   ScheduleOutlined,
 } from '@ant-design/icons'
@@ -204,9 +203,6 @@ function Actions({ onRestarted }: { onRestarted: () => void }) {
           {$gettext('Restart')}
         </Button>
       </Dropdown>
-      <Button icon={<HeartOutlined />} onClick={() => window.open('https://afdian.com/a/tnborg')}>
-        {$gettext('Sponsor Support')}
-      </Button>
     </Flex>
   )
 }

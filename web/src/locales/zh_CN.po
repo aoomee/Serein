@@ -174,49 +174,14 @@ msgstr "证书"
 msgid "Private Key"
 msgstr "私钥"
 
-#: src/components/common/AppFooter.tsx:29
-#: src/views/home/IndexView.tsx:132
+#: src/components/common/AppFooter.tsx:8
+#: src/views/home/IndexView.tsx:131
 msgid "AcePanel"
 msgstr "AcePanel"
 
-#: src/components/common/AppFooter.tsx:30
+#: src/components/common/AppFooter.tsx:8
 msgid "All Rights Reserved."
 msgstr "版权所有"
-
-#: src/components/common/AppFooter.tsx:34
-msgid "QQ Group"
-msgstr "QQ 群"
-
-#: src/components/common/AppFooter.tsx:37
-#: src/locales/menu.ts:23
-#: src/views/app/TemplateView.tsx:123
-#: src/views/app/TemplateView.tsx:124
-#: src/views/apps/fail2ban/AddJailModal.tsx:100
-#: src/views/apps/fail2ban/AddJailModal.tsx:136
-#: src/views/backup/IndexView.tsx:17
-#: src/views/backup/TargetField.tsx:16
-#: src/views/cert/CertModal.tsx:136
-#: src/views/cert/DeployModal.tsx:69
-#: src/views/home/IndexView.tsx:221
-#: src/views/log/OperationLog.tsx:11
-#: src/views/monitor/metrics.ts:83
-#: src/views/project/ProxyModal.tsx:243
-#: src/views/task/TypeFields.tsx:130
-#: src/views/task/TypeFields.tsx:142
-#: src/views/task/TypeFields.tsx:178
-#: src/views/task/TypeFields.tsx:185
-#: src/views/toolbox/migration/resources.ts:23
-#: src/views/website/IndexView.tsx:22
-msgid "Website"
-msgstr "网站"
-
-#: src/components/common/AppFooter.tsx:39
-msgid "Community"
-msgstr "社区"
-
-#: src/components/common/AppFooter.tsx:41
-msgid "Sponsor"
-msgstr "赞助"
 
 #: src/components/common/AppProvider.tsx:41
 #: src/utils/rules.ts:11
@@ -578,7 +543,7 @@ msgstr "负载状态"
 
 #: src/components/common/PasswordInput.tsx:38
 #: src/components/common/PasswordInput.tsx:39
-#: src/components/common/RealtimeLog.tsx:325
+#: src/components/common/RealtimeLog.tsx:320
 #: src/components/common/SqlDetail.tsx:29
 #: src/views/cert/ViewModal.tsx:58
 #: src/views/database/PasswordCell.tsx:43
@@ -744,7 +709,7 @@ msgstr "文件夹"
 
 #: src/components/common/PathSelector.tsx:179
 #: src/views/backup/CreateModal.tsx:66
-#: src/views/cert/AccountModal.tsx:105
+#: src/views/cert/AccountModal.tsx:98
 #: src/views/cert/CertModal.tsx:156
 #: src/views/cert/DnsModal.tsx:103
 #: src/views/container/ComposeFormModal.tsx:114
@@ -887,7 +852,7 @@ msgid "No logs available"
 msgstr "暂无日志数据"
 
 #: src/components/common/realtime-log/LogSearch.tsx:62
-#: src/components/common/RealtimeLog.tsx:318
+#: src/components/common/RealtimeLog.tsx:313
 #: src/components/file-editor/EditorToolbar.tsx:150
 #: src/components/file-editor/EditorToolbar.tsx:237
 #: src/components/file-editor/FileTree.tsx:318
@@ -922,7 +887,7 @@ msgid "Connection failed, retrying..."
 msgstr "连接失败，正在重试..."
 
 #: src/components/common/RealtimeLog.tsx:138
-#: src/components/common/RealtimeLog.tsx:203
+#: src/components/common/RealtimeLog.tsx:198
 msgid "Log output has ended"
 msgstr "日志输出已结束"
 
@@ -937,16 +902,12 @@ msgstr "没有更多日志"
 msgid "WebSocket connection failed"
 msgstr "WebSocket 连接失败"
 
-#: src/components/common/RealtimeLog.tsx:172
-msgid "If logs cannot be loaded, please disable ad blockers!"
-msgstr "如果无法加载日志，请禁用广告拦截器！"
-
-#: src/components/common/RealtimeLog.tsx:181
+#: src/components/common/RealtimeLog.tsx:176
 #: src/views/apps/stalwart/QueueView.tsx:104
 msgid "Retry Now"
 msgstr "立即重试"
 
-#: src/components/common/RealtimeLog.tsx:205
+#: src/components/common/RealtimeLog.tsx:200
 #: src/components/file-editor/EditorToolbar.tsx:167
 #: src/components/file-editor/EditorToolbar.tsx:222
 #: src/components/file-editor/EditorToolbar.tsx:226
@@ -962,20 +923,20 @@ msgstr "立即重试"
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/components/common/RealtimeLog.tsx:225
+#: src/components/common/RealtimeLog.tsx:220
 msgid "Jump to Top"
 msgstr "跳转到顶部"
 
-#: src/components/common/RealtimeLog.tsx:235
+#: src/components/common/RealtimeLog.tsx:230
 msgid "%{ count } new line"
 msgid_plural "%{ count } new lines"
 msgstr[0] "%{ count } 行新日志"
 
-#: src/components/common/RealtimeLog.tsx:236
+#: src/components/common/RealtimeLog.tsx:231
 msgid "Jump to Bottom"
 msgstr "跳转到底部"
 
-#: src/components/common/RealtimeLog.tsx:332
+#: src/components/common/RealtimeLog.tsx:327
 #: src/components/file-editor/FileTree.tsx:372
 #: src/views/backup/ListView.tsx:136
 #: src/views/file/DownloadModal.tsx:74
@@ -986,18 +947,18 @@ msgstr "跳转到底部"
 msgid "Download"
 msgstr "下载"
 
-#: src/components/common/RealtimeLog.tsx:341
+#: src/components/common/RealtimeLog.tsx:336
 #: src/views/apps/supervisor/ProcessesView.tsx:197
 msgid "Are you sure you want to clear the log?"
 msgstr "您确定要清除日志吗？"
 
-#: src/components/common/RealtimeLog.tsx:350
+#: src/components/common/RealtimeLog.tsx:345
 #: src/views/apps/supervisor/ProcessesView.tsx:193
 #: src/views/apps/supervisor/ProcessesView.tsx:196
 msgid "Clear Log"
 msgstr "清除日志"
 
-#: src/components/common/RealtimeLog.tsx:352
+#: src/components/common/RealtimeLog.tsx:347
 #: src/views/apps/supervisor/ProcessesView.tsx:198
 #: src/views/database/RedisDataView.tsx:210
 #: src/views/file/UploadTable.tsx:330
@@ -1008,12 +969,12 @@ msgstr "清除日志"
 msgid "Clear"
 msgstr "清除"
 
-#: src/components/common/RealtimeLog.tsx:362
+#: src/components/common/RealtimeLog.tsx:357
 #: src/components/file-editor/EditorSettingsModal.tsx:41
 msgid "Word Wrap"
 msgstr "自动换行"
 
-#: src/components/common/RealtimeLog.tsx:364
+#: src/components/common/RealtimeLog.tsx:359
 #: src/components/file-editor/EditorSettingsModal.tsx:35
 #: src/views/ssh/IndexView.tsx:216
 #: src/views/ssh/IndexView.tsx:230
@@ -1021,17 +982,17 @@ msgstr "自动换行"
 msgid "Font Size"
 msgstr "字体大小"
 
-#: src/components/common/RealtimeLog.tsx:377
+#: src/components/common/RealtimeLog.tsx:372
 #: src/components/file-editor/EditorSettingsModal.tsx:62
 msgid "Display"
 msgstr "显示"
 
-#: src/components/common/RealtimeLog.tsx:381
+#: src/components/common/RealtimeLog.tsx:376
 #: src/views/ssh/IndexView.tsx:237
 msgid "Exit Fullscreen"
 msgstr "退出全屏"
 
-#: src/components/common/RealtimeLog.tsx:381
+#: src/components/common/RealtimeLog.tsx:376
 #: src/views/ssh/IndexView.tsx:237
 msgid "Fullscreen"
 msgstr "全屏"
@@ -1191,8 +1152,8 @@ msgstr "启动"
 #: src/views/apps/supervisor/ProcessesView.tsx:174
 #: src/views/apps/supervisor/ProcessesView.tsx:179
 #: src/views/container/containerActions.ts:26
-#: src/views/home/IndexView.tsx:173
-#: src/views/home/IndexView.tsx:204
+#: src/views/home/IndexView.tsx:172
+#: src/views/home/IndexView.tsx:203
 #: src/views/project/ListView.tsx:328
 msgid "Restart"
 msgstr "重启"
@@ -2231,7 +2192,7 @@ msgstr "备份"
 
 #: src/locales/menu.ts:9
 #: src/views/container/create/PortFields.tsx:74
-#: src/views/home/IndexView.tsx:230
+#: src/views/home/IndexView.tsx:227
 #: src/views/log/OperationLog.tsx:21
 #: src/views/task/TypeFields.tsx:179
 #: src/views/task/TypeFields.tsx:205
@@ -2249,7 +2210,7 @@ msgstr "容器"
 #: src/views/apps/redis/RedisPerformanceView.tsx:163
 #: src/views/backup/TargetField.tsx:27
 #: src/views/database/RedisDataView.tsx:204
-#: src/views/home/IndexView.tsx:223
+#: src/views/home/IndexView.tsx:220
 #: src/views/log/OperationLog.tsx:12
 #: src/views/task/TypeFields.tsx:149
 #: src/views/toolbox/migration/resources.ts:24
@@ -2282,7 +2243,7 @@ msgid "Monitoring"
 msgstr "监控"
 
 #: src/locales/menu.ts:17
-#: src/views/home/IndexView.tsx:228
+#: src/views/home/IndexView.tsx:225
 #: src/views/log/OperationLog.tsx:15
 #: src/views/toolbox/migration/resources.ts:26
 msgid "Project"
@@ -2310,11 +2271,33 @@ msgstr "工具箱"
 #: src/views/app/ItemTable.tsx:111
 #: src/views/environment/php/ComposerTab.tsx:54
 #: src/views/firewall/SubscriptionView.tsx:132
-#: src/views/home/IndexView.tsx:185
-#: src/views/home/update/UpdateView.tsx:123
+#: src/views/home/IndexView.tsx:184
+#: src/views/home/update/UpdateView.tsx:125
 #: src/views/setting/SettingBase.tsx:68
 msgid "Update"
 msgstr "更新"
+
+#: src/locales/menu.ts:23
+#: src/views/app/TemplateView.tsx:123
+#: src/views/app/TemplateView.tsx:124
+#: src/views/apps/fail2ban/AddJailModal.tsx:100
+#: src/views/apps/fail2ban/AddJailModal.tsx:136
+#: src/views/backup/IndexView.tsx:17
+#: src/views/backup/TargetField.tsx:16
+#: src/views/cert/CertModal.tsx:136
+#: src/views/cert/DeployModal.tsx:69
+#: src/views/home/IndexView.tsx:218
+#: src/views/log/OperationLog.tsx:11
+#: src/views/monitor/metrics.ts:83
+#: src/views/project/ProxyModal.tsx:243
+#: src/views/task/TypeFields.tsx:130
+#: src/views/task/TypeFields.tsx:142
+#: src/views/task/TypeFields.tsx:178
+#: src/views/task/TypeFields.tsx:185
+#: src/views/toolbox/migration/resources.ts:23
+#: src/views/website/IndexView.tsx:22
+msgid "Website"
+msgstr "网站"
 
 #: src/locales/menu.ts:24
 msgid "Fail2ban Manager"
@@ -3067,102 +3050,98 @@ msgid "Registry Configuration"
 msgstr "注册表配置"
 
 #: src/views/apps/docker/DockerConfigTuneView.tsx:103
-msgid "China - Millisecond"
-msgstr "中国 - 毫秒"
-
-#: src/views/apps/docker/DockerConfigTuneView.tsx:104
 msgid "China - DaoCloud"
 msgstr "中国 - DaoCloud"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:107
+#: src/views/apps/docker/DockerConfigTuneView.tsx:106
 msgid "China - Tencent (Internal only)"
 msgstr "中国 - 腾讯（仅内网）"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:114
+#: src/views/apps/docker/DockerConfigTuneView.tsx:113
 #: src/views/firewall/SubscriptionModal.tsx:159
 #: src/views/website/edit/RewriteTab.tsx:61
 msgid "Presets"
 msgstr "预设"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:121
+#: src/views/apps/docker/DockerConfigTuneView.tsx:120
 msgid "Registry Mirrors"
 msgstr "注册表镜像"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:123
+#: src/views/apps/docker/DockerConfigTuneView.tsx:122
 msgid "Configure registry mirrors to speed up image downloads. Domestic users can configure domestic mirrors."
 msgstr "配置注册表镜像以加快镜像下载。国内用户可以配置国内镜像。"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:128
+#: src/views/apps/docker/DockerConfigTuneView.tsx:127
 msgid "Enter mirror address, e.g., https://registry.example.com"
 msgstr "输入镜像地址，例如 https://registry.example.com"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:133
+#: src/views/apps/docker/DockerConfigTuneView.tsx:132
 msgid "Insecure Registries"
 msgstr "不安全的注册表"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:135
+#: src/views/apps/docker/DockerConfigTuneView.tsx:134
 msgid "Insecure registries allow Docker to communicate with registries using HTTP or self-signed certificates. Use with caution."
 msgstr "不安全的注册表允许 Docker 使用 HTTP 或自签名证书与注册表进行通信。请谨慎使用。"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:139
+#: src/views/apps/docker/DockerConfigTuneView.tsx:138
 msgid "e.g., 192.168.1.100:5000"
 msgstr "例如 192.168.1.100:5000"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:148
+#: src/views/apps/docker/DockerConfigTuneView.tsx:147
 msgid "Log Configuration"
 msgstr "日志配置"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:149
+#: src/views/apps/docker/DockerConfigTuneView.tsx:148
 msgid "Configure log driver and rotation settings. Setting max-size and max-file can prevent log files from growing indefinitely."
 msgstr "配置日志驱动程序和轮转设置。设置 max-size 和 max-file 可以防止日志文件无限增长。"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:153
+#: src/views/apps/docker/DockerConfigTuneView.tsx:152
 msgid "Log Driver"
 msgstr "日志驱动"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:155
+#: src/views/apps/docker/DockerConfigTuneView.tsx:154
 msgid "Select log driver"
 msgstr "选择日志驱动"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:169
+#: src/views/apps/docker/DockerConfigTuneView.tsx:168
 msgid "Max Size"
 msgstr "最大大小"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:170
+#: src/views/apps/docker/DockerConfigTuneView.tsx:169
 msgid "e.g., 10m, 100m, 1g"
 msgstr "例如 10m，100m，1g"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:172
+#: src/views/apps/docker/DockerConfigTuneView.tsx:171
 msgid "Max Files"
 msgstr "最大文件数"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:173
+#: src/views/apps/docker/DockerConfigTuneView.tsx:172
 msgid "e.g., 3, 5, 10"
 msgstr "例如 3，5，10"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:181
+#: src/views/apps/docker/DockerConfigTuneView.tsx:180
 msgid "Runtime Options"
 msgstr "运行时选项"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:184
+#: src/views/apps/docker/DockerConfigTuneView.tsx:183
 msgid "Live Restore"
 msgstr "实时恢复"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:185
+#: src/views/apps/docker/DockerConfigTuneView.tsx:184
 msgid "Keep containers alive during daemon downtime"
 msgstr "在守护进程关闭期间保持容器运行"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:189
+#: src/views/apps/docker/DockerConfigTuneView.tsx:188
 msgid "Cgroup Driver"
 msgstr "Cgroup 驱动"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:191
+#: src/views/apps/docker/DockerConfigTuneView.tsx:190
 msgid "Select cgroup driver"
 msgstr "选择 cgroup 驱动"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:193
-#: src/views/apps/docker/DockerConfigTuneView.tsx:242
-#: src/views/apps/docker/DockerConfigTuneView.tsx:259
+#: src/views/apps/docker/DockerConfigTuneView.tsx:192
+#: src/views/apps/docker/DockerConfigTuneView.tsx:241
+#: src/views/apps/docker/DockerConfigTuneView.tsx:258
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:75
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:218
 #: src/views/apps/stalwart/DomainView.tsx:74
@@ -3171,12 +3150,12 @@ msgstr "选择 cgroup 驱动"
 msgid "Default"
 msgstr "默认"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:204
+#: src/views/apps/docker/DockerConfigTuneView.tsx:203
 #: src/views/container/create/OptionGroups.tsx:22
 msgid "Network Configuration"
 msgstr "网络配置"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:207
+#: src/views/apps/docker/DockerConfigTuneView.tsx:206
 #: src/views/container/NetworkView.tsx:185
 #: src/views/toolbox/network/InterfaceForm.tsx:83
 #: src/views/toolbox/network/InterfaceForm.tsx:165
@@ -3184,76 +3163,76 @@ msgstr "网络配置"
 msgid "IPv6"
 msgstr "IPv6"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:210
+#: src/views/apps/docker/DockerConfigTuneView.tsx:209
 msgid "Requires additional configuration."
 msgstr "需要额外配置。"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:212
+#: src/views/apps/docker/DockerConfigTuneView.tsx:211
 msgid "Docs"
 msgstr "文档"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:219
+#: src/views/apps/docker/DockerConfigTuneView.tsx:218
 msgid "IP Forward"
 msgstr "IP 转发"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:224
+#: src/views/apps/docker/DockerConfigTuneView.tsx:223
 msgid "Bridge IP"
 msgstr "桥接 IP"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:225
+#: src/views/apps/docker/DockerConfigTuneView.tsx:224
 msgid "Default bridge network IP range, e.g., 172.17.0.1/16"
 msgstr "默认桥接网络 IP 范围，例如：172.17.0.1/16"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:229
+#: src/views/apps/docker/DockerConfigTuneView.tsx:228
 #: src/views/container/create/NetworkFields.tsx:37
 msgid "DNS Servers"
 msgstr "DNS 服务器"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:230
+#: src/views/apps/docker/DockerConfigTuneView.tsx:229
 msgid "e.g., 8.8.8.8, 114.114.114.114"
 msgstr "例如 8.8.8.8，114.114.114.114"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:234
+#: src/views/apps/docker/DockerConfigTuneView.tsx:233
 msgid "Firewall Backend"
 msgstr "防火墙后端"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:235
+#: src/views/apps/docker/DockerConfigTuneView.tsx:234
 msgid "Configure Docker firewall backend. nftables is experimental and does not support Swarm mode."
 msgstr "配置 Docker 防火墙后端。nftables 是实验性的，不支持 Swarm 模式。"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:240
+#: src/views/apps/docker/DockerConfigTuneView.tsx:239
 msgid "Select firewall backend"
 msgstr "选择防火墙后端"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:244
+#: src/views/apps/docker/DockerConfigTuneView.tsx:243
 msgid "Experimental"
 msgstr "实验性"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:254
+#: src/views/apps/docker/DockerConfigTuneView.tsx:253
 msgid "Storage & Paths"
 msgstr "存储和路径"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:255
+#: src/views/apps/docker/DockerConfigTuneView.tsx:254
 msgid "Storage Driver"
 msgstr "存储驱动"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:257
+#: src/views/apps/docker/DockerConfigTuneView.tsx:256
 msgid "Select storage driver"
 msgstr "选择存储驱动"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:266
+#: src/views/apps/docker/DockerConfigTuneView.tsx:265
 msgid "Data Root"
 msgstr "数据根目录"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:267
+#: src/views/apps/docker/DockerConfigTuneView.tsx:266
 msgid "Docker data directory, default is /var/lib/docker"
 msgstr "Docker 数据目录，默认是 /var/lib/docker"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:271
+#: src/views/apps/docker/DockerConfigTuneView.tsx:270
 msgid "Socket/Hosts"
 msgstr "套接字/主机"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:273
+#: src/views/apps/docker/DockerConfigTuneView.tsx:272
 msgid "e.g., unix:///var/run/docker.sock, tcp://0.0.0.0:2375"
 msgstr "例如 unix:///var/run/docker.sock，tcp://0.0.0.0:2375"
 
@@ -6416,7 +6395,7 @@ msgid "Mount"
 msgstr "挂载"
 
 #: src/views/apps/stalwart/AccountView.tsx:79
-#: src/views/cert/AccountModal.tsx:98
+#: src/views/cert/AccountModal.tsx:91
 #: src/views/cert/AccountView.tsx:21
 #: src/views/setting/CreateModal.tsx:46
 #: src/views/setting/EditModal.tsx:76
@@ -7242,33 +7221,29 @@ msgstr "创建账户"
 msgid "Registering account with CA, please wait patiently"
 msgstr "正在向 CA 注册账户，请耐心等待"
 
-#: src/views/cert/AccountModal.tsx:89
+#: src/views/cert/AccountModal.tsx:87
 msgid "CA"
 msgstr "CA"
 
-#: src/views/cert/AccountModal.tsx:91
-msgid "Google is not accessible in mainland China, other CAs depend on network conditions, recommend using Let's Encrypt or LiteSSL"
-msgstr "Google 在中国大陆无法访问，其他 CA 取决于网络条件，建议使用 Let's Encrypt 或 LiteSSL"
-
-#: src/views/cert/AccountModal.tsx:99
+#: src/views/cert/AccountModal.tsx:92
 msgid "Enter email address"
 msgstr "输入电子邮件地址"
 
-#: src/views/cert/AccountModal.tsx:101
+#: src/views/cert/AccountModal.tsx:94
 #: src/views/cert/AccountView.tsx:31
 #: src/views/cert/CertModal.tsx:185
 msgid "Key Type"
 msgstr "密钥类型"
 
-#: src/views/cert/AccountModal.tsx:123
+#: src/views/cert/AccountModal.tsx:116
 msgid "Enter KID"
 msgstr "输入 KID"
 
-#: src/views/cert/AccountModal.tsx:129
+#: src/views/cert/AccountModal.tsx:122
 msgid "LiteSSL, Google and SSL.com require obtaining EAB (KID and HMAC) from their official websites first"
 msgstr "LiteSSL、Google 和 SSL.com 需要先从其官网获取 EAB（KID 和 HMAC）"
 
-#: src/views/cert/AccountModal.tsx:133
+#: src/views/cert/AccountModal.tsx:126
 msgid "Enter HMAC"
 msgstr "输入 HMAC"
 
@@ -7403,7 +7378,7 @@ msgid "No matching websites found"
 msgstr "未找到匹配的网站"
 
 #: src/views/cert/DeployModal.tsx:91
-#: src/views/home/IndexView.tsx:64
+#: src/views/home/IndexView.tsx:63
 msgid "Enable HTTPS"
 msgstr "启用 HTTPS"
 
@@ -10235,77 +10210,73 @@ msgstr "IP 段数"
 msgid "Last Update"
 msgstr "最后更新"
 
-#: src/views/home/IndexView.tsx:59
+#: src/views/home/IndexView.tsx:58
 msgid "You are accessing the panel over unencrypted HTTP. Passwords, sessions and everything you do here can be intercepted or tampered with on the network. HTTP access will be removed in an upcoming release, please enable HTTPS in the panel settings as soon as possible."
 msgstr "您正在通过未加密的 HTTP 访问面板。密码、会话以及您在此进行的所有操作都可能在网络上被截获或篡改。HTTP 访问将在后续版本中移除，请尽快在面板设置中启用 HTTPS。"
 
-#: src/views/home/IndexView.tsx:73
+#: src/views/home/IndexView.tsx:72
 msgid "Your operating system %{ os_name } has reached its end-of-life. Please consider upgrading to a supported version to ensure optimal performance and security."
 msgstr "您的操作系统 %{ os_name } 已经结束生命周期。请考虑升级到受支持的版本，以确保最佳的性能和安全性。"
 
-#: src/views/home/IndexView.tsx:83
+#: src/views/home/IndexView.tsx:82
 msgid "Your operating system %{ os_name } is not officially supported. Some features may not work as expected. Please consider using a supported operating system for the best experience."
 msgstr "您的操作系统 %{ os_name } 不受官方支持。某些功能可能无法按预期工作。请考虑使用受支持的操作系统以获得最佳体验。"
 
-#: src/views/home/IndexView.tsx:105
+#: src/views/home/IndexView.tsx:104
 msgid "Environment Information"
 msgstr "环境信息"
 
-#: src/views/home/IndexView.tsx:152
+#: src/views/home/IndexView.tsx:151
 msgid "Panel restarting..."
 msgstr "面板重启中……"
 
-#: src/views/home/IndexView.tsx:160
+#: src/views/home/IndexView.tsx:159
 msgid "Panel restarted successfully"
 msgstr "面板重启成功"
 
-#: src/views/home/IndexView.tsx:169
-#: src/views/home/IndexView.tsx:196
+#: src/views/home/IndexView.tsx:168
+#: src/views/home/IndexView.tsx:195
 msgid "Restart Server"
 msgstr "重启服务器"
 
-#: src/views/home/IndexView.tsx:170
+#: src/views/home/IndexView.tsx:169
 msgid "Are you sure you want to restart the server? This will disconnect all connections."
 msgstr "您确定要重启服务器吗？这将断开所有连接。"
 
-#: src/views/home/IndexView.tsx:177
+#: src/views/home/IndexView.tsx:176
 msgid "Server restarting..."
 msgstr "服务器重启中……"
 
-#: src/views/home/IndexView.tsx:183
+#: src/views/home/IndexView.tsx:182
 msgid "A new version is available"
 msgstr "有一个新版本可用"
 
-#: src/views/home/IndexView.tsx:193
+#: src/views/home/IndexView.tsx:192
 msgid "Restart Panel"
 msgstr "重启面板"
 
-#: src/views/home/IndexView.tsx:208
-msgid "Sponsor Support"
-msgstr "赞助支持"
-
-#: src/views/home/IndexView.tsx:236
+#: src/views/home/IndexView.tsx:233
 #: src/views/task/IndexView.tsx:15
 msgid "Scheduled Tasks"
 msgstr "计划任务"
 
-#: src/views/home/IndexView.tsx:282
+#: src/views/home/IndexView.tsx:279
 msgid "System Version"
 msgstr "系统版本"
 
-#: src/views/home/IndexView.tsx:283
+#: src/views/home/IndexView.tsx:280
 msgid "System Kernel Version"
 msgstr "系统内核版本"
 
-#: src/views/home/IndexView.tsx:284
+#: src/views/home/IndexView.tsx:281
 msgid "System Uptime"
 msgstr "系统运行时间"
 
-#: src/views/home/IndexView.tsx:286
+#: src/views/home/IndexView.tsx:283
 msgid "Panel Internal Version"
 msgstr "面板内部版本"
 
-#: src/views/home/IndexView.tsx:290
+#: src/views/home/IndexView.tsx:287
 msgid "Panel Compile Information"
 msgstr "面板编译信息"
 
@@ -10565,14 +10536,14 @@ msgid "Update Panel"
 msgstr "更新面板"
 
 #: src/views/home/update/UpdateView.tsx:122
-msgid "Are you sure you want to update the panel?"
-msgstr "您确定要更新面板吗？"
+msgid "This update will replace SereinPanel with upstream AcePanel. Continue?"
+msgstr "本次更新将用 AcePanel 原版替换清霁面板，确定继续吗？"
 
-#: src/views/home/update/UpdateView.tsx:128
+#: src/views/home/update/UpdateView.tsx:130
 msgid "Update Now"
 msgstr "立即更新"
 
-#: src/views/home/update/UpdateView.tsx:133
+#: src/views/home/update/UpdateView.tsx:135
 msgid "Check Again"
 msgstr "重新检查"
 
@@ -11792,8 +11763,8 @@ msgid "Auto Update"
 msgstr "自动更新"
 
 #: src/views/setting/SettingBase.tsx:85
-msgid "When enabled, the panel will automatically check for and install updates when they are available. It is recommended to keep this enabled to ensure you have the latest features and security patches"
-msgstr "启用后，面板将自动检查并安装可用的更新。建议保持此功能启用，以确保您拥有最新的功能和安全补丁"
+msgid "Automatic updates install upstream AcePanel releases and overwrite SereinPanel changes."
+msgstr "自动更新会安装 AcePanel 原版，覆盖清霁面板的改动。"
 
 #: src/views/setting/SettingBase.tsx:93
 msgid "Offline Mode"

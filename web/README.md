@@ -1,5 +1,3 @@
-# AcePanel
+# SereinPanel
 
-This is the frontend part of AcePanel, developed using React + Vite + Tailwind CSS + Ant Design.
-
-For more information, please visit [AcePanel](https://github.com/acepanel/panel).
+The frontend uses React, Vite, Tailwind CSS and Ant Design. See the [build instructions](../README.md#build-from-source).

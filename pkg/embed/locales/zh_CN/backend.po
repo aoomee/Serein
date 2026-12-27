@@ -129,7 +129,7 @@ msgstr "访问模式"
 msgid "AcePanel"
 msgstr "AcePanel"
 
-#: internal/bootstrap/cli.go:39
+#: internal/bootstrap/cli.go:35
 msgid "AcePanel CLI Tool"
 msgstr "AcePanel 命令行工具"
 
@@ -1296,10 +1296,6 @@ msgstr "刷盘类型"
 msgid "Force reset password"
 msgstr "强制重置密码"
 
-#: internal/bootstrap/cli.go:33
-msgid "Forum：https://tom.moe"
-msgstr "论坛：https://tom.moe"
-
 #: internal/apps/redis/app.go:376
 msgid "Fragmentation Ratio"
 msgstr "碎片率"
@@ -2098,7 +2094,7 @@ msgstr "输出"
 msgid "Output AcePanel basic information"
 msgstr "输出 AcePanel 基本信息"
 
-#: internal/bootstrap/cli.go:44
+#: internal/bootstrap/cli.go:40
 msgid "Output in JSON format (list commands only)"
 msgstr "以 JSON 格式输出（仅适用于列表命令）"
 
@@ -2388,10 +2384,6 @@ msgstr "拉取镜像 %s"
 #: internal/service/environment.go:306
 msgid "Python-%s is not installed"
 msgstr "Python-%s 未安装"
-
-#: internal/bootstrap/cli.go:34
-msgid "QQ Group：12370907"
-msgstr "QQ 群：12370907"
 
 #: internal/apps/mysql/app.go:760
 msgid "Query Cache Hit Rate"
@@ -3356,10 +3348,6 @@ msgstr "网站类型（proxy、static、php）"
 #: internal/request/attributes.go:194
 msgid "Websites"
 msgstr "网站"
-
-#: internal/bootstrap/cli.go:32
-msgid "Website：https://acepanel.net"
-msgstr "网站：https://acepanel.net"
 
 #: internal/service/cert.go:74
 msgid "West.cn"

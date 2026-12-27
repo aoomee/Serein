@@ -36,8 +36,8 @@
 ### 克隆仓库
 
 ```bash
-git clone https://github.com/acepanel/panel.git
-cd panel
+git clone https://github.com/aoomee/SereinPanel.git
+cd SereinPanel
 ```
 
 ### 后端设置

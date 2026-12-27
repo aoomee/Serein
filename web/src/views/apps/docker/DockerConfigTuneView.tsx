@@ -100,7 +100,6 @@ function RegistrySection({ onAddMirror }: { onAddMirror: (url: string) => void }
           trigger={['click']}
           menu={{
             items: [
-              { key: 'https://docker.1ms.run', label: $gettext('China - Millisecond') },
               { key: 'https://docker.m.daocloud.io', label: $gettext('China - DaoCloud') },
               {
                 key: 'https://mirror.ccs.tencentyun.com',

@@ -121,7 +121,7 @@ msgstr ""
 msgid "AcePanel"
 msgstr ""
 
-#: internal/bootstrap/cli.go:39
+#: internal/bootstrap/cli.go:35
 msgid "AcePanel CLI Tool"
 msgstr ""
 
@@ -1288,10 +1288,6 @@ msgstr ""
 msgid "Force reset password"
 msgstr ""
 
-#: internal/bootstrap/cli.go:33
-msgid "Forum：https://tom.moe"
-msgstr ""
-
 #: internal/apps/redis/app.go:376
 msgid "Fragmentation Ratio"
 msgstr ""
@@ -2090,7 +2086,7 @@ msgstr ""
 msgid "Output AcePanel basic information"
 msgstr ""
 
-#: internal/bootstrap/cli.go:44
+#: internal/bootstrap/cli.go:40
 msgid "Output in JSON format (list commands only)"
 msgstr ""
 
@@ -2379,10 +2375,6 @@ msgstr ""
 
 #: internal/service/environment.go:306
 msgid "Python-%s is not installed"
-msgstr ""
-
-#: internal/bootstrap/cli.go:34
-msgid "QQ Group：12370907"
 msgstr ""
 
 #: internal/apps/mysql/app.go:760
@@ -3347,10 +3339,6 @@ msgstr ""
 
 #: internal/request/attributes.go:194
 msgid "Websites"
-msgstr ""
-
-#: internal/bootstrap/cli.go:32
-msgid "Website：https://acepanel.net"
 msgstr ""
 
 #: internal/service/cert.go:74

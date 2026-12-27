@@ -223,7 +223,7 @@ func (s *CliService) Init(ctx context.Context, cmd *cli.Command) error {
 		{Key: biz.SettingKeyWebsiteTLSVersions, Value: `["TLSv1.2","TLSv1.3"]`},
 		{Key: biz.SettingKeyWebsiteListenIPv6, Value: "false"},
 		{Key: biz.SettingKeyOfflineMode, Value: "false"},
-		{Key: biz.SettingKeyAutoUpdate, Value: "true"},
+		{Key: biz.SettingKeyAutoUpdate, Value: "false"},
 		{Key: biz.SettingHiddenMenu, Value: "[]"},
 		{Key: biz.SettingKeyScanAware, Value: "false"},
 		{Key: biz.SettingKeyScanAwareDays, Value: "30"},

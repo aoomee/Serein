@@ -83,7 +83,7 @@ export default function SettingBase() {
           name="auto_update"
           label={$gettext('Auto Update')}
           extra={$gettext(
-            'When enabled, the panel will automatically check for and install updates when they are available. It is recommended to keep this enabled to ensure you have the latest features and security patches',
+            'Automatic updates install upstream AcePanel releases and overwrite SereinPanel changes.',
           )}
         >
           <Switch />

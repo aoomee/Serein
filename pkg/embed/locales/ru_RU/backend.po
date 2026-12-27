@@ -129,7 +129,7 @@ msgstr "Режим доступа"
 msgid "AcePanel"
 msgstr "AcePanel"
 
-#: internal/bootstrap/cli.go:39
+#: internal/bootstrap/cli.go:35
 msgid "AcePanel CLI Tool"
 msgstr "Утилита командной строки AcePanel"
 
@@ -1296,10 +1296,6 @@ msgstr "Режим сброса на диск"
 msgid "Force reset password"
 msgstr "Принудительно сбросить пароль"
 
-#: internal/bootstrap/cli.go:33
-msgid "Forum：https://tom.moe"
-msgstr "Форум: https://tom.moe"
-
 #: internal/apps/redis/app.go:376
 msgid "Fragmentation Ratio"
 msgstr "Коэффициент фрагментации"
@@ -2098,7 +2094,7 @@ msgstr "Вывод"
 msgid "Output AcePanel basic information"
 msgstr "Показать основные сведения об AcePanel"
 
-#: internal/bootstrap/cli.go:44
+#: internal/bootstrap/cli.go:40
 msgid "Output in JSON format (list commands only)"
 msgstr "Вывод в формате JSON (только для команд, выводящих списки)"
 
@@ -2388,10 +2384,6 @@ msgstr "Скачивание образа %s"
 #: internal/service/environment.go:306
 msgid "Python-%s is not installed"
 msgstr "Python-%s не установлен"
-
-#: internal/bootstrap/cli.go:34
-msgid "QQ Group：12370907"
-msgstr "Группа QQ: 12370907"
 
 #: internal/apps/mysql/app.go:760
 msgid "Query Cache Hit Rate"
@@ -3356,10 +3348,6 @@ msgstr "Тип сайта (proxy, static, php)"
 #: internal/request/attributes.go:194
 msgid "Websites"
 msgstr "Сайты"
-
-#: internal/bootstrap/cli.go:32
-msgid "Website：https://acepanel.net"
-msgstr "Сайт: https://acepanel.net"
 
 #: internal/service/cert.go:74
 msgid "West.cn"

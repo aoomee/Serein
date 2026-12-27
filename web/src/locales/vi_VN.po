@@ -174,49 +174,14 @@ msgstr "Chứng chỉ"
 msgid "Private Key"
 msgstr "Khóa riêng"
 
-#: src/components/common/AppFooter.tsx:29
-#: src/views/home/IndexView.tsx:132
+#: src/components/common/AppFooter.tsx:8
+#: src/views/home/IndexView.tsx:131
 msgid "AcePanel"
 msgstr "AcePanel"
 
-#: src/components/common/AppFooter.tsx:30
+#: src/components/common/AppFooter.tsx:8
 msgid "All Rights Reserved."
 msgstr "Bảo lưu mọi quyền."
-
-#: src/components/common/AppFooter.tsx:34
-msgid "QQ Group"
-msgstr "Nhóm QQ"
-
-#: src/components/common/AppFooter.tsx:37
-#: src/locales/menu.ts:23
-#: src/views/app/TemplateView.tsx:123
-#: src/views/app/TemplateView.tsx:124
-#: src/views/apps/fail2ban/AddJailModal.tsx:100
-#: src/views/apps/fail2ban/AddJailModal.tsx:136
-#: src/views/backup/IndexView.tsx:17
-#: src/views/backup/TargetField.tsx:16
-#: src/views/cert/CertModal.tsx:136
-#: src/views/cert/DeployModal.tsx:69
-#: src/views/home/IndexView.tsx:221
-#: src/views/log/OperationLog.tsx:11
-#: src/views/monitor/metrics.ts:83
-#: src/views/project/ProxyModal.tsx:243
-#: src/views/task/TypeFields.tsx:130
-#: src/views/task/TypeFields.tsx:142
-#: src/views/task/TypeFields.tsx:178
-#: src/views/task/TypeFields.tsx:185
-#: src/views/toolbox/migration/resources.ts:23
-#: src/views/website/IndexView.tsx:22
-msgid "Website"
-msgstr "Trang web"
-
-#: src/components/common/AppFooter.tsx:39
-msgid "Community"
-msgstr "Cộng đồng"
-
-#: src/components/common/AppFooter.tsx:41
-msgid "Sponsor"
-msgstr "Tài trợ"
 
 #: src/components/common/AppProvider.tsx:41
 #: src/utils/rules.ts:11
@@ -578,7 +543,7 @@ msgstr "Trạng thái tải"
 
 #: src/components/common/PasswordInput.tsx:38
 #: src/components/common/PasswordInput.tsx:39
-#: src/components/common/RealtimeLog.tsx:325
+#: src/components/common/RealtimeLog.tsx:320
 #: src/components/common/SqlDetail.tsx:29
 #: src/views/cert/ViewModal.tsx:58
 #: src/views/database/PasswordCell.tsx:43
@@ -744,7 +709,7 @@ msgstr "Thư mục"
 
 #: src/components/common/PathSelector.tsx:179
 #: src/views/backup/CreateModal.tsx:66
-#: src/views/cert/AccountModal.tsx:105
+#: src/views/cert/AccountModal.tsx:98
 #: src/views/cert/CertModal.tsx:156
 #: src/views/cert/DnsModal.tsx:103
 #: src/views/container/ComposeFormModal.tsx:114
@@ -887,7 +852,7 @@ msgid "No logs available"
 msgstr "Chưa có nhật ký"
 
 #: src/components/common/realtime-log/LogSearch.tsx:62
-#: src/components/common/RealtimeLog.tsx:318
+#: src/components/common/RealtimeLog.tsx:313
 #: src/components/file-editor/EditorToolbar.tsx:150
 #: src/components/file-editor/EditorToolbar.tsx:237
 #: src/components/file-editor/FileTree.tsx:318
@@ -922,7 +887,7 @@ msgid "Connection failed, retrying..."
 msgstr "Kết nối thất bại, đang thử lại..."
 
 #: src/components/common/RealtimeLog.tsx:138
-#: src/components/common/RealtimeLog.tsx:203
+#: src/components/common/RealtimeLog.tsx:198
 msgid "Log output has ended"
 msgstr "Nhật ký đã kết thúc"
 
@@ -937,16 +902,12 @@ msgstr "Không còn nhật ký nào"
 msgid "WebSocket connection failed"
 msgstr "Kết nối WebSocket thất bại"
 
-#: src/components/common/RealtimeLog.tsx:172
-msgid "If logs cannot be loaded, please disable ad blockers!"
-msgstr "Nếu không tải được nhật ký, hãy tắt trình chặn quảng cáo!"
-
-#: src/components/common/RealtimeLog.tsx:181
+#: src/components/common/RealtimeLog.tsx:176
 #: src/views/apps/stalwart/QueueView.tsx:104
 msgid "Retry Now"
 msgstr "Thử lại ngay"
 
-#: src/components/common/RealtimeLog.tsx:205
+#: src/components/common/RealtimeLog.tsx:200
 #: src/components/file-editor/EditorToolbar.tsx:167
 #: src/components/file-editor/EditorToolbar.tsx:222
 #: src/components/file-editor/EditorToolbar.tsx:226
@@ -962,20 +923,20 @@ msgstr "Thử lại ngay"
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: src/components/common/RealtimeLog.tsx:225
+#: src/components/common/RealtimeLog.tsx:220
 msgid "Jump to Top"
 msgstr "Lên đầu"
 
-#: src/components/common/RealtimeLog.tsx:235
+#: src/components/common/RealtimeLog.tsx:230
 msgid "%{ count } new line"
 msgid_plural "%{ count } new lines"
 msgstr[0] "%{ count } dòng mới"
 
-#: src/components/common/RealtimeLog.tsx:236
+#: src/components/common/RealtimeLog.tsx:231
 msgid "Jump to Bottom"
 msgstr "Xuống cuối"
 
-#: src/components/common/RealtimeLog.tsx:332
+#: src/components/common/RealtimeLog.tsx:327
 #: src/components/file-editor/FileTree.tsx:372
 #: src/views/backup/ListView.tsx:136
 #: src/views/file/DownloadModal.tsx:74
@@ -986,18 +947,18 @@ msgstr "Xuống cuối"
 msgid "Download"
 msgstr "Tải xuống"
 
-#: src/components/common/RealtimeLog.tsx:341
+#: src/components/common/RealtimeLog.tsx:336
 #: src/views/apps/supervisor/ProcessesView.tsx:197
 msgid "Are you sure you want to clear the log?"
 msgstr "Bạn có chắc chắn muốn xóa nhật ký?"
 
-#: src/components/common/RealtimeLog.tsx:350
+#: src/components/common/RealtimeLog.tsx:345
 #: src/views/apps/supervisor/ProcessesView.tsx:193
 #: src/views/apps/supervisor/ProcessesView.tsx:196
 msgid "Clear Log"
 msgstr "Xóa nhật ký"
 
-#: src/components/common/RealtimeLog.tsx:352
+#: src/components/common/RealtimeLog.tsx:347
 #: src/views/apps/supervisor/ProcessesView.tsx:198
 #: src/views/database/RedisDataView.tsx:210
 #: src/views/file/UploadTable.tsx:330
@@ -1008,12 +969,12 @@ msgstr "Xóa nhật ký"
 msgid "Clear"
 msgstr "Bỏ chọn"
 
-#: src/components/common/RealtimeLog.tsx:362
+#: src/components/common/RealtimeLog.tsx:357
 #: src/components/file-editor/EditorSettingsModal.tsx:41
 msgid "Word Wrap"
 msgstr "Tự động ngắt dòng"
 
-#: src/components/common/RealtimeLog.tsx:364
+#: src/components/common/RealtimeLog.tsx:359
 #: src/components/file-editor/EditorSettingsModal.tsx:35
 #: src/views/ssh/IndexView.tsx:216
 #: src/views/ssh/IndexView.tsx:230
@@ -1021,17 +982,17 @@ msgstr "Tự động ngắt dòng"
 msgid "Font Size"
 msgstr "Cỡ chữ"
 
-#: src/components/common/RealtimeLog.tsx:377
+#: src/components/common/RealtimeLog.tsx:372
 #: src/components/file-editor/EditorSettingsModal.tsx:62
 msgid "Display"
 msgstr "Hiển thị"
 
-#: src/components/common/RealtimeLog.tsx:381
+#: src/components/common/RealtimeLog.tsx:376
 #: src/views/ssh/IndexView.tsx:237
 msgid "Exit Fullscreen"
 msgstr "Thoát toàn màn hình"
 
-#: src/components/common/RealtimeLog.tsx:381
+#: src/components/common/RealtimeLog.tsx:376
 #: src/views/ssh/IndexView.tsx:237
 msgid "Fullscreen"
 msgstr "Toàn màn hình"
@@ -1191,8 +1152,8 @@ msgstr "Khởi động"
 #: src/views/apps/supervisor/ProcessesView.tsx:174
 #: src/views/apps/supervisor/ProcessesView.tsx:179
 #: src/views/container/containerActions.ts:26
-#: src/views/home/IndexView.tsx:173
-#: src/views/home/IndexView.tsx:204
+#: src/views/home/IndexView.tsx:172
+#: src/views/home/IndexView.tsx:203
 #: src/views/project/ListView.tsx:328
 msgid "Restart"
 msgstr "Khởi động lại"
@@ -2231,7 +2192,7 @@ msgstr "Sao lưu"
 
 #: src/locales/menu.ts:9
 #: src/views/container/create/PortFields.tsx:74
-#: src/views/home/IndexView.tsx:230
+#: src/views/home/IndexView.tsx:227
 #: src/views/log/OperationLog.tsx:21
 #: src/views/task/TypeFields.tsx:179
 #: src/views/task/TypeFields.tsx:205
@@ -2249,7 +2210,7 @@ msgstr "Container"
 #: src/views/apps/redis/RedisPerformanceView.tsx:163
 #: src/views/backup/TargetField.tsx:27
 #: src/views/database/RedisDataView.tsx:204
-#: src/views/home/IndexView.tsx:223
+#: src/views/home/IndexView.tsx:220
 #: src/views/log/OperationLog.tsx:12
 #: src/views/task/TypeFields.tsx:149
 #: src/views/toolbox/migration/resources.ts:24
@@ -2282,7 +2243,7 @@ msgid "Monitoring"
 msgstr "Giám sát"
 
 #: src/locales/menu.ts:17
-#: src/views/home/IndexView.tsx:228
+#: src/views/home/IndexView.tsx:225
 #: src/views/log/OperationLog.tsx:15
 #: src/views/toolbox/migration/resources.ts:26
 msgid "Project"
@@ -2310,11 +2271,33 @@ msgstr "Công cụ"
 #: src/views/app/ItemTable.tsx:111
 #: src/views/environment/php/ComposerTab.tsx:54
 #: src/views/firewall/SubscriptionView.tsx:132
-#: src/views/home/IndexView.tsx:185
-#: src/views/home/update/UpdateView.tsx:123
+#: src/views/home/IndexView.tsx:184
+#: src/views/home/update/UpdateView.tsx:125
 #: src/views/setting/SettingBase.tsx:68
 msgid "Update"
 msgstr "Cập nhật"
+
+#: src/locales/menu.ts:23
+#: src/views/app/TemplateView.tsx:123
+#: src/views/app/TemplateView.tsx:124
+#: src/views/apps/fail2ban/AddJailModal.tsx:100
+#: src/views/apps/fail2ban/AddJailModal.tsx:136
+#: src/views/backup/IndexView.tsx:17
+#: src/views/backup/TargetField.tsx:16
+#: src/views/cert/CertModal.tsx:136
+#: src/views/cert/DeployModal.tsx:69
+#: src/views/home/IndexView.tsx:218
+#: src/views/log/OperationLog.tsx:11
+#: src/views/monitor/metrics.ts:83
+#: src/views/project/ProxyModal.tsx:243
+#: src/views/task/TypeFields.tsx:130
+#: src/views/task/TypeFields.tsx:142
+#: src/views/task/TypeFields.tsx:178
+#: src/views/task/TypeFields.tsx:185
+#: src/views/toolbox/migration/resources.ts:23
+#: src/views/website/IndexView.tsx:22
+msgid "Website"
+msgstr "Trang web"
 
 #: src/locales/menu.ts:24
 msgid "Fail2ban Manager"
@@ -3067,102 +3050,98 @@ msgid "Registry Configuration"
 msgstr "Cấu hình registry"
 
 #: src/views/apps/docker/DockerConfigTuneView.tsx:103
-msgid "China - Millisecond"
-msgstr "Trung Quốc - Millisecond"
-
-#: src/views/apps/docker/DockerConfigTuneView.tsx:104
 msgid "China - DaoCloud"
 msgstr "Trung Quốc - DaoCloud"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:107
+#: src/views/apps/docker/DockerConfigTuneView.tsx:106
 msgid "China - Tencent (Internal only)"
 msgstr "Trung Quốc - Tencent (chỉ mạng nội bộ)"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:114
+#: src/views/apps/docker/DockerConfigTuneView.tsx:113
 #: src/views/firewall/SubscriptionModal.tsx:159
 #: src/views/website/edit/RewriteTab.tsx:61
 msgid "Presets"
 msgstr "Thiết lập sẵn"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:121
+#: src/views/apps/docker/DockerConfigTuneView.tsx:120
 msgid "Registry Mirrors"
 msgstr "Mirror registry"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:123
+#: src/views/apps/docker/DockerConfigTuneView.tsx:122
 msgid "Configure registry mirrors to speed up image downloads. Domestic users can configure domestic mirrors."
 msgstr "Cấu hình mirror registry để tăng tốc độ tải image. Người dùng tại Trung Quốc có thể cấu hình mirror trong nước."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:128
+#: src/views/apps/docker/DockerConfigTuneView.tsx:127
 msgid "Enter mirror address, e.g., https://registry.example.com"
 msgstr "Nhập địa chỉ mirror, ví dụ: https://registry.example.com"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:133
+#: src/views/apps/docker/DockerConfigTuneView.tsx:132
 msgid "Insecure Registries"
 msgstr "Registry không an toàn"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:135
+#: src/views/apps/docker/DockerConfigTuneView.tsx:134
 msgid "Insecure registries allow Docker to communicate with registries using HTTP or self-signed certificates. Use with caution."
 msgstr "Registry không an toàn cho phép Docker giao tiếp với registry qua HTTP hoặc chứng chỉ tự ký. Hãy thận trọng khi sử dụng."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:139
+#: src/views/apps/docker/DockerConfigTuneView.tsx:138
 msgid "e.g., 192.168.1.100:5000"
 msgstr "Ví dụ: 192.168.1.100:5000"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:148
+#: src/views/apps/docker/DockerConfigTuneView.tsx:147
 msgid "Log Configuration"
 msgstr "Cấu hình nhật ký"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:149
+#: src/views/apps/docker/DockerConfigTuneView.tsx:148
 msgid "Configure log driver and rotation settings. Setting max-size and max-file can prevent log files from growing indefinitely."
 msgstr "Cấu hình driver và xoay vòng nhật ký. Thiết lập max-size và max-file giúp tệp nhật ký không tăng kích thước vô hạn."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:153
+#: src/views/apps/docker/DockerConfigTuneView.tsx:152
 msgid "Log Driver"
 msgstr "Driver nhật ký"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:155
+#: src/views/apps/docker/DockerConfigTuneView.tsx:154
 msgid "Select log driver"
 msgstr "Chọn driver nhật ký"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:169
+#: src/views/apps/docker/DockerConfigTuneView.tsx:168
 msgid "Max Size"
 msgstr "Kích thước tối đa"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:170
+#: src/views/apps/docker/DockerConfigTuneView.tsx:169
 msgid "e.g., 10m, 100m, 1g"
 msgstr "Ví dụ: 10m, 100m, 1g"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:172
+#: src/views/apps/docker/DockerConfigTuneView.tsx:171
 msgid "Max Files"
 msgstr "Số tệp tối đa"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:173
+#: src/views/apps/docker/DockerConfigTuneView.tsx:172
 msgid "e.g., 3, 5, 10"
 msgstr "Ví dụ: 3, 5, 10"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:181
+#: src/views/apps/docker/DockerConfigTuneView.tsx:180
 msgid "Runtime Options"
 msgstr "Tùy chọn runtime"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:184
+#: src/views/apps/docker/DockerConfigTuneView.tsx:183
 msgid "Live Restore"
 msgstr "Live restore"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:185
+#: src/views/apps/docker/DockerConfigTuneView.tsx:184
 msgid "Keep containers alive during daemon downtime"
 msgstr "Giữ container tiếp tục chạy khi daemon ngừng hoạt động"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:189
+#: src/views/apps/docker/DockerConfigTuneView.tsx:188
 msgid "Cgroup Driver"
 msgstr "Driver cgroup"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:191
+#: src/views/apps/docker/DockerConfigTuneView.tsx:190
 msgid "Select cgroup driver"
 msgstr "Chọn driver cgroup"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:193
-#: src/views/apps/docker/DockerConfigTuneView.tsx:242
-#: src/views/apps/docker/DockerConfigTuneView.tsx:259
+#: src/views/apps/docker/DockerConfigTuneView.tsx:192
+#: src/views/apps/docker/DockerConfigTuneView.tsx:241
+#: src/views/apps/docker/DockerConfigTuneView.tsx:258
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:75
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:218
 #: src/views/apps/stalwart/DomainView.tsx:74
@@ -3171,12 +3150,12 @@ msgstr "Chọn driver cgroup"
 msgid "Default"
 msgstr "Mặc định"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:204
+#: src/views/apps/docker/DockerConfigTuneView.tsx:203
 #: src/views/container/create/OptionGroups.tsx:22
 msgid "Network Configuration"
 msgstr "Cấu hình mạng"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:207
+#: src/views/apps/docker/DockerConfigTuneView.tsx:206
 #: src/views/container/NetworkView.tsx:185
 #: src/views/toolbox/network/InterfaceForm.tsx:83
 #: src/views/toolbox/network/InterfaceForm.tsx:165
@@ -3184,76 +3163,76 @@ msgstr "Cấu hình mạng"
 msgid "IPv6"
 msgstr "IPv6"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:210
+#: src/views/apps/docker/DockerConfigTuneView.tsx:209
 msgid "Requires additional configuration."
 msgstr "Cần cấu hình thêm."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:212
+#: src/views/apps/docker/DockerConfigTuneView.tsx:211
 msgid "Docs"
 msgstr "Tài liệu"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:219
+#: src/views/apps/docker/DockerConfigTuneView.tsx:218
 msgid "IP Forward"
 msgstr "Chuyển tiếp IP"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:224
+#: src/views/apps/docker/DockerConfigTuneView.tsx:223
 msgid "Bridge IP"
 msgstr "IP bridge"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:225
+#: src/views/apps/docker/DockerConfigTuneView.tsx:224
 msgid "Default bridge network IP range, e.g., 172.17.0.1/16"
 msgstr "Dải IP của mạng bridge mặc định, ví dụ: 172.17.0.1/16"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:229
+#: src/views/apps/docker/DockerConfigTuneView.tsx:228
 #: src/views/container/create/NetworkFields.tsx:37
 msgid "DNS Servers"
 msgstr "Máy chủ DNS"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:230
+#: src/views/apps/docker/DockerConfigTuneView.tsx:229
 msgid "e.g., 8.8.8.8, 114.114.114.114"
 msgstr "Ví dụ: 8.8.8.8, 114.114.114.114"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:234
+#: src/views/apps/docker/DockerConfigTuneView.tsx:233
 msgid "Firewall Backend"
 msgstr "Backend tường lửa"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:235
+#: src/views/apps/docker/DockerConfigTuneView.tsx:234
 msgid "Configure Docker firewall backend. nftables is experimental and does not support Swarm mode."
 msgstr "Cấu hình backend tường lửa của Docker. nftables đang ở giai đoạn thử nghiệm và không hỗ trợ chế độ Swarm."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:240
+#: src/views/apps/docker/DockerConfigTuneView.tsx:239
 msgid "Select firewall backend"
 msgstr "Chọn backend tường lửa"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:244
+#: src/views/apps/docker/DockerConfigTuneView.tsx:243
 msgid "Experimental"
 msgstr "Thử nghiệm"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:254
+#: src/views/apps/docker/DockerConfigTuneView.tsx:253
 msgid "Storage & Paths"
 msgstr "Lưu trữ và đường dẫn"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:255
+#: src/views/apps/docker/DockerConfigTuneView.tsx:254
 msgid "Storage Driver"
 msgstr "Driver lưu trữ"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:257
+#: src/views/apps/docker/DockerConfigTuneView.tsx:256
 msgid "Select storage driver"
 msgstr "Chọn driver lưu trữ"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:266
+#: src/views/apps/docker/DockerConfigTuneView.tsx:265
 msgid "Data Root"
 msgstr "Thư mục gốc dữ liệu"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:267
+#: src/views/apps/docker/DockerConfigTuneView.tsx:266
 msgid "Docker data directory, default is /var/lib/docker"
 msgstr "Thư mục dữ liệu của Docker, mặc định là /var/lib/docker"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:271
+#: src/views/apps/docker/DockerConfigTuneView.tsx:270
 msgid "Socket/Hosts"
 msgstr "Socket/Host"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:273
+#: src/views/apps/docker/DockerConfigTuneView.tsx:272
 msgid "e.g., unix:///var/run/docker.sock, tcp://0.0.0.0:2375"
 msgstr "Ví dụ: unix:///var/run/docker.sock, tcp://0.0.0.0:2375"
 
@@ -6416,7 +6395,7 @@ msgid "Mount"
 msgstr "Gắn kết"
 
 #: src/views/apps/stalwart/AccountView.tsx:79
-#: src/views/cert/AccountModal.tsx:98
+#: src/views/cert/AccountModal.tsx:91
 #: src/views/cert/AccountView.tsx:21
 #: src/views/setting/CreateModal.tsx:46
 #: src/views/setting/EditModal.tsx:76
@@ -7242,33 +7221,29 @@ msgstr "Tạo tài khoản"
 msgid "Registering account with CA, please wait patiently"
 msgstr "Đang đăng ký tài khoản với CA, vui lòng chờ"
 
-#: src/views/cert/AccountModal.tsx:89
+#: src/views/cert/AccountModal.tsx:87
 msgid "CA"
 msgstr "CA"
 
-#: src/views/cert/AccountModal.tsx:91
-msgid "Google is not accessible in mainland China, other CAs depend on network conditions, recommend using Let's Encrypt or LiteSSL"
-msgstr "Không thể truy cập Google tại Trung Quốc đại lục; các CA khác tùy thuộc vào điều kiện mạng. Khuyến nghị dùng Let's Encrypt hoặc LiteSSL"
-
-#: src/views/cert/AccountModal.tsx:99
+#: src/views/cert/AccountModal.tsx:92
 msgid "Enter email address"
 msgstr "Nhập địa chỉ email"
 
-#: src/views/cert/AccountModal.tsx:101
+#: src/views/cert/AccountModal.tsx:94
 #: src/views/cert/AccountView.tsx:31
 #: src/views/cert/CertModal.tsx:185
 msgid "Key Type"
 msgstr "Loại khóa"
 
-#: src/views/cert/AccountModal.tsx:123
+#: src/views/cert/AccountModal.tsx:116
 msgid "Enter KID"
 msgstr "Nhập KID"
 
-#: src/views/cert/AccountModal.tsx:129
+#: src/views/cert/AccountModal.tsx:122
 msgid "LiteSSL, Google and SSL.com require obtaining EAB (KID and HMAC) from their official websites first"
 msgstr "Với LiteSSL, Google và SSL.com, trước tiên cần lấy EAB (KID và HMAC) trên trang web chính thức của nhà cung cấp"
 
-#: src/views/cert/AccountModal.tsx:133
+#: src/views/cert/AccountModal.tsx:126
 msgid "Enter HMAC"
 msgstr "Nhập HMAC"
 
@@ -7403,7 +7378,7 @@ msgid "No matching websites found"
 msgstr "Không tìm thấy trang web phù hợp"
 
 #: src/views/cert/DeployModal.tsx:91
-#: src/views/home/IndexView.tsx:64
+#: src/views/home/IndexView.tsx:63
 msgid "Enable HTTPS"
 msgstr "Bật HTTPS"
 
@@ -10235,77 +10210,73 @@ msgstr "Số dải IP"
 msgid "Last Update"
 msgstr "Cập nhật lần cuối"
 
-#: src/views/home/IndexView.tsx:59
+#: src/views/home/IndexView.tsx:58
 msgid "You are accessing the panel over unencrypted HTTP. Passwords, sessions and everything you do here can be intercepted or tampered with on the network. HTTP access will be removed in an upcoming release, please enable HTTPS in the panel settings as soon as possible."
 msgstr "Bạn đang truy cập bảng điều khiển qua HTTP không mã hóa. Mật khẩu, phiên đăng nhập và mọi thao tác của bạn tại đây có thể bị chặn bắt hoặc sửa đổi trên đường truyền. Truy cập qua HTTP sẽ bị loại bỏ trong một bản phát hành sắp tới, vui lòng bật HTTPS trong phần cài đặt bảng điều khiển càng sớm càng tốt."
 
-#: src/views/home/IndexView.tsx:73
+#: src/views/home/IndexView.tsx:72
 msgid "Your operating system %{ os_name } has reached its end-of-life. Please consider upgrading to a supported version to ensure optimal performance and security."
 msgstr "Hệ điều hành %{ os_name } của bạn đã hết vòng đời hỗ trợ. Hãy cân nhắc nâng cấp lên phiên bản được hỗ trợ để đảm bảo hiệu năng và bảo mật tối ưu."
 
-#: src/views/home/IndexView.tsx:83
+#: src/views/home/IndexView.tsx:82
 msgid "Your operating system %{ os_name } is not officially supported. Some features may not work as expected. Please consider using a supported operating system for the best experience."
 msgstr "Hệ điều hành %{ os_name } của bạn không được hỗ trợ chính thức. Một số tính năng có thể không hoạt động như mong đợi. Hãy cân nhắc sử dụng hệ điều hành được hỗ trợ để có trải nghiệm tốt nhất."
 
-#: src/views/home/IndexView.tsx:105
+#: src/views/home/IndexView.tsx:104
 msgid "Environment Information"
 msgstr "Thông tin môi trường"
 
-#: src/views/home/IndexView.tsx:152
+#: src/views/home/IndexView.tsx:151
 msgid "Panel restarting..."
 msgstr "Đang khởi động lại bảng điều khiển..."
 
-#: src/views/home/IndexView.tsx:160
+#: src/views/home/IndexView.tsx:159
 msgid "Panel restarted successfully"
 msgstr "Đã khởi động lại bảng điều khiển"
 
-#: src/views/home/IndexView.tsx:169
-#: src/views/home/IndexView.tsx:196
+#: src/views/home/IndexView.tsx:168
+#: src/views/home/IndexView.tsx:195
 msgid "Restart Server"
 msgstr "Khởi động lại máy chủ"
 
-#: src/views/home/IndexView.tsx:170
+#: src/views/home/IndexView.tsx:169
 msgid "Are you sure you want to restart the server? This will disconnect all connections."
 msgstr "Bạn có chắc chắn muốn khởi động lại máy chủ? Thao tác này sẽ ngắt tất cả kết nối."
 
-#: src/views/home/IndexView.tsx:177
+#: src/views/home/IndexView.tsx:176
 msgid "Server restarting..."
 msgstr "Đang khởi động lại máy chủ..."
 
-#: src/views/home/IndexView.tsx:183
+#: src/views/home/IndexView.tsx:182
 msgid "A new version is available"
 msgstr "Đã có phiên bản mới"
 
-#: src/views/home/IndexView.tsx:193
+#: src/views/home/IndexView.tsx:192
 msgid "Restart Panel"
 msgstr "Khởi động lại bảng điều khiển"
 
-#: src/views/home/IndexView.tsx:208
-msgid "Sponsor Support"
-msgstr "Tài trợ"
-
-#: src/views/home/IndexView.tsx:236
+#: src/views/home/IndexView.tsx:233
 #: src/views/task/IndexView.tsx:15
 msgid "Scheduled Tasks"
 msgstr "Tác vụ định kỳ"
 
-#: src/views/home/IndexView.tsx:282
+#: src/views/home/IndexView.tsx:279
 msgid "System Version"
 msgstr "Phiên bản hệ thống"
 
-#: src/views/home/IndexView.tsx:283
+#: src/views/home/IndexView.tsx:280
 msgid "System Kernel Version"
 msgstr "Phiên bản kernel hệ thống"
 
-#: src/views/home/IndexView.tsx:284
+#: src/views/home/IndexView.tsx:281
 msgid "System Uptime"
 msgstr "Thời gian hoạt động của hệ thống"
 
-#: src/views/home/IndexView.tsx:286
+#: src/views/home/IndexView.tsx:283
 msgid "Panel Internal Version"
 msgstr "Phiên bản nội bộ của bảng điều khiển"
 
-#: src/views/home/IndexView.tsx:290
+#: src/views/home/IndexView.tsx:287
 msgid "Panel Compile Information"
 msgstr "Thông tin biên dịch bảng điều khiển"
 
@@ -10565,14 +10536,14 @@ msgid "Update Panel"
 msgstr "Cập nhật bảng điều khiển"
 
 #: src/views/home/update/UpdateView.tsx:122
-msgid "Are you sure you want to update the panel?"
-msgstr "Bạn có chắc chắn muốn cập nhật bảng điều khiển?"
+msgid "This update will replace SereinPanel with upstream AcePanel. Continue?"
+msgstr "Bản cập nhật này sẽ thay thế SereinPanel bằng AcePanel gốc. Tiếp tục?"
 
-#: src/views/home/update/UpdateView.tsx:128
+#: src/views/home/update/UpdateView.tsx:130
 msgid "Update Now"
 msgstr "Cập nhật ngay"
 
-#: src/views/home/update/UpdateView.tsx:133
+#: src/views/home/update/UpdateView.tsx:135
 msgid "Check Again"
 msgstr "Kiểm tra lại"
 
@@ -11792,8 +11763,8 @@ msgid "Auto Update"
 msgstr "Tự động cập nhật"
 
 #: src/views/setting/SettingBase.tsx:85
-msgid "When enabled, the panel will automatically check for and install updates when they are available. It is recommended to keep this enabled to ensure you have the latest features and security patches"
-msgstr "Khi bật, bảng điều khiển sẽ tự động kiểm tra và cài đặt các bản cập nhật khi có. Nên giữ bật để luôn có các tính năng và bản vá bảo mật mới nhất"
+msgid "Automatic updates install upstream AcePanel releases and overwrite SereinPanel changes."
+msgstr "Tự động cập nhật sẽ cài đặt AcePanel gốc và ghi đè các thay đổi của SereinPanel."
 
 #: src/views/setting/SettingBase.tsx:93
 msgid "Offline Mode"

@@ -167,11 +167,6 @@ function LogErrorBar({ engine }: { engine: LogEngine }) {
       className="shrink-0 border-b border-border-default bg-error-subtle px-3 py-1.5"
     >
       <span className="text-error">{error || $gettext('WebSocket connection failed')}</span>
-      {!error && (
-        <span className="text-text-secondary">
-          {$gettext('If logs cannot be loaded, please disable ad blockers!')}
-        </span>
-      )}
       <Button
         size="small"
         className="ms-auto"

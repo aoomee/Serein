@@ -8,7 +8,7 @@
   },
   "license": "BSD-3-Clause",
   "repository": {
-    "url": "https://github.com/acepanel/panel"
+    "url": "https://github.com/aoomee/SereinPanel"
   },
   "scripts": {
     "build": "run-s gettext:compile build:all copy",

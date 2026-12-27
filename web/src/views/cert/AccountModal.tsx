@@ -84,14 +84,7 @@ function AccountForm({ editItem, onCreated, onClose }: AccountFormProps) {
       layout="vertical"
       initialValues={editItem ? fromItem(editItem) : defaultModel}
     >
-      <Form.Item
-        name="ca"
-        label={$gettext('CA')}
-        rules={[{ required: true }]}
-        extra={$gettext(
-          "Google is not accessible in mainland China, other CAs depend on network conditions, recommend using Let's Encrypt or LiteSSL",
-        )}
-      >
+      <Form.Item name="ca" label={$gettext('CA')} rules={[{ required: true }]}>
         <Select options={caProviders} />
       </Form.Item>
       <EabFields />

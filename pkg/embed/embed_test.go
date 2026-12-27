@@ -1,6 +1,7 @@
 package embed
 
 import (
+	"io/fs"
 	"testing"
 
 	"github.com/libtnb/assert/check"
@@ -33,6 +34,21 @@ func TestLocalizedPages(t *testing.T) {
 		for _, page := range []string{"index", "404"} {
 			_, err = WebsiteFS.ReadFile("website/" + page + suffix)
 			check.NoError(t, err)
+		}
+	}
+}
+
+func TestStaticPagesHaveNoExternalLinks(t *testing.T) {
+	for dir, pages := range map[string]fs.FS{"website": WebsiteFS, "error": ErrorFS} {
+		names, err := fs.Glob(pages, dir+"/*.html")
+		must.NoError(t, err)
+		for _, name := range names {
+			t.Run(name, func(t *testing.T) {
+				content, err := fs.ReadFile(pages, name)
+				must.NoError(t, err)
+				check.NotContains(t, string(content), "://")
+				check.NotContains(t, string(content), `="//`)
+			})
 		}
 	}
 }

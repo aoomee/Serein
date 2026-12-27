@@ -174,49 +174,14 @@ msgstr "Сертификат"
 msgid "Private Key"
 msgstr "Закрытый ключ"
 
-#: src/components/common/AppFooter.tsx:29
-#: src/views/home/IndexView.tsx:132
+#: src/components/common/AppFooter.tsx:8
+#: src/views/home/IndexView.tsx:131
 msgid "AcePanel"
 msgstr "AcePanel"
 
-#: src/components/common/AppFooter.tsx:30
+#: src/components/common/AppFooter.tsx:8
 msgid "All Rights Reserved."
 msgstr "Все права защищены."
-
-#: src/components/common/AppFooter.tsx:34
-msgid "QQ Group"
-msgstr "Группа QQ"
-
-#: src/components/common/AppFooter.tsx:37
-#: src/locales/menu.ts:23
-#: src/views/app/TemplateView.tsx:123
-#: src/views/app/TemplateView.tsx:124
-#: src/views/apps/fail2ban/AddJailModal.tsx:100
-#: src/views/apps/fail2ban/AddJailModal.tsx:136
-#: src/views/backup/IndexView.tsx:17
-#: src/views/backup/TargetField.tsx:16
-#: src/views/cert/CertModal.tsx:136
-#: src/views/cert/DeployModal.tsx:69
-#: src/views/home/IndexView.tsx:221
-#: src/views/log/OperationLog.tsx:11
-#: src/views/monitor/metrics.ts:83
-#: src/views/project/ProxyModal.tsx:243
-#: src/views/task/TypeFields.tsx:130
-#: src/views/task/TypeFields.tsx:142
-#: src/views/task/TypeFields.tsx:178
-#: src/views/task/TypeFields.tsx:185
-#: src/views/toolbox/migration/resources.ts:23
-#: src/views/website/IndexView.tsx:22
-msgid "Website"
-msgstr "Сайт"
-
-#: src/components/common/AppFooter.tsx:39
-msgid "Community"
-msgstr "Сообщество"
-
-#: src/components/common/AppFooter.tsx:41
-msgid "Sponsor"
-msgstr "Поддержать"
 
 #: src/components/common/AppProvider.tsx:41
 #: src/utils/rules.ts:11
@@ -578,7 +543,7 @@ msgstr "Показатели нагрузки"
 
 #: src/components/common/PasswordInput.tsx:38
 #: src/components/common/PasswordInput.tsx:39
-#: src/components/common/RealtimeLog.tsx:325
+#: src/components/common/RealtimeLog.tsx:320
 #: src/components/common/SqlDetail.tsx:29
 #: src/views/cert/ViewModal.tsx:58
 #: src/views/database/PasswordCell.tsx:43
@@ -744,7 +709,7 @@ msgstr "Папка"
 
 #: src/components/common/PathSelector.tsx:179
 #: src/views/backup/CreateModal.tsx:66
-#: src/views/cert/AccountModal.tsx:105
+#: src/views/cert/AccountModal.tsx:98
 #: src/views/cert/CertModal.tsx:156
 #: src/views/cert/DnsModal.tsx:103
 #: src/views/container/ComposeFormModal.tsx:114
@@ -887,7 +852,7 @@ msgid "No logs available"
 msgstr "Журнал пуст"
 
 #: src/components/common/realtime-log/LogSearch.tsx:62
-#: src/components/common/RealtimeLog.tsx:318
+#: src/components/common/RealtimeLog.tsx:313
 #: src/components/file-editor/EditorToolbar.tsx:150
 #: src/components/file-editor/EditorToolbar.tsx:237
 #: src/components/file-editor/FileTree.tsx:318
@@ -922,7 +887,7 @@ msgid "Connection failed, retrying..."
 msgstr "Не удалось подключиться, повторная попытка…"
 
 #: src/components/common/RealtimeLog.tsx:138
-#: src/components/common/RealtimeLog.tsx:203
+#: src/components/common/RealtimeLog.tsx:198
 msgid "Log output has ended"
 msgstr "Вывод журнала завершен"
 
@@ -937,16 +902,12 @@ msgstr "Больше записей нет"
 msgid "WebSocket connection failed"
 msgstr "Не удалось установить соединение WebSocket"
 
-#: src/components/common/RealtimeLog.tsx:172
-msgid "If logs cannot be loaded, please disable ad blockers!"
-msgstr "Если журнал не загружается, отключите блокировщик рекламы!"
-
-#: src/components/common/RealtimeLog.tsx:181
+#: src/components/common/RealtimeLog.tsx:176
 #: src/views/apps/stalwart/QueueView.tsx:104
 msgid "Retry Now"
 msgstr "Повторить сейчас"
 
-#: src/components/common/RealtimeLog.tsx:205
+#: src/components/common/RealtimeLog.tsx:200
 #: src/components/file-editor/EditorToolbar.tsx:167
 #: src/components/file-editor/EditorToolbar.tsx:222
 #: src/components/file-editor/EditorToolbar.tsx:226
@@ -962,11 +923,11 @@ msgstr "Повторить сейчас"
 msgid "Refresh"
 msgstr "Обновить"
 
-#: src/components/common/RealtimeLog.tsx:225
+#: src/components/common/RealtimeLog.tsx:220
 msgid "Jump to Top"
 msgstr "Перейти в начало"
 
-#: src/components/common/RealtimeLog.tsx:235
+#: src/components/common/RealtimeLog.tsx:230
 msgid "%{ count } new line"
 msgid_plural "%{ count } new lines"
 msgstr[0] "%{ count } новая строка"
@@ -974,11 +935,11 @@ msgstr[1] "%{ count } новые строки"
 msgstr[2] "%{ count } новых строк"
 msgstr[3] "%{ count } новой строки"
 
-#: src/components/common/RealtimeLog.tsx:236
+#: src/components/common/RealtimeLog.tsx:231
 msgid "Jump to Bottom"
 msgstr "Перейти в конец"
 
-#: src/components/common/RealtimeLog.tsx:332
+#: src/components/common/RealtimeLog.tsx:327
 #: src/components/file-editor/FileTree.tsx:372
 #: src/views/backup/ListView.tsx:136
 #: src/views/file/DownloadModal.tsx:74
@@ -989,18 +950,18 @@ msgstr "Перейти в конец"
 msgid "Download"
 msgstr "Скачать"
 
-#: src/components/common/RealtimeLog.tsx:341
+#: src/components/common/RealtimeLog.tsx:336
 #: src/views/apps/supervisor/ProcessesView.tsx:197
 msgid "Are you sure you want to clear the log?"
 msgstr "Вы действительно хотите очистить журнал?"
 
-#: src/components/common/RealtimeLog.tsx:350
+#: src/components/common/RealtimeLog.tsx:345
 #: src/views/apps/supervisor/ProcessesView.tsx:193
 #: src/views/apps/supervisor/ProcessesView.tsx:196
 msgid "Clear Log"
 msgstr "Очистить журнал"
 
-#: src/components/common/RealtimeLog.tsx:352
+#: src/components/common/RealtimeLog.tsx:347
 #: src/views/apps/supervisor/ProcessesView.tsx:198
 #: src/views/database/RedisDataView.tsx:210
 #: src/views/file/UploadTable.tsx:330
@@ -1011,12 +972,12 @@ msgstr "Очистить журнал"
 msgid "Clear"
 msgstr "Сбросить"
 
-#: src/components/common/RealtimeLog.tsx:362
+#: src/components/common/RealtimeLog.tsx:357
 #: src/components/file-editor/EditorSettingsModal.tsx:41
 msgid "Word Wrap"
 msgstr "Перенос строк"
 
-#: src/components/common/RealtimeLog.tsx:364
+#: src/components/common/RealtimeLog.tsx:359
 #: src/components/file-editor/EditorSettingsModal.tsx:35
 #: src/views/ssh/IndexView.tsx:216
 #: src/views/ssh/IndexView.tsx:230
@@ -1024,17 +985,17 @@ msgstr "Перенос строк"
 msgid "Font Size"
 msgstr "Размер шрифта"
 
-#: src/components/common/RealtimeLog.tsx:377
+#: src/components/common/RealtimeLog.tsx:372
 #: src/components/file-editor/EditorSettingsModal.tsx:62
 msgid "Display"
 msgstr "Отображение"
 
-#: src/components/common/RealtimeLog.tsx:381
+#: src/components/common/RealtimeLog.tsx:376
 #: src/views/ssh/IndexView.tsx:237
 msgid "Exit Fullscreen"
 msgstr "Выйти из полноэкранного режима"
 
-#: src/components/common/RealtimeLog.tsx:381
+#: src/components/common/RealtimeLog.tsx:376
 #: src/views/ssh/IndexView.tsx:237
 msgid "Fullscreen"
 msgstr "Во весь экран"
@@ -1194,8 +1155,8 @@ msgstr "Запустить"
 #: src/views/apps/supervisor/ProcessesView.tsx:174
 #: src/views/apps/supervisor/ProcessesView.tsx:179
 #: src/views/container/containerActions.ts:26
-#: src/views/home/IndexView.tsx:173
-#: src/views/home/IndexView.tsx:204
+#: src/views/home/IndexView.tsx:172
+#: src/views/home/IndexView.tsx:203
 #: src/views/project/ListView.tsx:328
 msgid "Restart"
 msgstr "Перезапустить"
@@ -2234,7 +2195,7 @@ msgstr "Бэкапы"
 
 #: src/locales/menu.ts:9
 #: src/views/container/create/PortFields.tsx:74
-#: src/views/home/IndexView.tsx:230
+#: src/views/home/IndexView.tsx:227
 #: src/views/log/OperationLog.tsx:21
 #: src/views/task/TypeFields.tsx:179
 #: src/views/task/TypeFields.tsx:205
@@ -2252,7 +2213,7 @@ msgstr "Контейнеры"
 #: src/views/apps/redis/RedisPerformanceView.tsx:163
 #: src/views/backup/TargetField.tsx:27
 #: src/views/database/RedisDataView.tsx:204
-#: src/views/home/IndexView.tsx:223
+#: src/views/home/IndexView.tsx:220
 #: src/views/log/OperationLog.tsx:12
 #: src/views/task/TypeFields.tsx:149
 #: src/views/toolbox/migration/resources.ts:24
@@ -2285,7 +2246,7 @@ msgid "Monitoring"
 msgstr "Мониторинг"
 
 #: src/locales/menu.ts:17
-#: src/views/home/IndexView.tsx:228
+#: src/views/home/IndexView.tsx:225
 #: src/views/log/OperationLog.tsx:15
 #: src/views/toolbox/migration/resources.ts:26
 msgid "Project"
@@ -2313,11 +2274,33 @@ msgstr "Инструменты"
 #: src/views/app/ItemTable.tsx:111
 #: src/views/environment/php/ComposerTab.tsx:54
 #: src/views/firewall/SubscriptionView.tsx:132
-#: src/views/home/IndexView.tsx:185
-#: src/views/home/update/UpdateView.tsx:123
+#: src/views/home/IndexView.tsx:184
+#: src/views/home/update/UpdateView.tsx:125
 #: src/views/setting/SettingBase.tsx:68
 msgid "Update"
 msgstr "Обновить"
+
+#: src/locales/menu.ts:23
+#: src/views/app/TemplateView.tsx:123
+#: src/views/app/TemplateView.tsx:124
+#: src/views/apps/fail2ban/AddJailModal.tsx:100
+#: src/views/apps/fail2ban/AddJailModal.tsx:136
+#: src/views/backup/IndexView.tsx:17
+#: src/views/backup/TargetField.tsx:16
+#: src/views/cert/CertModal.tsx:136
+#: src/views/cert/DeployModal.tsx:69
+#: src/views/home/IndexView.tsx:218
+#: src/views/log/OperationLog.tsx:11
+#: src/views/monitor/metrics.ts:83
+#: src/views/project/ProxyModal.tsx:243
+#: src/views/task/TypeFields.tsx:130
+#: src/views/task/TypeFields.tsx:142
+#: src/views/task/TypeFields.tsx:178
+#: src/views/task/TypeFields.tsx:185
+#: src/views/toolbox/migration/resources.ts:23
+#: src/views/website/IndexView.tsx:22
+msgid "Website"
+msgstr "Сайт"
 
 #: src/locales/menu.ts:24
 msgid "Fail2ban Manager"
@@ -3070,102 +3053,98 @@ msgid "Registry Configuration"
 msgstr "Конфигурация реестров"
 
 #: src/views/apps/docker/DockerConfigTuneView.tsx:103
-msgid "China - Millisecond"
-msgstr "Китай — Millisecond"
-
-#: src/views/apps/docker/DockerConfigTuneView.tsx:104
 msgid "China - DaoCloud"
 msgstr "Китай — DaoCloud"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:107
+#: src/views/apps/docker/DockerConfigTuneView.tsx:106
 msgid "China - Tencent (Internal only)"
 msgstr "Китай — Tencent (только внутренняя сеть)"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:114
+#: src/views/apps/docker/DockerConfigTuneView.tsx:113
 #: src/views/firewall/SubscriptionModal.tsx:159
 #: src/views/website/edit/RewriteTab.tsx:61
 msgid "Presets"
 msgstr "Предустановки"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:121
+#: src/views/apps/docker/DockerConfigTuneView.tsx:120
 msgid "Registry Mirrors"
 msgstr "Зеркала реестра"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:123
+#: src/views/apps/docker/DockerConfigTuneView.tsx:122
 msgid "Configure registry mirrors to speed up image downloads. Domestic users can configure domestic mirrors."
 msgstr "Настройте зеркала реестра, чтобы ускорить скачивание образов. Пользователи из Китая могут указать китайские зеркала."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:128
+#: src/views/apps/docker/DockerConfigTuneView.tsx:127
 msgid "Enter mirror address, e.g., https://registry.example.com"
 msgstr "Введите адрес зеркала, например https://registry.example.com"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:133
+#: src/views/apps/docker/DockerConfigTuneView.tsx:132
 msgid "Insecure Registries"
 msgstr "Небезопасные реестры"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:135
+#: src/views/apps/docker/DockerConfigTuneView.tsx:134
 msgid "Insecure registries allow Docker to communicate with registries using HTTP or self-signed certificates. Use with caution."
 msgstr "С небезопасными реестрами Docker может работать по HTTP или с самоподписанными сертификатами. Используйте с осторожностью."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:139
+#: src/views/apps/docker/DockerConfigTuneView.tsx:138
 msgid "e.g., 192.168.1.100:5000"
 msgstr "например, 192.168.1.100:5000"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:148
+#: src/views/apps/docker/DockerConfigTuneView.tsx:147
 msgid "Log Configuration"
 msgstr "Настройки журналов"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:149
+#: src/views/apps/docker/DockerConfigTuneView.tsx:148
 msgid "Configure log driver and rotation settings. Setting max-size and max-file can prevent log files from growing indefinitely."
 msgstr "Настройте драйвер журналов и ротацию. Параметры max-size и max-file не дают файлам журналов расти бесконечно."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:153
+#: src/views/apps/docker/DockerConfigTuneView.tsx:152
 msgid "Log Driver"
 msgstr "Драйвер журналов"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:155
+#: src/views/apps/docker/DockerConfigTuneView.tsx:154
 msgid "Select log driver"
 msgstr "Выберите драйвер журналов"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:169
+#: src/views/apps/docker/DockerConfigTuneView.tsx:168
 msgid "Max Size"
 msgstr "Макс. размер"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:170
+#: src/views/apps/docker/DockerConfigTuneView.tsx:169
 msgid "e.g., 10m, 100m, 1g"
 msgstr "например, 10m, 100m, 1g"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:172
+#: src/views/apps/docker/DockerConfigTuneView.tsx:171
 msgid "Max Files"
 msgstr "Макс. число файлов"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:173
+#: src/views/apps/docker/DockerConfigTuneView.tsx:172
 msgid "e.g., 3, 5, 10"
 msgstr "например, 3, 5, 10"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:181
+#: src/views/apps/docker/DockerConfigTuneView.tsx:180
 msgid "Runtime Options"
 msgstr "Параметры среды выполнения"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:184
+#: src/views/apps/docker/DockerConfigTuneView.tsx:183
 msgid "Live Restore"
 msgstr "Live Restore"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:185
+#: src/views/apps/docker/DockerConfigTuneView.tsx:184
 msgid "Keep containers alive during daemon downtime"
 msgstr "Не останавливать контейнеры, пока демон не работает"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:189
+#: src/views/apps/docker/DockerConfigTuneView.tsx:188
 msgid "Cgroup Driver"
 msgstr "Драйвер cgroup"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:191
+#: src/views/apps/docker/DockerConfigTuneView.tsx:190
 msgid "Select cgroup driver"
 msgstr "Выберите драйвер cgroup"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:193
-#: src/views/apps/docker/DockerConfigTuneView.tsx:242
-#: src/views/apps/docker/DockerConfigTuneView.tsx:259
+#: src/views/apps/docker/DockerConfigTuneView.tsx:192
+#: src/views/apps/docker/DockerConfigTuneView.tsx:241
+#: src/views/apps/docker/DockerConfigTuneView.tsx:258
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:75
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:218
 #: src/views/apps/stalwart/DomainView.tsx:74
@@ -3174,12 +3153,12 @@ msgstr "Выберите драйвер cgroup"
 msgid "Default"
 msgstr "По умолчанию"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:204
+#: src/views/apps/docker/DockerConfigTuneView.tsx:203
 #: src/views/container/create/OptionGroups.tsx:22
 msgid "Network Configuration"
 msgstr "Настройки сети"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:207
+#: src/views/apps/docker/DockerConfigTuneView.tsx:206
 #: src/views/container/NetworkView.tsx:185
 #: src/views/toolbox/network/InterfaceForm.tsx:83
 #: src/views/toolbox/network/InterfaceForm.tsx:165
@@ -3187,76 +3166,76 @@ msgstr "Настройки сети"
 msgid "IPv6"
 msgstr "IPv6"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:210
+#: src/views/apps/docker/DockerConfigTuneView.tsx:209
 msgid "Requires additional configuration."
 msgstr "Требуется дополнительная настройка."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:212
+#: src/views/apps/docker/DockerConfigTuneView.tsx:211
 msgid "Docs"
 msgstr "Документация"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:219
+#: src/views/apps/docker/DockerConfigTuneView.tsx:218
 msgid "IP Forward"
 msgstr "Пересылка IP"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:224
+#: src/views/apps/docker/DockerConfigTuneView.tsx:223
 msgid "Bridge IP"
 msgstr "IP моста"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:225
+#: src/views/apps/docker/DockerConfigTuneView.tsx:224
 msgid "Default bridge network IP range, e.g., 172.17.0.1/16"
 msgstr "Диапазон IP сети bridge по умолчанию, например 172.17.0.1/16"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:229
+#: src/views/apps/docker/DockerConfigTuneView.tsx:228
 #: src/views/container/create/NetworkFields.tsx:37
 msgid "DNS Servers"
 msgstr "DNS-серверы"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:230
+#: src/views/apps/docker/DockerConfigTuneView.tsx:229
 msgid "e.g., 8.8.8.8, 114.114.114.114"
 msgstr "например, 8.8.8.8, 114.114.114.114"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:234
+#: src/views/apps/docker/DockerConfigTuneView.tsx:233
 msgid "Firewall Backend"
 msgstr "Бэкенд брандмауэра"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:235
+#: src/views/apps/docker/DockerConfigTuneView.tsx:234
 msgid "Configure Docker firewall backend. nftables is experimental and does not support Swarm mode."
 msgstr "Настройте бэкенд брандмауэра Docker. Поддержка nftables экспериментальная и несовместима с режимом Swarm."
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:240
+#: src/views/apps/docker/DockerConfigTuneView.tsx:239
 msgid "Select firewall backend"
 msgstr "Выберите бэкенд брандмауэра"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:244
+#: src/views/apps/docker/DockerConfigTuneView.tsx:243
 msgid "Experimental"
 msgstr "Экспериментально"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:254
+#: src/views/apps/docker/DockerConfigTuneView.tsx:253
 msgid "Storage & Paths"
 msgstr "Хранилище и пути"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:255
+#: src/views/apps/docker/DockerConfigTuneView.tsx:254
 msgid "Storage Driver"
 msgstr "Драйвер хранилища"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:257
+#: src/views/apps/docker/DockerConfigTuneView.tsx:256
 msgid "Select storage driver"
 msgstr "Выберите драйвер хранилища"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:266
+#: src/views/apps/docker/DockerConfigTuneView.tsx:265
 msgid "Data Root"
 msgstr "Корневой каталог данных"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:267
+#: src/views/apps/docker/DockerConfigTuneView.tsx:266
 msgid "Docker data directory, default is /var/lib/docker"
 msgstr "Каталог данных Docker, по умолчанию /var/lib/docker"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:271
+#: src/views/apps/docker/DockerConfigTuneView.tsx:270
 msgid "Socket/Hosts"
 msgstr "Сокет/хосты"
 
-#: src/views/apps/docker/DockerConfigTuneView.tsx:273
+#: src/views/apps/docker/DockerConfigTuneView.tsx:272
 msgid "e.g., unix:///var/run/docker.sock, tcp://0.0.0.0:2375"
 msgstr "например, unix:///var/run/docker.sock, tcp://0.0.0.0:2375"
 
@@ -6419,7 +6398,7 @@ msgid "Mount"
 msgstr "Подключить"
 
 #: src/views/apps/stalwart/AccountView.tsx:79
-#: src/views/cert/AccountModal.tsx:98
+#: src/views/cert/AccountModal.tsx:91
 #: src/views/cert/AccountView.tsx:21
 #: src/views/setting/CreateModal.tsx:46
 #: src/views/setting/EditModal.tsx:76
@@ -7245,33 +7224,29 @@ msgstr "Создать учетную запись"
 msgid "Registering account with CA, please wait patiently"
 msgstr "Выполняется регистрация учетной записи в центре сертификации, подождите"
 
-#: src/views/cert/AccountModal.tsx:89
+#: src/views/cert/AccountModal.tsx:87
 msgid "CA"
 msgstr "Центр сертификации"
 
-#: src/views/cert/AccountModal.tsx:91
-msgid "Google is not accessible in mainland China, other CAs depend on network conditions, recommend using Let's Encrypt or LiteSSL"
-msgstr "Google недоступен в материковом Китае, доступность других центров сертификации зависит от сети, рекомендуется использовать Let's Encrypt или LiteSSL"
-
-#: src/views/cert/AccountModal.tsx:99
+#: src/views/cert/AccountModal.tsx:92
 msgid "Enter email address"
 msgstr "Введите email"
 
-#: src/views/cert/AccountModal.tsx:101
+#: src/views/cert/AccountModal.tsx:94
 #: src/views/cert/AccountView.tsx:31
 #: src/views/cert/CertModal.tsx:185
 msgid "Key Type"
 msgstr "Тип ключа"
 
-#: src/views/cert/AccountModal.tsx:123
+#: src/views/cert/AccountModal.tsx:116
 msgid "Enter KID"
 msgstr "Введите KID"
 
-#: src/views/cert/AccountModal.tsx:129
+#: src/views/cert/AccountModal.tsx:122
 msgid "LiteSSL, Google and SSL.com require obtaining EAB (KID and HMAC) from their official websites first"
 msgstr "Для LiteSSL, Google и SSL.com нужно сначала получить EAB (KID и HMAC) на их официальных сайтах"
 
-#: src/views/cert/AccountModal.tsx:133
+#: src/views/cert/AccountModal.tsx:126
 msgid "Enter HMAC"
 msgstr "Введите HMAC"
 
@@ -7406,7 +7381,7 @@ msgid "No matching websites found"
 msgstr "Подходящие сайты не найдены"
 
 #: src/views/cert/DeployModal.tsx:91
-#: src/views/home/IndexView.tsx:64
+#: src/views/home/IndexView.tsx:63
 msgid "Enable HTTPS"
 msgstr "Включить HTTPS"
 
@@ -10238,77 +10213,73 @@ msgstr "Диапазонов IP"
 msgid "Last Update"
 msgstr "Последнее обновление"
 
-#: src/views/home/IndexView.tsx:59
+#: src/views/home/IndexView.tsx:58
 msgid "You are accessing the panel over unencrypted HTTP. Passwords, sessions and everything you do here can be intercepted or tampered with on the network. HTTP access will be removed in an upcoming release, please enable HTTPS in the panel settings as soon as possible."
 msgstr "Вы подключены к панели по незашифрованному протоколу HTTP. Пароли, сеансы и все ваши действия здесь могут быть перехвачены или подменены в сети. Доступ по HTTP перестанет поддерживаться в одной из следующих версий, поэтому как можно скорее включите HTTPS в настройках панели."
 
-#: src/views/home/IndexView.tsx:73
+#: src/views/home/IndexView.tsx:72
 msgid "Your operating system %{ os_name } has reached its end-of-life. Please consider upgrading to a supported version to ensure optimal performance and security."
 msgstr "Срок поддержки вашей операционной системы %{ os_name } закончился. Перейдите на поддерживаемую версию, чтобы обеспечить оптимальную производительность и безопасность."
 
-#: src/views/home/IndexView.tsx:83
+#: src/views/home/IndexView.tsx:82
 msgid "Your operating system %{ os_name } is not officially supported. Some features may not work as expected. Please consider using a supported operating system for the best experience."
 msgstr "Ваша операционная система %{ os_name } официально не поддерживается. Некоторые функции могут работать некорректно. Рекомендуем использовать поддерживаемую операционную систему."
 
-#: src/views/home/IndexView.tsx:105
+#: src/views/home/IndexView.tsx:104
 msgid "Environment Information"
 msgstr "Сведения о системе"
 
-#: src/views/home/IndexView.tsx:152
+#: src/views/home/IndexView.tsx:151
 msgid "Panel restarting..."
 msgstr "Перезапуск панели…"
 
-#: src/views/home/IndexView.tsx:160
+#: src/views/home/IndexView.tsx:159
 msgid "Panel restarted successfully"
 msgstr "Панель перезапущена"
 
-#: src/views/home/IndexView.tsx:169
-#: src/views/home/IndexView.tsx:196
+#: src/views/home/IndexView.tsx:168
+#: src/views/home/IndexView.tsx:195
 msgid "Restart Server"
 msgstr "Перезагрузить сервер"
 
-#: src/views/home/IndexView.tsx:170
+#: src/views/home/IndexView.tsx:169
 msgid "Are you sure you want to restart the server? This will disconnect all connections."
 msgstr "Вы действительно хотите перезагрузить сервер? Все соединения будут разорваны."
 
-#: src/views/home/IndexView.tsx:177
+#: src/views/home/IndexView.tsx:176
 msgid "Server restarting..."
 msgstr "Перезагрузка сервера…"
 
-#: src/views/home/IndexView.tsx:183
+#: src/views/home/IndexView.tsx:182
 msgid "A new version is available"
 msgstr "Доступна новая версия"
 
-#: src/views/home/IndexView.tsx:193
+#: src/views/home/IndexView.tsx:192
 msgid "Restart Panel"
 msgstr "Перезапустить панель"
 
-#: src/views/home/IndexView.tsx:208
-msgid "Sponsor Support"
-msgstr "Поддержать проект"
-
-#: src/views/home/IndexView.tsx:236
+#: src/views/home/IndexView.tsx:233
 #: src/views/task/IndexView.tsx:15
 msgid "Scheduled Tasks"
 msgstr "Задания cron"
 
-#: src/views/home/IndexView.tsx:282
+#: src/views/home/IndexView.tsx:279
 msgid "System Version"
 msgstr "Версия системы"
 
-#: src/views/home/IndexView.tsx:283
+#: src/views/home/IndexView.tsx:280
 msgid "System Kernel Version"
 msgstr "Версия ядра"
 
-#: src/views/home/IndexView.tsx:284
+#: src/views/home/IndexView.tsx:281
 msgid "System Uptime"
 msgstr "Время работы системы"
 
-#: src/views/home/IndexView.tsx:286
+#: src/views/home/IndexView.tsx:283
 msgid "Panel Internal Version"
 msgstr "Внутренняя версия панели"
 
-#: src/views/home/IndexView.tsx:290
+#: src/views/home/IndexView.tsx:287
 msgid "Panel Compile Information"
 msgstr "Сведения о сборке панели"
 
@@ -10568,14 +10539,14 @@ msgid "Update Panel"
 msgstr "Обновить панель"
 
 #: src/views/home/update/UpdateView.tsx:122
-msgid "Are you sure you want to update the panel?"
-msgstr "Вы действительно хотите обновить панель?"
+msgid "This update will replace SereinPanel with upstream AcePanel. Continue?"
+msgstr "Обновление заменит SereinPanel на оригинальную версию AcePanel. Продолжить?"
 
-#: src/views/home/update/UpdateView.tsx:128
+#: src/views/home/update/UpdateView.tsx:130
 msgid "Update Now"
 msgstr "Обновить сейчас"
 
-#: src/views/home/update/UpdateView.tsx:133
+#: src/views/home/update/UpdateView.tsx:135
 msgid "Check Again"
 msgstr "Проверить снова"
 
@@ -11795,8 +11766,8 @@ msgid "Auto Update"
 msgstr "Автообновление"
 
 #: src/views/setting/SettingBase.tsx:85
-msgid "When enabled, the panel will automatically check for and install updates when they are available. It is recommended to keep this enabled to ensure you have the latest features and security patches"
-msgstr "Если включено, панель будет автоматически проверять наличие обновлений и устанавливать их. Рекомендуется не отключать, чтобы всегда иметь новейшие функции и исправления безопасности"
+msgid "Automatic updates install upstream AcePanel releases and overwrite SereinPanel changes."
+msgstr "Автоматическое обновление установит оригинальную версию AcePanel и перезапишет изменения SereinPanel."
 
 #: src/views/setting/SettingBase.tsx:93
 msgid "Offline Mode"

@@ -29,10 +29,6 @@ func NewCli(t *gotext.Locale, cliService *service.CliService) app.CliBuilder {
 		*tpl = headings.Replace(*tpl)
 	}
 
-	cli.RootCommandHelpTemplate += "\n" + t.Get("Website：https://acepanel.net")
-	cli.RootCommandHelpTemplate += "\n" + t.Get("Forum：https://tom.moe")
-	cli.RootCommandHelpTemplate += "\n" + t.Get("QQ Group：12370907") + "\n"
-
 	return func() *cli.Command {
 		return &cli.Command{
 			Name:    "acepanel",

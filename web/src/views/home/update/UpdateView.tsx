@@ -119,7 +119,9 @@ export default function UpdateView() {
             <ConfirmDialog
               placement="bottomRight"
               title={$gettext('Update Panel')}
-              content={$gettext('Are you sure you want to update the panel?')}
+              content={$gettext(
+                'This update will replace SereinPanel with upstream AcePanel. Continue?',
+              )}
               okText={$gettext('Update')}
               // 之后的进度由全屏画面显示
               onConfirm={async () => void startUpdate()}

@@ -129,7 +129,7 @@ msgstr "Chế độ truy cập"
 msgid "AcePanel"
 msgstr "AcePanel"
 
-#: internal/bootstrap/cli.go:39
+#: internal/bootstrap/cli.go:35
 msgid "AcePanel CLI Tool"
 msgstr "Công cụ dòng lệnh AcePanel"
 
@@ -1296,10 +1296,6 @@ msgstr "Kiểu ghi xuống ổ đĩa"
 msgid "Force reset password"
 msgstr "Buộc đặt lại mật khẩu"
 
-#: internal/bootstrap/cli.go:33
-msgid "Forum：https://tom.moe"
-msgstr "Diễn đàn: https://tom.moe"
-
 #: internal/apps/redis/app.go:376
 msgid "Fragmentation Ratio"
 msgstr "Tỷ lệ phân mảnh"
@@ -2098,7 +2094,7 @@ msgstr "Đầu ra"
 msgid "Output AcePanel basic information"
 msgstr "Hiển thị thông tin cơ bản của AcePanel"
 
-#: internal/bootstrap/cli.go:44
+#: internal/bootstrap/cli.go:40
 msgid "Output in JSON format (list commands only)"
 msgstr "Xuất ở định dạng JSON (chỉ áp dụng cho các lệnh liệt kê)"
 
@@ -2388,10 +2384,6 @@ msgstr "Kéo image %s"
 #: internal/service/environment.go:306
 msgid "Python-%s is not installed"
 msgstr "Python-%s chưa được cài đặt"
-
-#: internal/bootstrap/cli.go:34
-msgid "QQ Group：12370907"
-msgstr "Nhóm QQ: 12370907"
 
 #: internal/apps/mysql/app.go:760
 msgid "Query Cache Hit Rate"
@@ -3356,10 +3348,6 @@ msgstr "Loại trang web (proxy, static, php)"
 #: internal/request/attributes.go:194
 msgid "Websites"
 msgstr "Trang web"
-
-#: internal/bootstrap/cli.go:32
-msgid "Website：https://acepanel.net"
-msgstr "Trang web: https://acepanel.net"
 
 #: internal/service/cert.go:74
 msgid "West.cn"

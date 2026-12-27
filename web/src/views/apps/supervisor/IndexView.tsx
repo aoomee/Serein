@@ -32,7 +32,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'processes', label: $gettext('Process Management') },
         { key: 'config', label: $gettext('Main Configuration') },

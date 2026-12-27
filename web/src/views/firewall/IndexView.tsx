@@ -46,7 +46,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'rule', label: $gettext('Port Rules') },
         { key: 'ip-rule', label: $gettext('IP Rules') },

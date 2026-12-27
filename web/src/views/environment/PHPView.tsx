@@ -89,7 +89,6 @@ export default function PHPView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'status', label: $gettext('Running Status') },
         { key: 'modules', label: $gettext('Module Management') },

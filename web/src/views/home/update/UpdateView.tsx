@@ -142,7 +142,7 @@ export default function UpdateView() {
   }
 
   return (
-    <PageContainer showFooter>
+    <PageContainer>
       {renderPage()}
       {state && (
         <UpdateOverlay

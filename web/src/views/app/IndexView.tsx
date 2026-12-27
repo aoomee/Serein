@@ -28,7 +28,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'installed', label: $gettext('Installed') },
         { key: 'app', label: $gettext('Native App') },

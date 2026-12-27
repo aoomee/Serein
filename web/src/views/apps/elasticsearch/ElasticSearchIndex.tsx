@@ -23,7 +23,6 @@ export default function ElasticSearchIndex({ api, name, service }: ElasticSearch
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'status', label: $gettext('Running Status') },
         { key: 'config', label: $gettext('Main Configuration') },

@@ -31,7 +31,6 @@ export default function RedisIndex({ api, name, service }: RedisIndexProps) {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'status', label: $gettext('Running Status') },
         { key: 'config', label: $gettext('Main Configuration') },

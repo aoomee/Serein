@@ -2,7 +2,6 @@ import { Card, Flex } from 'antd'
 import clsx from 'clsx'
 import type { ReactNode } from 'react'
 
-import AppFooter from '@/components/common/AppFooter'
 import { useResponsive } from '@/hooks/useResponsive'
 
 interface PageTab {
@@ -18,7 +17,6 @@ interface PageContainerProps {
   onTabChange?: (key: string) => void
   /** 标签栏右侧内容 */
   tabExtra?: ReactNode
-  showFooter?: boolean
   /** 内容占满剩余高度并自行滚动，主体写 min-h，放不下时卡片滚动 */
   flex?: boolean
   /** 不套卡片 */
@@ -31,7 +29,6 @@ export default function PageContainer({
   activeTab,
   onTabChange,
   tabExtra,
-  showFooter,
   flex,
   bare,
 }: PageContainerProps) {
@@ -69,7 +66,6 @@ export default function PageContainer({
           {children}
         </Card>
       )}
-      {showFooter && !flex && <AppFooter />}
     </section>
   )
 }

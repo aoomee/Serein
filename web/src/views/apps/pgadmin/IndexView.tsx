@@ -36,7 +36,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'status', label: $gettext('Running Status') },
         { key: 'settings', label: $gettext('Settings') },

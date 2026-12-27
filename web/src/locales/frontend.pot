@@ -10,7 +10,7 @@ msgstr ""
 #: src/views/apps/frp/FrpVisitorModal.tsx:167
 #: src/views/apps/nginx/StreamServerForm.tsx:100
 #: src/views/apps/nginx/StreamUpstreamForm.tsx:108
-#: src/views/apps/pureftpd/IndexView.tsx:221
+#: src/views/apps/pureftpd/IndexView.tsx:220
 #: src/views/apps/rsync/ModuleModal.tsx:98
 #: src/views/apps/stalwart/AccountView.tsx:296
 #: src/views/apps/stalwart/DomainView.tsx:199
@@ -48,21 +48,21 @@ msgstr ""
 #: src/components/file-editor/EditorToolbar.tsx:77
 #: src/views/apps/docker/DockerConfigTuneView.tsx:65
 #: src/views/apps/fail2ban/EditJailModal.tsx:49
-#: src/views/apps/fail2ban/IndexView.tsx:74
+#: src/views/apps/fail2ban/IndexView.tsx:73
 #: src/views/apps/fail2ban/JailsView.tsx:52
 #: src/views/apps/frp/FrpProxyModal.tsx:52
 #: src/views/apps/frp/FrpVisitorModal.tsx:99
-#: src/views/apps/frp/IndexView.tsx:160
+#: src/views/apps/frp/IndexView.tsx:159
 #: src/views/apps/frp/ItemTable.tsx:57
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:190
 #: src/views/apps/nginx/StreamServerForm.tsx:59
 #: src/views/apps/nginx/StreamUpstreamForm.tsx:62
 #: src/views/apps/openlitespeed/PHPView.tsx:25
 #: src/views/apps/openlitespeed/RealIPView.tsx:58
-#: src/views/apps/pgadmin/IndexView.tsx:113
+#: src/views/apps/pgadmin/IndexView.tsx:112
 #: src/views/apps/postgresql/PostgresqlConfigTuneView.tsx:47
 #: src/views/apps/prometheus/PrometheusExportersView.tsx:190
-#: src/views/apps/pureftpd/IndexView.tsx:232
+#: src/views/apps/pureftpd/IndexView.tsx:231
 #: src/views/apps/rsync/ModuleModal.tsx:57
 #: src/views/apps/stalwart/AccountView.tsx:307
 #: src/views/apps/stalwart/AccountView.tsx:356
@@ -106,7 +106,7 @@ msgstr ""
 #: src/views/project/EditModal.tsx:141
 #: src/views/project/ProxyModal.tsx:318
 #: src/views/setting/EditModal.tsx:62
-#: src/views/setting/IndexView.tsx:120
+#: src/views/setting/IndexView.tsx:119
 #: src/views/setting/TokenModal.tsx:167
 #: src/views/ssh/HostModal.tsx:91
 #: src/views/tamper/RuleModal.tsx:79
@@ -139,7 +139,7 @@ msgstr ""
 #: src/views/apps/stalwart/StatusView.tsx:242
 #: src/views/cert/CertView.tsx:103
 #: src/views/cert/CredentialTable.tsx:79
-#: src/views/cert/IndexView.tsx:73
+#: src/views/cert/IndexView.tsx:72
 #: src/views/cert/UploadFields.tsx:46
 #: src/views/cert/ViewModal.tsx:45
 #: src/views/log/OperationLog.tsx:16
@@ -162,15 +162,6 @@ msgstr ""
 #: src/views/website/edit/HttpsTab.tsx:89
 #: src/views/website/edit/HttpsTab.tsx:100
 msgid "Private Key"
-msgstr ""
-
-#: src/components/common/AppFooter.tsx:8
-#: src/views/home/IndexView.tsx:131
-msgid "AcePanel"
-msgstr ""
-
-#: src/components/common/AppFooter.tsx:8
-msgid "All Rights Reserved."
 msgstr ""
 
 #: src/components/common/AppProvider.tsx:41
@@ -215,7 +206,7 @@ msgid "Issuer"
 msgstr ""
 
 #: src/components/common/CertSummary.tsx:106
-#: src/views/apps/stalwart/IndexView.tsx:56
+#: src/views/apps/stalwart/IndexView.tsx:55
 #: src/views/apps/stalwart/StatusView.tsx:107
 msgid "Domains"
 msgstr ""
@@ -234,7 +225,7 @@ msgstr ""
 
 #: src/components/common/ConfigEditorPane.tsx:118
 #: src/components/common/UnsavedActions.tsx:24
-#: src/views/apps/fail2ban/IndexView.tsx:97
+#: src/views/apps/fail2ban/IndexView.tsx:96
 msgid "Discard"
 msgstr ""
 
@@ -907,9 +898,9 @@ msgstr ""
 #: src/views/cert/CertView.tsx:88
 #: src/views/cert/ObtainModal.tsx:47
 #: src/views/file/PathInput.tsx:56
-#: src/views/firewall/IndexView.tsx:122
+#: src/views/firewall/IndexView.tsx:121
 #: src/views/home/update/UpdateOverlay.tsx:97
-#: src/views/login/IndexView.tsx:291
+#: src/views/login/IndexView.tsx:281
 msgid "Refresh"
 msgstr ""
 
@@ -990,37 +981,37 @@ msgstr ""
 
 #: src/components/common/RealtimeLogModal.tsx:41
 #: src/locales/menu.ts:15
-#: src/views/apps/clickhouse/IndexView.tsx:26
-#: src/views/apps/codeserver/IndexView.tsx:21
-#: src/views/apps/docker/IndexView.tsx:25
-#: src/views/apps/elasticsearch/ElasticSearchIndex.tsx:31
-#: src/views/apps/fail2ban/IndexView.tsx:31
+#: src/views/apps/clickhouse/IndexView.tsx:25
+#: src/views/apps/codeserver/IndexView.tsx:20
+#: src/views/apps/docker/IndexView.tsx:24
+#: src/views/apps/elasticsearch/ElasticSearchIndex.tsx:30
+#: src/views/apps/fail2ban/IndexView.tsx:30
 #: src/views/apps/frp/IndexView.tsx:61
 #: src/views/apps/frp/tuneGroups.ts:36
-#: src/views/apps/gitea/IndexView.tsx:21
-#: src/views/apps/grafana/IndexView.tsx:41
-#: src/views/apps/kafka/IndexView.tsx:25
-#: src/views/apps/memcached/IndexView.tsx:40
-#: src/views/apps/minio/IndexView.tsx:21
-#: src/views/apps/mongodb/IndexView.tsx:26
-#: src/views/apps/mysql/MysqlIndex.tsx:39
-#: src/views/apps/nginx/WebServerIndex.tsx:54
-#: src/views/apps/pgadmin/IndexView.tsx:43
-#: src/views/apps/podman/IndexView.tsx:43
-#: src/views/apps/postgresql/IndexView.tsx:40
-#: src/views/apps/prometheus/IndexView.tsx:31
-#: src/views/apps/pureftpd/IndexView.tsx:46
-#: src/views/apps/redis/RedisIndex.tsx:40
-#: src/views/apps/rocketmq/IndexView.tsx:28
-#: src/views/apps/rsync/IndexView.tsx:22
-#: src/views/apps/stalwart/IndexView.tsx:62
-#: src/views/apps/supervisor/IndexView.tsx:39
+#: src/views/apps/gitea/IndexView.tsx:20
+#: src/views/apps/grafana/IndexView.tsx:40
+#: src/views/apps/kafka/IndexView.tsx:24
+#: src/views/apps/memcached/IndexView.tsx:39
+#: src/views/apps/minio/IndexView.tsx:20
+#: src/views/apps/mongodb/IndexView.tsx:25
+#: src/views/apps/mysql/MysqlIndex.tsx:38
+#: src/views/apps/nginx/WebServerIndex.tsx:53
+#: src/views/apps/pgadmin/IndexView.tsx:42
+#: src/views/apps/podman/IndexView.tsx:42
+#: src/views/apps/postgresql/IndexView.tsx:39
+#: src/views/apps/prometheus/IndexView.tsx:30
+#: src/views/apps/pureftpd/IndexView.tsx:45
+#: src/views/apps/redis/RedisIndex.tsx:39
+#: src/views/apps/rocketmq/IndexView.tsx:27
+#: src/views/apps/rsync/IndexView.tsx:21
+#: src/views/apps/stalwart/IndexView.tsx:61
+#: src/views/apps/supervisor/IndexView.tsx:38
 #: src/views/apps/supervisor/ProcessesView.tsx:126
 #: src/views/apps/supervisor/ProcessesView.tsx:189
 #: src/views/container/ComposeLogModal.tsx:29
 #: src/views/container/ComposeView.tsx:170
 #: src/views/container/ContainerView.tsx:168
-#: src/views/environment/PHPView.tsx:100
+#: src/views/environment/PHPView.tsx:99
 #: src/views/project/EditFields.tsx:294
 #: src/views/project/EditModal.tsx:177
 #: src/views/project/ListView.tsx:242
@@ -1100,7 +1091,7 @@ msgstr ""
 #: src/views/apps/prometheus/PrometheusExportersView.tsx:64
 #: src/views/apps/supervisor/ProcessesView.tsx:37
 #: src/views/container/containerStatus.ts:18
-#: src/views/firewall/IndexView.tsx:76
+#: src/views/firewall/IndexView.tsx:75
 #: src/views/project/ListView.tsx:250
 #: src/views/toolbox/migration/ProgressStep.tsx:60
 #: src/views/toolbox/migration/ResourceStep.tsx:149
@@ -1116,7 +1107,7 @@ msgstr ""
 #: src/views/apps/prometheus/PrometheusExportersView.tsx:66
 #: src/views/apps/supervisor/ProcessesView.tsx:43
 #: src/views/container/containerStatus.ts:27
-#: src/views/firewall/IndexView.tsx:76
+#: src/views/firewall/IndexView.tsx:75
 #: src/views/project/ListView.tsx:254
 #: src/views/tamper/TamperView.tsx:97
 #: src/views/toolbox/migration/ResourceStep.tsx:151
@@ -1230,7 +1221,7 @@ msgstr ""
 #: src/components/common/ServiceUsage.tsx:221
 #: src/views/monitor/charts.ts:344
 #: src/views/tamper/LogPane.tsx:43
-#: src/views/toolbox/IndexView.tsx:23
+#: src/views/toolbox/IndexView.tsx:22
 #: src/views/toolbox/NetworkView.tsx:92
 msgid "Process"
 msgstr ""
@@ -1248,7 +1239,7 @@ msgid "Command"
 msgstr ""
 
 #: src/components/common/ServiceUsage.tsx:231
-#: src/views/apps/frp/IndexView.tsx:173
+#: src/views/apps/frp/IndexView.tsx:172
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:237
 #: src/views/apps/mysql/MysqlPerformanceView.tsx:134
 #: src/views/apps/postgresql/PostgresqlPerformanceView.tsx:98
@@ -1256,12 +1247,12 @@ msgstr ""
 #: src/views/apps/rsync/ModulesView.tsx:69
 #: src/views/container/create/StartupFields.tsx:34
 #: src/views/database/DatabaseList.tsx:92
-#: src/views/database/IndexView.tsx:48
+#: src/views/database/IndexView.tsx:47
 #: src/views/home/TopProcesses.tsx:48
 #: src/views/log/OperationLog.tsx:28
 #: src/views/log/SSHLog.tsx:73
 #: src/views/monitor/charts.ts:346
-#: src/views/setting/IndexView.tsx:96
+#: src/views/setting/IndexView.tsx:95
 #: src/views/toolbox/process/ProcessDetailModal.tsx:102
 #: src/views/toolbox/ProcessView.tsx:165
 #: src/views/toolbox/WebHookView.tsx:253
@@ -1382,7 +1373,7 @@ msgid "Editor Settings"
 msgstr ""
 
 #: src/components/file-editor/EditorSettingsModal.tsx:30
-#: src/views/setting/IndexView.tsx:90
+#: src/views/setting/IndexView.tsx:89
 msgid "Basic"
 msgstr ""
 
@@ -1451,7 +1442,7 @@ msgstr ""
 #: src/views/environment/php/ModulesTab.tsx:55
 #: src/views/firewall/RuleView.tsx:146
 #: src/views/log/FilterSelect.tsx:28
-#: src/views/project/IndexView.tsx:15
+#: src/views/project/IndexView.tsx:14
 #: src/views/website/ListView.tsx:190
 #: src/views/website/stats/ErrorsTab.tsx:56
 msgid "All"
@@ -1670,13 +1661,13 @@ msgstr ""
 
 #: src/components/file-editor/EditorToolbar.tsx:184
 #: src/components/file-editor/EditorToolbar.tsx:293
-#: src/views/apps/pgadmin/IndexView.tsx:42
-#: src/views/apps/stalwart/IndexView.tsx:59
-#: src/views/firewall/IndexView.tsx:57
+#: src/views/apps/pgadmin/IndexView.tsx:41
+#: src/views/apps/stalwart/IndexView.tsx:58
+#: src/views/firewall/IndexView.tsx:56
 #: src/views/firewall/ScanView.tsx:108
-#: src/views/monitor/IndexView.tsx:22
+#: src/views/monitor/IndexView.tsx:21
 #: src/views/tamper/TamperView.tsx:79
-#: src/views/website/IndexView.tsx:24
+#: src/views/website/IndexView.tsx:23
 msgid "Settings"
 msgstr ""
 
@@ -1761,7 +1752,7 @@ msgstr ""
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:61
 #: src/views/apps/nginx/StreamList.tsx:59
 #: src/views/apps/postgresql/PostgresqlMaintenanceView.tsx:330
-#: src/views/apps/pureftpd/IndexView.tsx:107
+#: src/views/apps/pureftpd/IndexView.tsx:106
 #: src/views/apps/rsync/ModulesView.tsx:46
 #: src/views/apps/s3fs/IndexView.tsx:36
 #: src/views/apps/stalwart/AccountView.tsx:74
@@ -1870,7 +1861,7 @@ msgstr ""
 
 #: src/components/system/FormActions.tsx:26
 #: src/views/apps/mysql/TopSQL.tsx:122
-#: src/views/apps/pgadmin/IndexView.tsx:149
+#: src/views/apps/pgadmin/IndexView.tsx:148
 #: src/views/apps/redis/RedisPerformanceView.tsx:69
 #: src/views/environment/php/OpcacheTab.tsx:72
 #: src/views/toolbox/migration/ProgressStep.tsx:177
@@ -1895,7 +1886,7 @@ msgstr ""
 #: src/views/apps/docker/confirmRestart.ts:11
 #: src/views/apps/frp/FrpProxyModal.tsx:77
 #: src/views/apps/frp/FrpVisitorModal.tsx:167
-#: src/views/apps/frp/IndexView.tsx:169
+#: src/views/apps/frp/IndexView.tsx:168
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:223
 #: src/views/apps/prometheus/PrometheusExportersView.tsx:203
 #: src/views/apps/rsync/ModuleModal.tsx:98
@@ -1963,7 +1954,7 @@ msgstr ""
 #: src/views/apps/postgresql/PostgresqlMaintenanceView.tsx:364
 #: src/views/apps/postgresql/PostgresqlPerformanceView.tsx:164
 #: src/views/apps/prometheus/PrometheusExportersView.tsx:78
-#: src/views/apps/pureftpd/IndexView.tsx:131
+#: src/views/apps/pureftpd/IndexView.tsx:130
 #: src/views/apps/redis/RedisPerformanceView.tsx:191
 #: src/views/apps/rsync/ModulesView.tsx:101
 #: src/views/apps/s3fs/IndexView.tsx:66
@@ -2050,7 +2041,7 @@ msgstr ""
 #: src/layouts/header/components/TaskCenter.tsx:61
 #: src/layouts/header/components/TaskStatus.tsx:108
 #: src/layouts/header/components/TaskStatus.tsx:126
-#: src/views/task/IndexView.tsx:16
+#: src/views/task/IndexView.tsx:15
 msgid "Panel Tasks"
 msgstr ""
 
@@ -2107,7 +2098,7 @@ msgstr ""
 #: src/views/cert/CertView.tsx:93
 #: src/views/database/PasswordCell.tsx:33
 #: src/views/database/PasswordCell.tsx:34
-#: src/views/environment/PHPView.tsx:121
+#: src/views/environment/PHPView.tsx:120
 #: src/views/task/CreateModal.tsx:54
 #: src/views/website/stats/OverviewTab.tsx:124
 #: src/views/website/stats/StatusCodesTab.tsx:55
@@ -2133,8 +2124,8 @@ msgid "Logged out successfully!"
 msgstr ""
 
 #: src/layouts/header/components/UserAvatar.tsx:39
-#: src/views/apps/pureftpd/IndexView.tsx:139
-#: src/views/apps/pureftpd/IndexView.tsx:179
+#: src/views/apps/pureftpd/IndexView.tsx:138
+#: src/views/apps/pureftpd/IndexView.tsx:178
 #: src/views/apps/stalwart/AccountView.tsx:127
 #: src/views/apps/stalwart/AccountView.tsx:211
 #: src/views/database/DatabaseAccounts.tsx:76
@@ -2218,12 +2209,12 @@ msgstr ""
 #: src/views/container/create/OptionGroups.tsx:26
 #: src/views/log/OperationLog.tsx:23
 #: src/views/project/EditModal.tsx:172
-#: src/views/setting/IndexView.tsx:94
+#: src/views/setting/IndexView.tsx:93
 msgid "Security"
 msgstr ""
 
 #: src/locales/menu.ts:14
-#: src/views/login/IndexView.tsx:236
+#: src/views/login/IndexView.tsx:229
 #: src/views/setting/SettingSafe.tsx:45
 msgid "Login"
 msgstr ""
@@ -2273,7 +2264,7 @@ msgstr ""
 #: src/views/app/TemplateView.tsx:124
 #: src/views/apps/fail2ban/AddJailModal.tsx:100
 #: src/views/apps/fail2ban/AddJailModal.tsx:136
-#: src/views/backup/IndexView.tsx:17
+#: src/views/backup/IndexView.tsx:16
 #: src/views/backup/TargetField.tsx:16
 #: src/views/cert/CertModal.tsx:136
 #: src/views/cert/DeployModal.tsx:69
@@ -2286,7 +2277,7 @@ msgstr ""
 #: src/views/task/TypeFields.tsx:178
 #: src/views/task/TypeFields.tsx:185
 #: src/views/toolbox/migration/resources.ts:23
-#: src/views/website/IndexView.tsx:22
+#: src/views/website/IndexView.tsx:21
 msgid "Website"
 msgstr ""
 
@@ -2514,7 +2505,7 @@ msgstr ""
 msgid "Cache updated successfully"
 msgstr ""
 
-#: src/views/app/IndexView.tsx:33
+#: src/views/app/IndexView.tsx:32
 #: src/views/apps/postgresql/PostgresqlExtensionsView.tsx:59
 #: src/views/apps/postgresql/PostgresqlExtensionsView.tsx:60
 #: src/views/environment/php/ModulesTab.tsx:56
@@ -2522,23 +2513,23 @@ msgstr ""
 msgid "Installed"
 msgstr ""
 
-#: src/views/app/IndexView.tsx:34
+#: src/views/app/IndexView.tsx:33
 #: src/views/app/InstalledView.tsx:130
 msgid "Native App"
 msgstr ""
 
-#: src/views/app/IndexView.tsx:35
+#: src/views/app/IndexView.tsx:34
 #: src/views/app/InstalledView.tsx:46
 msgid "Operating Environment"
 msgstr ""
 
-#: src/views/app/IndexView.tsx:36
+#: src/views/app/IndexView.tsx:35
 msgid "Container Template"
 msgstr ""
 
+#: src/views/app/IndexView.tsx:42
 #: src/views/app/IndexView.tsx:43
-#: src/views/app/IndexView.tsx:44
-#: src/views/app/IndexView.tsx:47
+#: src/views/app/IndexView.tsx:46
 msgid "Update Cache"
 msgstr ""
 
@@ -2583,7 +2574,7 @@ msgstr ""
 #: src/views/app/ItemTable.tsx:70
 #: src/views/apps/fail2ban/JailsView.tsx:72
 #: src/views/apps/frp/ItemTable.tsx:77
-#: src/views/apps/phpmyadmin/IndexView.tsx:32
+#: src/views/apps/phpmyadmin/IndexView.tsx:31
 #: src/views/apps/postgresql/PostgresqlExtensionsView.tsx:51
 #: src/views/apps/prometheus/PrometheusExportersView.tsx:56
 #: src/views/apps/stalwart/DNSRecords.tsx:112
@@ -2880,23 +2871,23 @@ msgid "e.g. 5"
 msgstr ""
 
 #: src/views/apps/apache/IndexView.tsx:17
-#: src/views/apps/clickhouse/IndexView.tsx:25
-#: src/views/apps/docker/IndexView.tsx:24
-#: src/views/apps/elasticsearch/ElasticSearchIndex.tsx:30
+#: src/views/apps/clickhouse/IndexView.tsx:24
+#: src/views/apps/docker/IndexView.tsx:23
+#: src/views/apps/elasticsearch/ElasticSearchIndex.tsx:29
 #: src/views/apps/frp/IndexView.tsx:60
-#: src/views/apps/grafana/IndexView.tsx:39
-#: src/views/apps/kafka/IndexView.tsx:24
-#: src/views/apps/memcached/IndexView.tsx:39
-#: src/views/apps/mongodb/IndexView.tsx:25
-#: src/views/apps/mysql/MysqlIndex.tsx:36
+#: src/views/apps/grafana/IndexView.tsx:38
+#: src/views/apps/kafka/IndexView.tsx:23
+#: src/views/apps/memcached/IndexView.tsx:38
+#: src/views/apps/mongodb/IndexView.tsx:24
+#: src/views/apps/mysql/MysqlIndex.tsx:35
 #: src/views/apps/nginx/NginxIndex.tsx:25
-#: src/views/apps/postgresql/IndexView.tsx:36
-#: src/views/apps/prometheus/IndexView.tsx:28
-#: src/views/apps/pureftpd/IndexView.tsx:45
-#: src/views/apps/redis/RedisIndex.tsx:38
+#: src/views/apps/postgresql/IndexView.tsx:35
+#: src/views/apps/prometheus/IndexView.tsx:27
+#: src/views/apps/pureftpd/IndexView.tsx:44
+#: src/views/apps/redis/RedisIndex.tsx:37
 #: src/views/apps/redis/RedisPerformanceView.tsx:258
-#: src/views/apps/rocketmq/IndexView.tsx:27
-#: src/views/environment/PHPView.tsx:96
+#: src/views/apps/rocketmq/IndexView.tsx:26
+#: src/views/environment/PHPView.tsx:95
 msgid "Parameter Tuning"
 msgstr ""
 
@@ -2907,7 +2898,7 @@ msgstr ""
 #: src/views/home/RealtimeMonitor.tsx:188
 #: src/views/monitor/metrics.ts:64
 #: src/views/monitor/SystemView.tsx:190
-#: src/views/toolbox/IndexView.tsx:24
+#: src/views/toolbox/IndexView.tsx:23
 msgid "Network"
 msgstr ""
 
@@ -2925,9 +2916,9 @@ msgid "TCP Port"
 msgstr ""
 
 #: src/views/apps/clickhouse/ClickHouseConfigTuneView.tsx:25
-#: src/views/apps/mysql/MysqlIndex.tsx:37
-#: src/views/apps/postgresql/IndexView.tsx:38
-#: src/views/apps/redis/RedisIndex.tsx:39
+#: src/views/apps/mysql/MysqlIndex.tsx:36
+#: src/views/apps/postgresql/IndexView.tsx:37
+#: src/views/apps/redis/RedisIndex.tsx:38
 #: src/views/website/stats/OverviewTab.tsx:222
 msgid "Performance"
 msgstr ""
@@ -2963,11 +2954,36 @@ msgstr ""
 msgid "Log Level (logger.level)"
 msgstr ""
 
+#: src/views/apps/clickhouse/IndexView.tsx:22
+#: src/views/apps/codeserver/IndexView.tsx:18
+#: src/views/apps/docker/IndexView.tsx:21
+#: src/views/apps/elasticsearch/ElasticSearchIndex.tsx:27
+#: src/views/apps/frp/IndexView.tsx:56
+#: src/views/apps/gitea/IndexView.tsx:18
+#: src/views/apps/grafana/IndexView.tsx:36
+#: src/views/apps/kafka/IndexView.tsx:21
+#: src/views/apps/memcached/IndexView.tsx:36
+#: src/views/apps/minio/IndexView.tsx:18
+#: src/views/apps/mongodb/IndexView.tsx:22
+#: src/views/apps/mysql/MysqlIndex.tsx:33
+#: src/views/apps/nginx/WebServerIndex.tsx:50
+#: src/views/apps/pgadmin/IndexView.tsx:40
+#: src/views/apps/podman/IndexView.tsx:40
+#: src/views/apps/postgresql/IndexView.tsx:33
+#: src/views/apps/prometheus/IndexView.tsx:25
+#: src/views/apps/redis/RedisIndex.tsx:35
+#: src/views/apps/rocketmq/IndexView.tsx:24
+#: src/views/apps/stalwart/IndexView.tsx:52
+#: src/views/environment/PHPView.tsx:93
+#: src/views/monitor/metrics.ts:121
+msgid "Running Status"
+msgstr ""
+
 #: src/views/apps/clickhouse/IndexView.tsx:23
 #: src/views/apps/codeserver/IndexView.tsx:19
 #: src/views/apps/docker/IndexView.tsx:22
 #: src/views/apps/elasticsearch/ElasticSearchIndex.tsx:28
-#: src/views/apps/frp/IndexView.tsx:56
+#: src/views/apps/frp/IndexView.tsx:59
 #: src/views/apps/gitea/IndexView.tsx:19
 #: src/views/apps/grafana/IndexView.tsx:37
 #: src/views/apps/kafka/IndexView.tsx:22
@@ -2975,59 +2991,34 @@ msgstr ""
 #: src/views/apps/minio/IndexView.tsx:19
 #: src/views/apps/mongodb/IndexView.tsx:23
 #: src/views/apps/mysql/MysqlIndex.tsx:34
+#: src/views/apps/mysql/MysqlMaintenanceView.tsx:277
 #: src/views/apps/nginx/WebServerIndex.tsx:51
-#: src/views/apps/pgadmin/IndexView.tsx:41
+#: src/views/apps/phpmyadmin/IndexView.tsx:32
 #: src/views/apps/podman/IndexView.tsx:41
 #: src/views/apps/postgresql/IndexView.tsx:34
+#: src/views/apps/postgresql/IndexView.tsx:106
 #: src/views/apps/prometheus/IndexView.tsx:26
 #: src/views/apps/redis/RedisIndex.tsx:36
 #: src/views/apps/rocketmq/IndexView.tsx:25
-#: src/views/apps/stalwart/IndexView.tsx:53
-#: src/views/environment/PHPView.tsx:94
-#: src/views/monitor/metrics.ts:121
-msgid "Running Status"
-msgstr ""
-
-#: src/views/apps/clickhouse/IndexView.tsx:24
-#: src/views/apps/codeserver/IndexView.tsx:20
-#: src/views/apps/docker/IndexView.tsx:23
-#: src/views/apps/elasticsearch/ElasticSearchIndex.tsx:29
-#: src/views/apps/frp/IndexView.tsx:59
-#: src/views/apps/gitea/IndexView.tsx:20
-#: src/views/apps/grafana/IndexView.tsx:38
-#: src/views/apps/kafka/IndexView.tsx:23
-#: src/views/apps/memcached/IndexView.tsx:38
-#: src/views/apps/minio/IndexView.tsx:20
-#: src/views/apps/mongodb/IndexView.tsx:24
-#: src/views/apps/mysql/MysqlIndex.tsx:35
-#: src/views/apps/mysql/MysqlMaintenanceView.tsx:277
-#: src/views/apps/nginx/WebServerIndex.tsx:52
-#: src/views/apps/phpmyadmin/IndexView.tsx:33
-#: src/views/apps/podman/IndexView.tsx:42
-#: src/views/apps/postgresql/IndexView.tsx:35
-#: src/views/apps/postgresql/IndexView.tsx:107
-#: src/views/apps/prometheus/IndexView.tsx:27
-#: src/views/apps/redis/RedisIndex.tsx:37
-#: src/views/apps/rocketmq/IndexView.tsx:26
-#: src/views/apps/rsync/IndexView.tsx:21
-#: src/views/apps/supervisor/IndexView.tsx:38
+#: src/views/apps/rsync/IndexView.tsx:20
+#: src/views/apps/supervisor/IndexView.tsx:37
 #: src/views/environment/php/ConfigTab.tsx:42
 msgid "Main Configuration"
 msgstr ""
 
-#: src/views/apps/clickhouse/IndexView.tsx:36
+#: src/views/apps/clickhouse/IndexView.tsx:35
 msgid "Default User Password"
 msgstr ""
 
-#: src/views/apps/clickhouse/IndexView.tsx:37
+#: src/views/apps/clickhouse/IndexView.tsx:36
 msgid "The ClickHouse default user password is used to access the database. Keep it safe!"
 msgstr ""
 
-#: src/views/apps/clickhouse/IndexView.tsx:57
+#: src/views/apps/clickhouse/IndexView.tsx:56
 msgid "This modifies the ClickHouse configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
-#: src/views/apps/codeserver/IndexView.tsx:38
+#: src/views/apps/codeserver/IndexView.tsx:37
 msgid "This modifies the Code Server configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
@@ -3036,7 +3027,7 @@ msgid "Docker will restart after saving. Running containers will be stopped unle
 msgstr ""
 
 #: src/views/apps/docker/DockerConfigTuneView.tsx:97
-#: src/views/apps/podman/IndexView.tsx:63
+#: src/views/apps/podman/IndexView.tsx:62
 msgid "Registry Configuration"
 msgstr ""
 
@@ -3227,7 +3218,7 @@ msgstr ""
 msgid "e.g., unix:///var/run/docker.sock, tcp://0.0.0.0:2375"
 msgstr ""
 
-#: src/views/apps/docker/IndexView.tsx:43
+#: src/views/apps/docker/IndexView.tsx:42
 msgid "This modifies the Docker configuration file (/etc/docker/daemon.json)"
 msgstr ""
 
@@ -3285,11 +3276,11 @@ msgstr ""
 msgid "Max Heap Size (-Xmx)"
 msgstr ""
 
-#: src/views/apps/elasticsearch/ElasticSearchIndex.tsx:53
-#: src/views/apps/memcached/IndexView.tsx:61
-#: src/views/apps/mysql/MysqlIndex.tsx:65
-#: src/views/apps/nginx/WebServerIndex.tsx:71
-#: src/views/apps/redis/RedisIndex.tsx:57
+#: src/views/apps/elasticsearch/ElasticSearchIndex.tsx:52
+#: src/views/apps/memcached/IndexView.tsx:60
+#: src/views/apps/mysql/MysqlIndex.tsx:64
+#: src/views/apps/nginx/WebServerIndex.tsx:70
+#: src/views/apps/redis/RedisIndex.tsx:56
 msgid "This modifies the %{ name } main configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
@@ -3310,7 +3301,7 @@ msgstr ""
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:190
 #: src/views/apps/nginx/StreamServerForm.tsx:59
 #: src/views/apps/nginx/StreamUpstreamForm.tsx:62
-#: src/views/apps/pureftpd/IndexView.tsx:194
+#: src/views/apps/pureftpd/IndexView.tsx:193
 #: src/views/apps/rsync/ModuleModal.tsx:57
 #: src/views/apps/s3fs/IndexView.tsx:126
 #: src/views/apps/stalwart/AccountView.tsx:254
@@ -3373,7 +3364,7 @@ msgid "Protection Mode"
 msgstr ""
 
 #: src/views/apps/fail2ban/AddJailModal.tsx:148
-#: src/views/apps/pureftpd/IndexView.tsx:121
+#: src/views/apps/pureftpd/IndexView.tsx:120
 #: src/views/backup/StorageModal.tsx:173
 #: src/views/backup/StorageModal.tsx:316
 #: src/views/backup/StorageModal.tsx:343
@@ -3417,17 +3408,17 @@ msgstr ""
 msgid "The protected port, filter and log path are derived when the rule is created and are kept as-is here. To change them, delete and re-add the rule."
 msgstr ""
 
-#: src/views/apps/fail2ban/IndexView.tsx:29
+#: src/views/apps/fail2ban/IndexView.tsx:28
 msgid "Rule Management"
 msgstr ""
 
-#: src/views/apps/fail2ban/IndexView.tsx:30
-#: src/views/apps/fail2ban/IndexView.tsx:82
+#: src/views/apps/fail2ban/IndexView.tsx:29
+#: src/views/apps/fail2ban/IndexView.tsx:81
 #: src/views/firewall/scan/SettingPane.tsx:228
 msgid "IP Whitelist"
 msgstr ""
 
-#: src/views/apps/fail2ban/IndexView.tsx:84
+#: src/views/apps/fail2ban/IndexView.tsx:83
 msgid "IP whitelist, separated by commas"
 msgstr ""
 
@@ -3968,20 +3959,20 @@ msgstr ""
 msgid "Visitor Management"
 msgstr ""
 
-#: src/views/apps/frp/IndexView.tsx:115
+#: src/views/apps/frp/IndexView.tsx:114
 msgid "This modifies the Frpc main configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
-#: src/views/apps/frp/IndexView.tsx:118
+#: src/views/apps/frp/IndexView.tsx:117
 msgid "This modifies the Frps main configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
-#: src/views/apps/frp/IndexView.tsx:166
+#: src/views/apps/frp/IndexView.tsx:165
 #: src/views/project/fields.tsx:60
 msgid "Run User"
 msgstr ""
 
-#: src/views/apps/frp/IndexView.tsx:176
+#: src/views/apps/frp/IndexView.tsx:175
 #: src/views/file/PermissionModal.tsx:100
 #: src/views/file/PermissionModal.tsx:128
 #: src/views/file/PropertyModal.tsx:73
@@ -4051,7 +4042,7 @@ msgstr ""
 #: src/views/database/CreateDatabaseModal.tsx:91
 #: src/views/database/CreateUserModal.tsx:81
 #: src/views/database/DatabaseList.tsx:105
-#: src/views/database/IndexView.tsx:49
+#: src/views/database/IndexView.tsx:48
 #: src/views/database/UserList.tsx:108
 msgid "Server"
 msgstr ""
@@ -4193,7 +4184,7 @@ msgstr ""
 msgid "Enable pprof (webServer.pprofEnable)"
 msgstr ""
 
-#: src/views/apps/gitea/IndexView.tsx:37
+#: src/views/apps/gitea/IndexView.tsx:36
 msgid "This modifies the Gitea configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
@@ -4320,8 +4311,8 @@ msgid "Browser (Direct)"
 msgstr ""
 
 #: src/views/apps/grafana/GrafanaDataSourcesView.tsx:240
-#: src/views/apps/pureftpd/IndexView.tsx:207
-#: src/views/apps/pureftpd/IndexView.tsx:238
+#: src/views/apps/pureftpd/IndexView.tsx:206
+#: src/views/apps/pureftpd/IndexView.tsx:237
 #: src/views/apps/rsync/ModuleModal.tsx:80
 #: src/views/apps/stalwart/AccountView.tsx:288
 #: src/views/apps/stalwart/AccountView.tsx:364
@@ -4337,7 +4328,7 @@ msgstr ""
 #: src/views/database/ServerModal.tsx:130
 #: src/views/database/UpdateUserModal.tsx:85
 #: src/views/database/UserList.tsx:102
-#: src/views/login/IndexView.tsx:202
+#: src/views/login/IndexView.tsx:195
 #: src/views/monitor/ChannelModal.tsx:167
 #: src/views/setting/PasswordField.tsx:11
 #: src/views/ssh/HostModal.tsx:111
@@ -4350,27 +4341,27 @@ msgstr ""
 msgid "Leave empty to keep unchanged"
 msgstr ""
 
-#: src/views/apps/grafana/IndexView.tsx:40
+#: src/views/apps/grafana/IndexView.tsx:39
 msgid "Data Sources"
 msgstr ""
 
-#: src/views/apps/grafana/IndexView.tsx:59
+#: src/views/apps/grafana/IndexView.tsx:58
 msgid "This modifies the Grafana main configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
-#: src/views/apps/grafana/IndexView.tsx:74
+#: src/views/apps/grafana/IndexView.tsx:73
 msgid "Recommended Dashboards"
 msgstr ""
 
-#: src/views/apps/grafana/IndexView.tsx:77
+#: src/views/apps/grafana/IndexView.tsx:76
 msgid "Import dashboards in Grafana via Dashboard ID:"
 msgstr ""
 
-#: src/views/apps/grafana/IndexView.tsx:92
+#: src/views/apps/grafana/IndexView.tsx:91
 msgid "Go to Grafana → Dashboards → New → Import, enter the ID above and select the Prometheus data source."
 msgstr ""
 
-#: src/views/apps/kafka/IndexView.tsx:46
+#: src/views/apps/kafka/IndexView.tsx:45
 msgid "This modifies the Kafka main configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
@@ -4461,25 +4452,25 @@ msgstr ""
 msgid "e.g. 4"
 msgstr ""
 
-#: src/views/apps/minio/IndexView.tsx:37
+#: src/views/apps/minio/IndexView.tsx:36
 msgid "This is modifying the MinIO environment variable file /etc/default/minio. If you do not understand the meaning of each parameter, please do not modify it arbitrarily!"
 msgstr ""
 
-#: src/views/apps/mongodb/IndexView.tsx:36
+#: src/views/apps/mongodb/IndexView.tsx:35
 msgid "Admin Password"
 msgstr ""
 
-#: src/views/apps/mongodb/IndexView.tsx:37
+#: src/views/apps/mongodb/IndexView.tsx:36
 msgid "The MongoDB admin password is used to manage the database. Keep it safe!"
 msgstr ""
 
-#: src/views/apps/mongodb/IndexView.tsx:56
+#: src/views/apps/mongodb/IndexView.tsx:55
 msgid "This modifies the MongoDB configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
 #: src/views/apps/mongodb/MongoDBConfigTuneView.tsx:11
 #: src/views/apps/rocketmq/RocketMQConfigTuneView.tsx:47
-#: src/views/backup/IndexView.tsx:21
+#: src/views/backup/IndexView.tsx:20
 #: src/views/task/TypeFields.tsx:290
 msgid "Storage"
 msgstr ""
@@ -4685,20 +4676,20 @@ msgstr ""
 msgid "e.g. 3 (seconds)"
 msgstr ""
 
-#: src/views/apps/mysql/MysqlIndex.tsx:38
-#: src/views/apps/postgresql/IndexView.tsx:39
+#: src/views/apps/mysql/MysqlIndex.tsx:37
+#: src/views/apps/postgresql/IndexView.tsx:38
 msgid "Maintenance"
 msgstr ""
 
-#: src/views/apps/mysql/MysqlIndex.tsx:49
+#: src/views/apps/mysql/MysqlIndex.tsx:48
 msgid "Root Password"
 msgstr ""
 
-#: src/views/apps/mysql/MysqlIndex.tsx:50
+#: src/views/apps/mysql/MysqlIndex.tsx:49
 msgid "The \"root\" user password is used to manage the database system. Keep it safe!"
 msgstr ""
 
-#: src/views/apps/mysql/MysqlIndex.tsx:80
+#: src/views/apps/mysql/MysqlIndex.tsx:79
 msgid "Slow Query Log"
 msgstr ""
 
@@ -4948,8 +4939,8 @@ msgstr ""
 #: src/views/apps/postgresql/PostgresqlExtensionsView.tsx:83
 #: src/views/apps/postgresql/PostgresqlExtensionsView.tsx:196
 #: src/views/apps/stalwart/SettingView.tsx:208
+#: src/views/firewall/IndexView.tsx:108
 #: src/views/firewall/IndexView.tsx:109
-#: src/views/firewall/IndexView.tsx:110
 #: src/views/firewall/scan/SettingPane.tsx:81
 #: src/views/firewall/SettingView.tsx:50
 #: src/views/setting/TwoFaModal.tsx:90
@@ -5294,7 +5285,7 @@ msgstr ""
 msgid "Resolver Timeout"
 msgstr ""
 
-#: src/views/apps/nginx/WebServerIndex.tsx:82
+#: src/views/apps/nginx/WebServerIndex.tsx:81
 #: src/views/environment/php/LogTab.tsx:33
 msgid "Error Logs"
 msgstr ""
@@ -5345,31 +5336,31 @@ msgstr ""
 msgid "One per line, e.g., 127.0.0.1 or 10.0.0.0/8"
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:78
-#: src/views/apps/pgadmin/IndexView.tsx:134
+#: src/views/apps/pgadmin/IndexView.tsx:77
+#: src/views/apps/pgadmin/IndexView.tsx:133
 msgid "Login Email"
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:84
-#: src/views/apps/pgadmin/IndexView.tsx:145
+#: src/views/apps/pgadmin/IndexView.tsx:83
+#: src/views/apps/pgadmin/IndexView.tsx:144
 msgid "Login Password"
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:92
+#: src/views/apps/pgadmin/IndexView.tsx:91
 msgid "If the password has been changed in pgAdmin, the actual password shall prevail."
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:101
-#: src/views/apps/phpmyadmin/IndexView.tsx:80
+#: src/views/apps/pgadmin/IndexView.tsx:100
+#: src/views/apps/phpmyadmin/IndexView.tsx:79
 #: src/views/setting/SettingSafe.tsx:14
 msgid "Access Information"
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:119
+#: src/views/apps/pgadmin/IndexView.tsx:118
 msgid "Password reset successfully"
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:125
+#: src/views/apps/pgadmin/IndexView.tsx:124
 #: src/views/apps/stalwart/SettingView.tsx:49
 #: src/views/project/EditModal.tsx:166
 #: src/views/toolbox/SshView.tsx:77
@@ -5378,27 +5369,27 @@ msgstr ""
 msgid "Basic Settings"
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:128
+#: src/views/apps/pgadmin/IndexView.tsx:127
 msgid "Modify pgAdmin access port"
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:136
+#: src/views/apps/pgadmin/IndexView.tsx:135
 msgid "Modify the login email of the pgAdmin administrator account, server configurations will be migrated automatically"
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:146
+#: src/views/apps/pgadmin/IndexView.tsx:145
 msgid "Reset the login password of the pgAdmin administrator account"
 msgstr ""
 
-#: src/views/apps/pgadmin/IndexView.tsx:152
+#: src/views/apps/pgadmin/IndexView.tsx:151
 msgid "New password"
 msgstr ""
 
-#: src/views/apps/phpmyadmin/IndexView.tsx:56
+#: src/views/apps/phpmyadmin/IndexView.tsx:55
 msgid "This modifies the web server configuration file for phpMyAdmin. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
-#: src/views/apps/phpmyadmin/IndexView.tsx:92
+#: src/views/apps/phpmyadmin/IndexView.tsx:91
 msgid "Modify phpMyAdmin access port"
 msgstr ""
 
@@ -5410,52 +5401,52 @@ msgstr ""
 msgid "This modifies the Podman storage configuration file (/etc/containers/storage.conf)"
 msgstr ""
 
-#: src/views/apps/podman/IndexView.tsx:52
+#: src/views/apps/podman/IndexView.tsx:51
 msgid "Podman is a daemonless container management tool. Being in a stopped state is normal and does not affect usage!"
 msgstr ""
 
-#: src/views/apps/podman/IndexView.tsx:64
+#: src/views/apps/podman/IndexView.tsx:63
 msgid "Storage Configuration"
 msgstr ""
 
-#: src/views/apps/postgresql/IndexView.tsx:37
+#: src/views/apps/postgresql/IndexView.tsx:36
 msgctxt "postgresql"
 msgid "Extensions"
 msgstr ""
 
-#: src/views/apps/postgresql/IndexView.tsx:50
+#: src/views/apps/postgresql/IndexView.tsx:49
 msgid "Super Password"
 msgstr ""
 
-#: src/views/apps/postgresql/IndexView.tsx:51
+#: src/views/apps/postgresql/IndexView.tsx:50
 msgid "The \"postgres\" superuser password is used to manage the database system. Keep it safe!"
 msgstr ""
 
-#: src/views/apps/postgresql/IndexView.tsx:88
+#: src/views/apps/postgresql/IndexView.tsx:87
 msgid "This modifies the PostgreSQL main configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
-#: src/views/apps/postgresql/IndexView.tsx:92
+#: src/views/apps/postgresql/IndexView.tsx:91
 #: src/views/apps/postgresql/PostgresqlConfigTuneView.tsx:48
 msgid "Some parameters only take effect after restarting PostgreSQL."
 msgstr ""
 
-#: src/views/apps/postgresql/IndexView.tsx:98
+#: src/views/apps/postgresql/IndexView.tsx:97
 msgid "This modifies the PostgreSQL user configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
-#: src/views/apps/postgresql/IndexView.tsx:108
+#: src/views/apps/postgresql/IndexView.tsx:107
 msgid "User Configuration"
 msgstr ""
 
-#: src/views/apps/postgresql/IndexView.tsx:142
+#: src/views/apps/postgresql/IndexView.tsx:141
 #: src/views/apps/ServiceLogs.tsx:41
-#: src/views/apps/supervisor/IndexView.tsx:71
+#: src/views/apps/supervisor/IndexView.tsx:70
 #: src/views/environment/php/LogTab.tsx:32
 msgid "Runtime Logs"
 msgstr ""
 
-#: src/views/apps/postgresql/IndexView.tsx:143
+#: src/views/apps/postgresql/IndexView.tsx:142
 msgid "Application Logs"
 msgstr ""
 
@@ -5722,7 +5713,7 @@ msgstr ""
 #: src/views/apps/postgresql/PostgresqlMaintenanceView.tsx:233
 #: src/views/apps/prometheus/PrometheusExportersView.tsx:61
 #: src/views/environment/php/ModulesTab.tsx:91
-#: src/views/firewall/IndexView.tsx:75
+#: src/views/firewall/IndexView.tsx:74
 msgid "Not Installed"
 msgstr ""
 
@@ -5769,7 +5760,7 @@ msgid "Enable Extension"
 msgstr ""
 
 #: src/views/apps/postgresql/PostgresqlExtensionsView.tsx:179
-#: src/views/firewall/IndexView.tsx:100
+#: src/views/firewall/IndexView.tsx:99
 #: src/views/monitor/SystemView.tsx:126
 #: src/views/setting/TwoFaModal.tsx:49
 msgid "Enabled successfully"
@@ -5898,24 +5889,24 @@ msgstr ""
 msgid "Are you sure you want to terminate session %{ pid }?"
 msgstr ""
 
-#: src/views/apps/prometheus/IndexView.tsx:29
-#: src/views/apps/prometheus/IndexView.tsx:87
+#: src/views/apps/prometheus/IndexView.tsx:28
+#: src/views/apps/prometheus/IndexView.tsx:86
 msgid "Alertmanager"
 msgstr ""
 
-#: src/views/apps/prometheus/IndexView.tsx:30
+#: src/views/apps/prometheus/IndexView.tsx:29
 msgid "Exporters"
 msgstr ""
 
-#: src/views/apps/prometheus/IndexView.tsx:40
+#: src/views/apps/prometheus/IndexView.tsx:39
 msgid "By default, the firewall does not allow access to the Prometheus port (9090). If you need external access, please manually open the port in the firewall settings."
 msgstr ""
 
-#: src/views/apps/prometheus/IndexView.tsx:58
+#: src/views/apps/prometheus/IndexView.tsx:57
 msgid "This modifies the Prometheus main configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
-#: src/views/apps/prometheus/IndexView.tsx:72
+#: src/views/apps/prometheus/IndexView.tsx:71
 msgid "Configure Alertmanager notification channels (email, webhook, Slack, etc). To enable alert rules, uncomment the rule_files section in the main configuration and create rule files in the rules directory."
 msgstr ""
 
@@ -5964,16 +5955,16 @@ msgstr ""
 msgid "Exporter Configuration"
 msgstr ""
 
-#: src/views/apps/pureftpd/IndexView.tsx:44
+#: src/views/apps/pureftpd/IndexView.tsx:43
 msgid "User Management"
 msgstr ""
 
-#: src/views/apps/pureftpd/IndexView.tsx:80
+#: src/views/apps/pureftpd/IndexView.tsx:79
 msgid "Modify Pure-Ftpd listening port"
 msgstr ""
 
-#: src/views/apps/pureftpd/IndexView.tsx:112
-#: src/views/apps/pureftpd/IndexView.tsx:204
+#: src/views/apps/pureftpd/IndexView.tsx:111
+#: src/views/apps/pureftpd/IndexView.tsx:203
 #: src/views/apps/stalwart/AccountView.tsx:272
 #: src/views/apps/stalwart/SettingView.tsx:125
 #: src/views/apps/stalwart/SettingView.tsx:228
@@ -5985,7 +5976,7 @@ msgstr ""
 #: src/views/database/ServerList.tsx:170
 #: src/views/database/ServerModal.tsx:127
 #: src/views/database/UserList.tsx:84
-#: src/views/login/IndexView.tsx:192
+#: src/views/login/IndexView.tsx:185
 #: src/views/monitor/ChannelModal.tsx:160
 #: src/views/setting/CreateModal.tsx:40
 #: src/views/setting/EditModal.tsx:71
@@ -5995,13 +5986,13 @@ msgstr ""
 msgid "Username"
 msgstr ""
 
-#: src/views/apps/pureftpd/IndexView.tsx:151
-#: src/views/apps/pureftpd/IndexView.tsx:172
+#: src/views/apps/pureftpd/IndexView.tsx:150
+#: src/views/apps/pureftpd/IndexView.tsx:171
 #: src/views/website/edit/BasicAuthSection.tsx:112
 msgid "Add User"
 msgstr ""
 
-#: src/views/apps/pureftpd/IndexView.tsx:205
+#: src/views/apps/pureftpd/IndexView.tsx:204
 #: src/views/backup/StorageModal.tsx:284
 #: src/views/backup/StorageModal.tsx:338
 #: src/views/container/ImagePullModal.tsx:134
@@ -6010,14 +6001,14 @@ msgstr ""
 msgid "Enter username"
 msgstr ""
 
-#: src/views/apps/pureftpd/IndexView.tsx:209
-#: src/views/apps/pureftpd/IndexView.tsx:240
+#: src/views/apps/pureftpd/IndexView.tsx:208
+#: src/views/apps/pureftpd/IndexView.tsx:239
 #: src/views/apps/stalwart/AccountView.tsx:290
 #: src/views/apps/stalwart/AccountView.tsx:371
 msgid "It is recommended to use the generator to generate a random password"
 msgstr ""
 
-#: src/views/apps/pureftpd/IndexView.tsx:214
+#: src/views/apps/pureftpd/IndexView.tsx:213
 #: src/views/apps/rsync/ModuleModal.tsx:73
 #: src/views/apps/rsync/ModulesView.tsx:60
 #: src/views/container/ComposeView.tsx:88
@@ -6030,7 +6021,7 @@ msgstr ""
 msgid "Directory"
 msgstr ""
 
-#: src/views/apps/pureftpd/IndexView.tsx:218
+#: src/views/apps/pureftpd/IndexView.tsx:217
 msgid "Enter the directory authorized to the user"
 msgstr ""
 
@@ -6225,7 +6216,7 @@ msgstr ""
 msgid "maxmemory is not configured, memory usage can grow without limit. Set a memory limit and eviction policy in Parameter Tuning."
 msgstr ""
 
-#: src/views/apps/rocketmq/IndexView.tsx:52
+#: src/views/apps/rocketmq/IndexView.tsx:51
 msgid "This modifies the RocketMQ broker configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
@@ -6265,13 +6256,13 @@ msgstr ""
 msgid "JVM"
 msgstr ""
 
-#: src/views/apps/rsync/IndexView.tsx:20
+#: src/views/apps/rsync/IndexView.tsx:19
 #: src/views/environment/php/OpcacheTab.tsx:40
-#: src/views/environment/PHPView.tsx:95
+#: src/views/environment/PHPView.tsx:94
 msgid "Module Management"
 msgstr ""
 
-#: src/views/apps/rsync/IndexView.tsx:38
+#: src/views/apps/rsync/IndexView.tsx:37
 msgid "This modifies the Rsync main configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
@@ -6556,11 +6547,11 @@ msgstr ""
 msgid "The mail server has not written any log yet"
 msgstr ""
 
-#: src/views/apps/stalwart/IndexView.tsx:57
+#: src/views/apps/stalwart/IndexView.tsx:56
 msgid "Mailboxes"
 msgstr ""
 
-#: src/views/apps/stalwart/IndexView.tsx:58
+#: src/views/apps/stalwart/IndexView.tsx:57
 msgid "Mail Queue"
 msgstr ""
 
@@ -6953,15 +6944,15 @@ msgstr ""
 msgid "e.g. KEY=\"value\",FOO=\"bar\""
 msgstr ""
 
-#: src/views/apps/supervisor/IndexView.tsx:37
+#: src/views/apps/supervisor/IndexView.tsx:36
 msgid "Process Management"
 msgstr ""
 
-#: src/views/apps/supervisor/IndexView.tsx:58
+#: src/views/apps/supervisor/IndexView.tsx:57
 msgid "This modifies the Supervisor main configuration file. If you do not understand the meaning of each parameter, please do not modify it randomly!"
 msgstr ""
 
-#: src/views/apps/supervisor/IndexView.tsx:72
+#: src/views/apps/supervisor/IndexView.tsx:71
 msgid "Daemon Logs"
 msgstr ""
 
@@ -7256,7 +7247,7 @@ msgid "Select websites for certificate deployment"
 msgstr ""
 
 #: src/views/cert/CertModal.tsx:174
-#: src/views/cert/IndexView.tsx:74
+#: src/views/cert/IndexView.tsx:73
 #: src/views/cert/ObtainModal.tsx:179
 #: src/views/cert/ObtainModal.tsx:211
 msgid "Account"
@@ -7276,7 +7267,7 @@ msgid "The {cert} and {key} in the script will be replaced with the certificate 
 msgstr ""
 
 #: src/views/cert/CertModal.tsx:212
-#: src/views/cert/IndexView.tsx:75
+#: src/views/cert/IndexView.tsx:74
 #: src/views/website/edit/DnsModal.tsx:44
 msgid "DNS"
 msgstr ""
@@ -7557,7 +7548,7 @@ msgid "Create Compose"
 msgstr ""
 
 #: src/views/container/ComposeFormModal.tsx:104
-#: src/views/container/IndexView.tsx:19
+#: src/views/container/IndexView.tsx:18
 msgid "Compose"
 msgstr ""
 
@@ -8191,19 +8182,19 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: src/views/container/IndexView.tsx:18
+#: src/views/container/IndexView.tsx:17
 msgid "Containers"
 msgstr ""
 
-#: src/views/container/IndexView.tsx:20
+#: src/views/container/IndexView.tsx:19
 msgid "Images"
 msgstr ""
 
-#: src/views/container/IndexView.tsx:21
+#: src/views/container/IndexView.tsx:20
 msgid "Networks"
 msgstr ""
 
-#: src/views/container/IndexView.tsx:22
+#: src/views/container/IndexView.tsx:21
 msgid "Volumes"
 msgstr ""
 
@@ -9091,15 +9082,15 @@ msgstr ""
 msgid "Reload the service to apply the changes"
 msgstr ""
 
-#: src/views/environment/PHPView.tsx:97
+#: src/views/environment/PHPView.tsx:96
 msgid "Configuration"
 msgstr ""
 
-#: src/views/environment/PHPView.tsx:113
+#: src/views/environment/PHPView.tsx:112
 msgid "PHP requests are handled by OpenLiteSpeed over LSAPI and do not go through php-fpm, so its stopped state does not affect websites."
 msgstr ""
 
-#: src/views/environment/PHPView.tsx:116
+#: src/views/environment/PHPView.tsx:115
 msgid "Processes are managed by OpenLiteSpeed under LSAPI, so php-fpm metrics do not apply here. Live status is on the OpenLiteSpeed app page."
 msgstr ""
 
@@ -9757,47 +9748,47 @@ msgstr ""
 msgid "Leave empty to match all addresses"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:51
+#: src/views/firewall/IndexView.tsx:50
 msgid "Port Rules"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:52
+#: src/views/firewall/IndexView.tsx:51
 msgid "IP Rules"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:53
+#: src/views/firewall/IndexView.tsx:52
 msgid "IP Subscriptions"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:54
+#: src/views/firewall/IndexView.tsx:53
 #: src/views/firewall/RuleView.tsx:247
 msgid "Port Forwarding"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:55
+#: src/views/firewall/IndexView.tsx:54
 #: src/views/firewall/scan/SettingPane.tsx:128
 msgid "Scan Awareness"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:56
+#: src/views/firewall/IndexView.tsx:55
 msgid "Tamper Protection"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:85
+#: src/views/firewall/IndexView.tsx:84
 #: src/views/log/OperationLog.tsx:22
 msgid "Firewall"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:106
+#: src/views/firewall/IndexView.tsx:105
 msgid "The firewall is not enabled"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:107
+#: src/views/firewall/IndexView.tsx:106
 #: src/views/firewall/SettingView.tsx:92
 msgid "Current firewall: %{ name }"
 msgstr ""
 
-#: src/views/firewall/IndexView.tsx:121
+#: src/views/firewall/IndexView.tsx:120
 #: src/views/firewall/SettingView.tsx:93
 msgid "No supported firewall detected, please install firewalld or ufw"
 msgstr ""
@@ -10117,7 +10108,7 @@ msgstr ""
 #: src/views/firewall/shared.tsx:87
 #: src/views/log/OperationLog.tsx:10
 #: src/views/setting/SettingBase.tsx:16
-#: src/views/toolbox/IndexView.tsx:32
+#: src/views/toolbox/IndexView.tsx:31
 msgid "Panel"
 msgstr ""
 
@@ -10217,6 +10208,10 @@ msgstr ""
 msgid "Environment Information"
 msgstr ""
 
+#: src/views/home/IndexView.tsx:131
+msgid "AcePanel"
+msgstr ""
+
 #: src/views/home/IndexView.tsx:151
 msgid "Panel restarting..."
 msgstr ""
@@ -10247,7 +10242,7 @@ msgid "Restart Panel"
 msgstr ""
 
 #: src/views/home/IndexView.tsx:233
-#: src/views/task/IndexView.tsx:15
+#: src/views/task/IndexView.tsx:14
 msgid "Scheduled Tasks"
 msgstr ""
 
@@ -10330,7 +10325,7 @@ msgstr ""
 #: src/views/toolbox/BenchmarkView.tsx:110
 #: src/views/toolbox/BenchmarkView.tsx:228
 #: src/views/toolbox/BenchmarkView.tsx:252
-#: src/views/toolbox/IndexView.tsx:27
+#: src/views/toolbox/IndexView.tsx:26
 msgid "Disk"
 msgstr ""
 
@@ -10621,9 +10616,9 @@ msgstr ""
 
 #: src/views/log/OperationLog.tsx:31
 #: src/views/log/OperationLog.tsx:39
-#: src/views/monitor/IndexView.tsx:18
+#: src/views/monitor/IndexView.tsx:17
 #: src/views/monitor/metrics.ts:20
-#: src/views/toolbox/IndexView.tsx:25
+#: src/views/toolbox/IndexView.tsx:24
 #: src/views/toolbox/PanelView.tsx:62
 #: src/views/toolbox/PanelView.tsx:73
 msgid "System"
@@ -10649,42 +10644,42 @@ msgstr ""
 msgid "Auth Method"
 msgstr ""
 
-#: src/views/login/IndexView.tsx:84
+#: src/views/login/IndexView.tsx:83
 msgid "Login successful!"
 msgstr ""
 
-#: src/views/login/IndexView.tsx:125
+#: src/views/login/IndexView.tsx:124
 msgid "Failed to get encryption public key, please refresh the page and try again"
 msgstr ""
 
-#: src/views/login/IndexView.tsx:171
+#: src/views/login/IndexView.tsx:164
 msgid "Authenticating with passkey..."
 msgstr ""
 
-#: src/views/login/IndexView.tsx:213
+#: src/views/login/IndexView.tsx:206
 #: src/views/setting/TwoFaModal.tsx:81
 msgid "2FA Code"
 msgstr ""
 
-#: src/views/login/IndexView.tsx:227
+#: src/views/login/IndexView.tsx:220
 msgid "Safe Login"
 msgstr ""
 
-#: src/views/login/IndexView.tsx:230
+#: src/views/login/IndexView.tsx:223
 msgid "Remember Me"
 msgstr ""
 
-#: src/views/login/IndexView.tsx:240
+#: src/views/login/IndexView.tsx:233
 msgid "Login with Passkey"
 msgstr ""
 
-#: src/views/login/IndexView.tsx:251
+#: src/views/login/IndexView.tsx:244
 msgid "Passkey login failed, please use username and password."
 msgstr ""
 
-#: src/views/login/IndexView.tsx:276
-#: src/views/login/IndexView.tsx:284
-#: src/views/login/IndexView.tsx:290
+#: src/views/login/IndexView.tsx:266
+#: src/views/login/IndexView.tsx:274
+#: src/views/login/IndexView.tsx:280
 msgid "Captcha Code"
 msgstr ""
 
@@ -10747,7 +10742,7 @@ msgstr ""
 
 #: src/views/monitor/AlertRuleModal.tsx:127
 #: src/views/monitor/AlertRuleView.tsx:105
-#: src/views/monitor/IndexView.tsx:21
+#: src/views/monitor/IndexView.tsx:20
 #: src/views/monitor/SettingView.tsx:119
 msgid "Notify Channels"
 msgstr ""
@@ -10875,11 +10870,11 @@ msgstr ""
 msgid "Total Write"
 msgstr ""
 
-#: src/views/monitor/IndexView.tsx:19
+#: src/views/monitor/IndexView.tsx:18
 msgid "Alert Rules"
 msgstr ""
 
-#: src/views/monitor/IndexView.tsx:20
+#: src/views/monitor/IndexView.tsx:19
 msgid "Alert Records"
 msgstr ""
 
@@ -11643,11 +11638,11 @@ msgstr ""
 msgid "Enter user email"
 msgstr ""
 
-#: src/views/setting/IndexView.tsx:140
+#: src/views/setting/IndexView.tsx:139
 msgid "Certificate refreshed successfully"
 msgstr ""
 
-#: src/views/setting/IndexView.tsx:171
+#: src/views/setting/IndexView.tsx:170
 msgid "Panel is restarting, page will refresh in 5 seconds"
 msgstr ""
 
@@ -12945,19 +12940,19 @@ msgstr ""
 msgid "Auto-mount (fstab)"
 msgstr ""
 
-#: src/views/toolbox/IndexView.tsx:28
+#: src/views/toolbox/IndexView.tsx:27
 msgid "Log Clean"
 msgstr ""
 
-#: src/views/toolbox/IndexView.tsx:29
+#: src/views/toolbox/IndexView.tsx:28
 msgid "WebHook"
 msgstr ""
 
-#: src/views/toolbox/IndexView.tsx:30
+#: src/views/toolbox/IndexView.tsx:29
 msgid "Benchmark"
 msgstr ""
 
-#: src/views/toolbox/IndexView.tsx:31
+#: src/views/toolbox/IndexView.tsx:30
 msgid "Migration"
 msgstr ""
 
@@ -14631,7 +14626,7 @@ msgstr ""
 msgid "Add Custom Config"
 msgstr ""
 
-#: src/views/website/IndexView.tsx:23
+#: src/views/website/IndexView.tsx:22
 msgid "Stats"
 msgstr ""
 

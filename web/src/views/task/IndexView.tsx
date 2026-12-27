@@ -10,7 +10,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'cron', label: $gettext('Scheduled Tasks') },
         { key: 'task', label: $gettext('Panel Tasks') },

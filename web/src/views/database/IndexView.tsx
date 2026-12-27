@@ -42,7 +42,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         ...types.map((type) => ({ key: type, label: databaseFeatures(type).label })),
         { key: 'user', label: $gettext('User') },

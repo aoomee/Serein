@@ -174,14 +174,9 @@ msgstr "Сертификат"
 msgid "Private Key"
 msgstr "Закрытый ключ"
 
-#: src/components/common/AppFooter.tsx:8
 #: src/views/home/IndexView.tsx:131
 msgid "AcePanel"
 msgstr "AcePanel"
-
-#: src/components/common/AppFooter.tsx:8
-msgid "All Rights Reserved."
-msgstr "Все права защищены."
 
 #: src/components/common/AppProvider.tsx:41
 #: src/utils/rules.ts:11

@@ -136,7 +136,7 @@ export default function RuntimeView() {
   const header = { title, extra: <CliButton setCli={() => setCli(slug)} /> }
 
   return (
-    <PageContainer showFooter bare>
+    <PageContainer bare>
       {mirror ? (
         <FormSection {...header}>
           <MirrorSetting runtime={runtime} slug={slug} mirror={mirror} />

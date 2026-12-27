@@ -15,7 +15,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'modules', label: $gettext('Module Management') },
         { key: 'config', label: $gettext('Main Configuration') },

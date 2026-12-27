@@ -18,7 +18,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'process', label: $gettext('Process') },
         { key: 'network', label: $gettext('Network') },

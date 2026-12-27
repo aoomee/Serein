@@ -26,7 +26,6 @@ import { Navigate, useNavigate } from 'react-router'
 
 import user from '@/api/panel/user'
 import logoImg from '@/assets/images/logo.svg'
-import AppFooter from '@/components/common/AppFooter'
 import { usePx } from '@/design/scale'
 import { useAsyncPending } from '@/hooks/useAsyncPending'
 import { useThemeStore } from '@/stores'
@@ -147,16 +146,10 @@ export default function IndexView() {
   if (isLogin) return <Navigate to={redirect} replace />
 
   return (
-    <div
-      className={clsx(
-        // 上下两行等高，卡片始终居中
-        'grid h-full cus-scroll-y grid-rows-[1fr_auto_1fr] justify-items-center gap-6 p-4',
-        styles.backdrop,
-      )}
-    >
+    <div className={clsx('flex h-full cus-scroll-y p-4', styles.backdrop)}>
       <ConfigProvider theme={{ token: { controlHeightLG: px(48) } }}>
         <Card
-          className="row-start-2 w-full max-w-110 shadow-md"
+          className="m-auto w-full max-w-110 shrink-0 shadow-md"
           classNames={{ body: 'p-6 md:p-10' }}
         >
           <Flex vertical align="center" gap="medium" className="mb-8">
@@ -253,9 +246,6 @@ export default function IndexView() {
           )}
         </Card>
       </ConfigProvider>
-      <div className="row-start-3 self-end">
-        <AppFooter />
-      </div>
     </div>
   )
 }

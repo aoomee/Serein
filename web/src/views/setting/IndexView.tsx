@@ -83,7 +83,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         {
           key: 'base',

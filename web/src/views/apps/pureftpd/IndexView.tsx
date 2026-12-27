@@ -39,7 +39,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'users', label: $gettext('User Management') },
         { key: 'config-tune', label: $gettext('Parameter Tuning') },

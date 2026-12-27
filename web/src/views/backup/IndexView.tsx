@@ -12,7 +12,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'website', label: $gettext('Website') },
         ...databaseTypes

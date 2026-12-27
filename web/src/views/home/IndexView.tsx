@@ -47,7 +47,7 @@ export default function IndexView() {
   useEffect(() => () => setPaused(false), [])
 
   return (
-    <PageContainer showFooter bare>
+    <PageContainer bare>
       {window.location.protocol === 'http:' && (
         <Alert
           showIcon

@@ -13,7 +13,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'system', label: $gettext('System') },
         { key: 'rule', label: $gettext('Alert Rules') },

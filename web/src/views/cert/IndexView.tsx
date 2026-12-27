@@ -68,7 +68,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'cert', label: $gettext('Certificate') },
         { key: 'account', label: $gettext('Account') },

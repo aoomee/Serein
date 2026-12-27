@@ -29,7 +29,6 @@ export default function MysqlIndex({ api, name, slug }: MysqlIndexProps) {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'status', label: $gettext('Running Status') },
         { key: 'config', label: $gettext('Main Configuration') },

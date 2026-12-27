@@ -10,7 +10,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'all', label: $gettext('All') },
         ...Object.entries(typeLabels()).map(([key, label]) => ({ key, label })),

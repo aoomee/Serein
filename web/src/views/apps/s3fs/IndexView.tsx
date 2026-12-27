@@ -94,7 +94,7 @@ export default function IndexView() {
   )
 
   return (
-    <PageContainer showFooter>
+    <PageContainer>
       <TableToolbar extra={<RefreshButton loading={loading} onClick={refresh} />}>
         {addButton}
       </TableToolbar>

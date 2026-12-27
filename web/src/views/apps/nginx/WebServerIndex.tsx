@@ -46,7 +46,6 @@ export default function WebServerIndex({
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'status', label: $gettext('Running Status') },
         { key: 'config', label: $gettext('Main Configuration') },

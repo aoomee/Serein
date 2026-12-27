@@ -13,7 +13,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'container', label: $gettext('Containers') },
         { key: 'compose', label: $gettext('Compose') },

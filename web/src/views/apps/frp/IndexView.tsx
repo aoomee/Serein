@@ -33,7 +33,7 @@ export default function IndexView() {
 
   if (server.isPending || client.isPending) {
     return (
-      <PageContainer showFooter>
+      <PageContainer>
         <Skeleton active />
       </PageContainer>
     )
@@ -87,7 +87,6 @@ function FrpPage({ defaultService }: { defaultService: Service }) {
 
   return (
     <PageContainer
-      showFooter
       tabs={tabs}
       activeTab={currentTab}
       onTabChange={(key) => setView(`${service}/${key}`)}

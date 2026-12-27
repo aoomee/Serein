@@ -24,7 +24,6 @@ export default function IndexView() {
 
   return (
     <PageContainer
-      showFooter
       tabs={[
         { key: 'jails', label: $gettext('Rule Management') },
         { key: 'whitelist', label: $gettext('IP Whitelist') },

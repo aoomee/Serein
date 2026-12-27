@@ -174,14 +174,9 @@ msgstr "憑證"
 msgid "Private Key"
 msgstr "私鑰"
 
-#: src/components/common/AppFooter.tsx:8
 #: src/views/home/IndexView.tsx:131
 msgid "AcePanel"
 msgstr "AcePanel"
-
-#: src/components/common/AppFooter.tsx:8
-msgid "All Rights Reserved."
-msgstr "版權所有"
 
 #: src/components/common/AppProvider.tsx:41
 #: src/utils/rules.ts:11

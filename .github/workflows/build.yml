@@ -61,7 +61,7 @@ jobs:
           path: pkg/embed/frontend
       - name: Set build info
         run: |
-          tag=$(git describe --tags --abbrev=0 2>/dev/null || echo v0.0.0)
+          tag=$(git describe --tags --abbrev=0 2>/dev/null || true)
           echo "VERSION=${tag#v}" >> "$GITHUB_ENV"
           echo "BUILD_TIME=$(date -u '+%F %T UTC')" >> $GITHUB_ENV
           echo "COMMIT_HASH=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
@@ -76,7 +76,9 @@ jobs:
           GOARCH: ${{ matrix.goarch }}
         run: |
           LDFLAGS="-s -w --extldflags '-static'"
-          LDFLAGS="${LDFLAGS} -X 'github.com/acepanel/panel/v3/internal/app.Version=${VERSION}'"
+          if [ -n "${VERSION}" ]; then
+            LDFLAGS="${LDFLAGS} -X 'github.com/acepanel/panel/v3/internal/app.Version=${VERSION}'"
+          fi
           LDFLAGS="${LDFLAGS} -X 'github.com/acepanel/panel/v3/internal/app.BuildTime=${BUILD_TIME}'"
           LDFLAGS="${LDFLAGS} -X 'github.com/acepanel/panel/v3/internal/app.CommitHash=${COMMIT_HASH}'"
           LDFLAGS="${LDFLAGS} -X 'github.com/acepanel/panel/v3/internal/app.GoVersion=${GO_VERSION}'"

@@ -46,6 +46,8 @@ func TestRemoteScript(t *testing.T) {
 		switch r.URL.Path {
 		case "/args.sh":
 			_, _ = io.WriteString(w, `printf '%s|' "$@"`)
+		case "/empty.sh":
+			w.WriteHeader(http.StatusNoContent)
 		case "/fail.sh":
 			_, _ = io.WriteString(w, "echo ran; exit 9")
 		default:
@@ -57,6 +59,18 @@ func TestRemoteScript(t *testing.T) {
 	out, err := Exec(t.Context(), RemoteScript(srv.URL+"/args.sh", "install", "it's", "$HOME", ""))
 	must.NoError(t, err)
 	check.Equal(t, out, "install|it's|$HOME||")
+
+	out, err = Exec(t.Context(), RemoteScriptWithSed(srv.URL+"/args.sh", "s/printf/printf/", "it's", "$HOME"))
+	must.NoError(t, err)
+	check.Equal(t, out, "it's|$HOME|")
+
+	for _, rules := range []string{"", "s/x/y/"} {
+		_, err = Exec(t.Context(), RemoteScriptWithSed(srv.URL+"/empty.sh", rules))
+		check.Error(t, err)
+	}
+	out, err = Exec(t.Context(), RemoteScriptWithSed(srv.URL+"/fail.sh", "s/exit 9/if then/"))
+	check.Error(t, err)
+	check.Equal(t, out, "")
 
 	out, err = Exec(t.Context(), RemoteScript(srv.URL+"/fail.sh"))
 	check.Equal(t, out, "ran")

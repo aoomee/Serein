@@ -22,7 +22,7 @@ var (
 
 // 构建时通过 ldflags 注入
 var (
-	Version    = "0.0.0"
+	Version    = "3.4.2"
 	BuildTime  string
 	CommitHash string
 	GoVersion  string

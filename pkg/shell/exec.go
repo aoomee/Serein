@@ -39,9 +39,19 @@ func Execf(ctx context.Context, format string, args ...any) (string, error) {
 
 // RemoteScript 生成下载并执行远程脚本的命令，args 为位置参数
 func RemoteScript(url string, args ...string) string {
+	return RemoteScriptWithSed(url, "", args...)
+}
+
+// RemoteScriptWithSed 下载成功后先按固定规则处理脚本，语法检查通过才执行
+func RemoteScriptWithSed(url, rules string, args ...string) string {
 	// 不用 curl | bash，管道会掩盖下载失败
 	var cmd strings.Builder
-	cmd.WriteString("script=$(curl -sSLm 10 --fail --retry 3 " + Quote(url) + ") && bash -s --")
+	cmd.WriteString("script=$(curl -sSLm 10 --fail --retry 3 " + Quote(url) + ")")
+	if rules != "" {
+		cmd.WriteString(` && script=$(sed -E ` + Quote(rules) + ` <<<"$script") && bash -n <<<"$script"`)
+	}
+	// 部分 curl 版本开启重试后会对失败的空响应返回成功。
+	cmd.WriteString(` && { [[ "$script" =~ [^[:space:]] ]] || { echo 'Empty installer response' >&2; exit 22; }; } && bash -s --`)
 	for _, arg := range args {
 		cmd.WriteString(" " + Quote(arg))
 	}

@@ -153,6 +153,9 @@ func (r *appRepo) ResolveScript(item *api.App, matchChannel, action, execVersion
 		return "", errors.New(r.t.Get("app %s not support current panel version", item.Name))
 	}
 
+	if action == "install" {
+		return shell.RemoteScriptWithSed(shellUrl, installScriptRules(item.Slug), shellChannel, shellVersion), nil
+	}
 	return shell.RemoteScript(shellUrl, shellChannel, shellVersion), nil
 }
 

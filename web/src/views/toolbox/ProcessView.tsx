@@ -233,7 +233,7 @@ export default function ProcessView() {
   ]
 
   return (
-    <div className="flex h-[calc(100dvh-15.5rem)] min-h-100 flex-col max-md:h-[calc(100dvh-13rem)]">
+    <div className="flex min-h-100 flex-1 flex-col">
       <TableToolbar
         extra={
           <>

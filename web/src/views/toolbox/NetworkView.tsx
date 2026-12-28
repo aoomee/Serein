@@ -31,8 +31,7 @@ const stateOptions = toOptions([
 ])
 
 // 标签行可能换行，由整块定高，表格占满剩余部分
-const fillClass =
-  'h-[calc(100dvh-15.5rem)] min-h-100 max-md:h-[calc(100dvh-13rem)] [&_:is(.ant-tabs-body,.ant-tabs-content)]:h-full'
+const fillClass = 'min-h-100 flex-1 [&_:is(.ant-tabs-body,.ant-tabs-content)]:h-full'
 
 export default function NetworkView() {
   const [tab, setTab] = useState('connections')

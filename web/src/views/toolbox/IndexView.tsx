@@ -18,6 +18,7 @@ export default function IndexView() {
 
   return (
     <PageContainer
+      flex={currentTab === 'process' || currentTab === 'network'}
       tabs={[
         { key: 'process', label: $gettext('Process') },
         { key: 'network', label: $gettext('Network') },

@@ -1,5 +1,4 @@
 import { useResponsive } from '@/hooks/useResponsive'
-import ContextMenu from '@/layouts/tab/components/ContextMenu'
 import AppTab from '@/layouts/tab/IndexView'
 import { translateTitle } from '@/locales/menu'
 import { useCurrentTitle } from '@/router/useCurrentPage'
@@ -30,12 +29,10 @@ export default function IndexView({
           </span>
         </>
       ) : headingRef ? (
-        <ContextMenu path="/">
-          <div
-            ref={headingRef}
-            className="min-w-0 flex-1 border-e border-border-default ps-1.5 pe-4 leading-normal"
-          />
-        </ContextMenu>
+        <div
+          ref={headingRef}
+          className="min-w-0 flex-1 border-e border-border-default ps-1.5 pe-4 leading-normal"
+        />
       ) : (
         <AppTab />
       )}

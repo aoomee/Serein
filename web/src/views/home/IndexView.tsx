@@ -19,6 +19,7 @@ import LoadError from '@/components/system/LoadError'
 import PageContainer from '@/components/system/PageContainer'
 import { useResponsive } from '@/hooks/useResponsive'
 import { HeadingSlot } from '@/layouts/header/heading'
+import ContextMenu from '@/layouts/tab/components/ContextMenu'
 import { useTabStore, useVisibleMenus } from '@/stores'
 import { formatDuration } from '@/utils/common'
 import { confirmAction } from '@/utils/confirm'
@@ -97,7 +98,7 @@ export default function IndexView() {
           )}
         />
       )}
-      {slot ? createPortal(heading, slot) : heading}
+      {slot ? createPortal(<ContextMenu path="/">{heading}</ContextMenu>, slot) : heading}
       <Counts />
       <ResourceOverview {...source} />
       {/* 右侧图表随左侧两块的总高度伸缩，窄屏排成一列 */}

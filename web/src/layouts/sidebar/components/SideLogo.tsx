@@ -19,8 +19,8 @@ export default function SideLogo() {
       to="/"
       aria-label={name}
       className={clsx(
-        'flex h-13 shrink-0 items-center gap-2.5 border-b border-border-default',
-        compact ? 'justify-center px-0' : 'px-2',
+        'flex h-13 shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-bg-elevated shadow-sm',
+        compact ? 'px-0' : 'px-2',
       )}
       onClick={() => setDrawerOpen(false)}
     >

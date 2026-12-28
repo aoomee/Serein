@@ -58,7 +58,7 @@ export default function QuickApps() {
     }
     if (!apps.length) {
       return (
-        <div className="flex items-center justify-between gap-2 rounded-lg bg-bg-subtle p-3">
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-bg-subtle p-3">
           <Typography.Text type="secondary">
             {$gettext('You have not set any apps to display here!')}
           </Typography.Text>
@@ -68,7 +68,7 @@ export default function QuickApps() {
     }
     return (
       <Spin spinning={isPending}>
-        <div className="flex flex-wrap gap-2.5 *:min-w-0 *:flex-[1_1_28%] max-md:gap-2 max-md:*:flex-[1_1_43%]">
+        <div className="flex flex-wrap gap-2.5 *:min-w-0 *:flex-[1_1_max(9rem,28%)] max-md:gap-2 max-md:*:flex-[1_1_43%] lg:max-xl:gap-y-1.5">
           <Suspense
             fallback={apps.map((item) => (
               <AppTile key={item.slug} {...item} />
@@ -151,21 +151,25 @@ function AppTile({ slug, name, version }: HomeApp) {
     <Link
       to={`/apps/${slug}`}
       draggable={false}
-      className="group relative block rounded-lg bg-bg-subtle px-3 py-[clamp(0.375rem,calc(4vh-1.4rem),1.5rem)] transition-colors hover:bg-brand-subtle max-md:p-2 lg:max-xl:px-2"
+      className="group @container flex items-center justify-center rounded-xl bg-bg-subtle py-[clamp(0.5rem,calc(4vh-1.4rem),1.5rem)] transition-colors hover:bg-brand-subtle max-md:py-3 lg:max-xl:py-1"
     >
-      <Flex align="center" gap="small">
-        <LocalIcon type="app" name={slug} size={30} />
-        <Flex vertical className="min-w-0 flex-1 pointer-coarse:pe-4">
-          <Typography.Text strong ellipsis={{ tooltip: name }}>
-            {name}
-          </Typography.Text>
-          <Typography.Text type="secondary" className="text-xs" ellipsis={{ tooltip: version }}>
-            {version}
-          </Typography.Text>
-        </Flex>
+      {/* 图标和手柄等宽，应用名称和版本始终共用卡片中线。 */}
+      <span className="flex w-10 shrink-0 justify-center @max-[10.25rem]:w-8">
+        <LocalIcon
+          type="app"
+          name={slug}
+          className="text-[1.75rem] @max-[10.25rem]:text-[1.375rem]"
+        />
+      </span>
+      <Flex vertical className="max-w-32 min-w-0 flex-1 text-center">
+        <Typography.Text strong className="@max-[9.5rem]:text-xs" ellipsis={{ tooltip: name }}>
+          {name}
+        </Typography.Text>
+        <Typography.Text type="secondary" className="text-xs" ellipsis={{ tooltip: version }}>
+          {version}
+        </Typography.Text>
       </Flex>
-      {/* 悬停时盖在文字末尾，触屏上常驻并为它留出位置 */}
-      <span className="absolute inset-y-0 end-0 flex items-center rounded-e-xl bg-linear-to-l from-bg-elevated from-65% to-transparent ps-5 pe-1.5 opacity-0 transition-opacity *:size-6 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:bg-none pointer-coarse:opacity-100 pointer-coarse:*:size-8">
+      <span className="flex w-10 shrink-0 justify-center opacity-55 transition-opacity *:size-8 group-hover:opacity-100 focus-within:opacity-100 @max-[10.25rem]:w-8 pointer-coarse:opacity-100">
         <DragHandle />
       </span>
     </Link>

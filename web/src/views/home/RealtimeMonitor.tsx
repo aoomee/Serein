@@ -209,7 +209,7 @@ export default function RealtimeMonitor({
           {metrics.map(({ label, value }) => (
             <div
               key={label}
-              className="flex flex-col items-center justify-center rounded-lg bg-bg-subtle p-2 text-center [&_.ant-statistic-content]:text-base [&_.ant-statistic-content]:font-semibold [&_.ant-statistic-content]:tabular-nums [&_.ant-statistic-title]:text-xs"
+              className="flex flex-col items-center justify-center rounded-xl bg-bg-subtle p-2 text-center [&_.ant-statistic-content]:text-base [&_.ant-statistic-content]:font-semibold [&_.ant-statistic-content]:tabular-nums [&_.ant-statistic-title]:text-xs"
             >
               <Statistic title={label} value={value ?? '-'} />
             </div>

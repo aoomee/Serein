@@ -269,12 +269,12 @@ function Counts() {
           className="group flex min-w-fit flex-1 items-center justify-center gap-3 border-border-default px-3 not-first:border-s max-lg:text-center max-md:px-0.5 lg:px-4"
         >
           <div className="min-w-0 max-lg:w-full lg:min-w-14">
-            <div className="text-xs font-medium text-text-secondary md:text-base">{label}</div>
+            <div className="text-xs font-medium text-text-secondary xl:text-base">{label}</div>
             <div className="text-2xl font-semibold tracking-tight text-text-primary tabular-nums max-md:text-xl">
               {value ?? '-'}
             </div>
           </div>
-          <span className="order-first flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-subtle text-xl text-brand transition-colors group-hover:bg-brand group-hover:text-white max-lg:hidden">
+          <span className="order-first flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-subtle text-xl text-brand transition-colors group-hover:bg-brand group-hover:text-white max-lg:hidden">
             {icon}
           </span>
         </Link>
@@ -314,10 +314,10 @@ function EnvironmentInfo({ info, error, onRetry }: EnvironmentInfoProps) {
       {items.map(([label, value]) => (
         <div
           key={label}
-          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 py-1.5 [@media(max-height:850px)_and_(min-width:1024px)]:py-1"
+          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 py-1.5 lg:max-xl:gap-x-2 [@media(max-height:850px)_and_(min-width:1024px)]:py-1"
         >
-          <dt className="text-xs font-medium text-text-secondary md:text-base">{label}</dt>
-          <dd className="m-0 text-end font-mono text-xs wrap-anywhere text-text-primary md:text-[0.8125rem]">
+          <dt className="text-xs font-medium text-text-secondary xl:text-base">{label}</dt>
+          <dd className="m-0 text-end font-mono text-xs wrap-anywhere text-text-primary xl:text-[0.8125rem]">
             {value}
           </dd>
         </div>

@@ -1,29 +1,29 @@
 import clsx from 'clsx'
 
-import { useResponsive } from '@/hooks/useResponsive'
 import MenuCollapse from '@/layouts/header/components/MenuCollapse'
-import { useThemeStore, useVisibleMenus } from '@/stores'
+import { useVisibleMenus } from '@/stores'
 
 import SideMenu from './SideMenu'
 
 /** 设置和折叠按钮固定在侧栏底部 */
-export default function SideSetting() {
-  const { isMobile } = useResponsive()
-  const collapsed = useThemeStore((state) => state.collapsed) && !isMobile
+export default function SideSetting({ collapsed }: { collapsed: boolean }) {
   const menus = useVisibleMenus().filter(({ group }) => group === 'setting')
 
   return (
     <div
       className={clsx(
-        'relative mt-1 flex shrink-0 flex-col justify-end border-t border-border-default transition-[height] duration-200',
-        collapsed ? 'h-23' : 'h-13',
+        'flex min-h-0 items-center gap-1.5',
+        collapsed && 'row-span-2 flex-col-reverse',
       )}
     >
-      <SideMenu menus={menus} className={collapsed ? undefined : 'pe-10'} />
+      <SideMenu
+        menus={menus}
+        className="h-full max-h-13 min-h-0 min-w-0 flex-1 self-end [&>.ant-menu-item]:h-full"
+      />
       <MenuCollapse
         className={clsx(
-          'absolute end-0 text-text-secondary transition-[bottom,background-color] duration-200 hover:bg-bg-subtle',
-          collapsed ? 'bottom-12' : 'bottom-0.5',
+          'h-full max-h-13 shrink-0 rounded-full bg-bg-elevated text-text-secondary hover:bg-brand-subtle',
+          collapsed ? 'min-h-0 w-full flex-1' : 'aspect-square w-auto self-end',
         )}
       />
     </div>

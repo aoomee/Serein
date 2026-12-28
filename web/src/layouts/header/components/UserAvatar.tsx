@@ -52,7 +52,7 @@ export default function UserAvatar() {
         <Button
           type="text"
           aria-label={username || $gettext('Unknown')}
-          className="ms-1 flex h-9 items-center gap-2 rounded-md bg-bg-subtle px-3 text-base font-medium hover:bg-brand-subtle max-[400px]:w-9 max-[400px]:p-0"
+          className="ms-1 flex h-9 items-center gap-2 rounded-full bg-bg-subtle px-3 text-base font-medium hover:bg-brand-subtle max-[400px]:w-9 max-[400px]:p-0"
         >
           <UserOutlined className="text-base text-brand" />
           <span className="max-w-28 truncate max-[400px]:hidden">

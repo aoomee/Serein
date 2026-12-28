@@ -34,9 +34,9 @@ export default function SideMenu({ menus, className }: SideMenuProps) {
     <Menu
       mode="inline"
       inlineIndent={px(14)}
-      className={clsx('border-e-0 bg-transparent py-1', className)}
+      className={clsx('border-e-0 bg-transparent before:hidden after:hidden', className)}
       selectedKeys={[parents[pathname.split('/')[1]!] ?? pathname]}
-      items={menus.map(({ path, title, group, icon: Icon }, index) => ({
+      items={menus.map(({ path, title, icon: Icon }) => ({
         key: path,
         icon: <Icon />,
         // 外层文字已有变色过渡，再叠一层会比图标慢一倍
@@ -46,10 +46,8 @@ export default function SideMenu({ menus, className }: SideMenuProps) {
           </Link>
         ),
         // 固定内边距和最小宽度，折叠动画中图标不移动也不被裁切
-        className: clsx(
-          'min-w-9 shrink-0 px-3.5',
-          index > 0 && menus[index - 1]!.group !== group && 'mt-1',
-        ),
+        className:
+          'min-w-9 bg-bg-elevated px-3.5 hover:bg-brand-subtle [&.ant-menu-item-selected]:bg-brand [&.ant-menu-item-selected]:text-text-inverse',
         onMouseEnter: () => preload(path),
       }))}
       onClick={({ key }) => handleClick(key)}

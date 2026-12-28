@@ -110,10 +110,10 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
     token: {
       controlPaddingHorizontal: px(12),
       controlPaddingHorizontalSM: px(10),
-      borderRadius: px(8),
-      borderRadiusLG: px(14),
-      borderRadiusSM: px(6),
-      borderRadiusXS: px(5),
+      borderRadius: px(18),
+      borderRadiusLG: px(24),
+      borderRadiusSM: px(12),
+      borderRadiusXS: px(10),
       fontFamily:
         "ui-rounded, 'SF Pro Rounded', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif",
       fontFamilyCode: "'JetBrains Mono Variable', ui-monospace, 'SF Mono', 'Consolas', monospace",
@@ -160,9 +160,9 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
     },
     components: {
       Button: {
-        borderRadius: px(8),
-        borderRadiusLG: px(8),
-        borderRadiusSM: px(8),
+        borderRadius: px(999),
+        borderRadiusLG: px(999),
+        borderRadiusSM: px(999),
         defaultShadow: 'none',
         primaryShadow: 'none',
         dangerShadow: 'none',
@@ -175,13 +175,13 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
         defaultActiveBorderColor: c.border,
       },
       Input: {
-        borderRadius: px(8),
-        borderRadiusLG: px(10),
+        borderRadius: px(18),
+        borderRadiusLG: px(20),
         activeShadow: dark ? '0 0 0 2px rgb(255 255 255 / 0.12)' : '0 0 0 2px rgb(17 17 20 / 0.08)',
       },
       Select: {
-        borderRadius: px(8),
-        borderRadiusLG: px(10),
+        borderRadius: px(18),
+        borderRadiusLG: px(20),
         optionSelectedBg: dark ? c.selected : '#f0f0f4',
         optionSelectedFontWeight: 500,
       },
@@ -193,7 +193,7 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
       Layout: { headerHeight: px(52), siderBg: 'transparent', lightSiderBg: 'transparent' },
 
       Card: {
-        borderRadiusLG: px(14),
+        borderRadiusLG: px(28),
         headerHeight: px(50),
         headerPadding: px(18),
         bodyPadding: px(18),
@@ -202,7 +202,7 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
           : '0 2px 12px -2px rgb(0 0 0 / 0.035), 0 1px 2px 0 rgb(0 0 0 / 0.02)',
       },
       Modal: {
-        borderRadiusLG: px(18),
+        borderRadiusLG: px(32),
         headerBg: c.popup,
         contentBg: c.popup,
       },
@@ -212,7 +212,7 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
         itemHeight: px(38),
         itemMarginBlock: px(0),
         itemMarginInline: px(0),
-        itemBorderRadius: px(8),
+        itemBorderRadius: px(999),
         collapsedWidth: px(48),
         itemBg: 'transparent',
         itemColor: textSecondary,
@@ -222,7 +222,7 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
         itemSelectedColor: c.brand,
       },
       Table: {
-        borderRadius: px(12),
+        borderRadius: px(22),
         cellPaddingBlock: px(8),
         headerBg: c.header,
         headerColor: textSecondary,
@@ -234,12 +234,12 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
         bodySortBg: c.card,
       },
       Tag: {
-        borderRadiusSM: px(8),
+        borderRadiusSM: px(999),
         colorSuccess: c.success[1],
         colorWarning: c.warning[1],
         colorError: c.error[1],
       },
-      Collapse: { borderRadiusLG: px(12), colorBorder: c.line, headerBg: c.card },
+      Collapse: { borderRadiusLG: px(22), colorBorder: c.line, headerBg: c.card },
       Statistic: { contentFontSize: px(18) },
       Tabs: {
         titleFontSizeLG: px(14),
@@ -254,13 +254,13 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
         colorBgContainer: c.popup,
       },
       Pagination: {
-        borderRadius: px(8),
+        borderRadius: px(999),
         colorPrimary: c.brand,
         colorPrimaryHover: c.brandHover,
       },
       Segmented: {
-        borderRadius: px(8),
-        borderRadiusSM: px(8),
+        borderRadius: px(999),
+        borderRadiusSM: px(999),
         trackBg: dark ? '#202b40' : '#f2f5fa',
         trackPadding: px(3),
         itemSelectedBg: dark ? '#33425c' : '#ffffff',
@@ -284,7 +284,7 @@ const buildTheme = (dark: boolean, scale: number): ThemeConfig => {
         handleBg: '#ffffff',
       },
       Alert: {
-        borderRadiusLG: px(12),
+        borderRadiusLG: px(22),
         colorInfo: textTertiary,
         colorInfoBg: c.card,
         colorInfoBorder: 'transparent',

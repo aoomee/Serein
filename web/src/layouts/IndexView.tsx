@@ -44,7 +44,7 @@ export default function IndexView() {
           size={240}
           open={drawerOpen}
           closable={false}
-          classNames={{ body: 'bg-bg-elevated' }}
+          classNames={{ body: 'bg-bg-base p-3' }}
           onClose={() => setDrawerOpen(false)}
         >
           <SideBar />
@@ -57,7 +57,7 @@ export default function IndexView() {
           collapsed={collapsed}
           width={siderWidth}
           collapsedWidth={px(64)}
-          className="overflow-hidden rounded-2xl bg-bg-elevated shadow-sm"
+          className="bg-transparent"
         >
           <SideBar />
         </Layout.Sider>

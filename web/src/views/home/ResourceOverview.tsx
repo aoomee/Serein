@@ -208,7 +208,7 @@ function Gauge({ title, percent, note, items, top, disk }: GaugeProps) {
       }
     >
       {isMobile ? (
-        <div className="cursor-pointer rounded-lg bg-bg-subtle px-2.5 py-2">
+        <div className="flex cursor-pointer flex-col justify-between rounded-xl bg-bg-subtle px-3 py-2.5">
           <Flex vertical>
             <span className="truncate font-medium">{title}</span>
             {noteText}

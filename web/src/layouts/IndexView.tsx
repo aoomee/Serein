@@ -1,4 +1,5 @@
 import { Drawer, Layout } from 'antd'
+import clsx from 'clsx'
 import { useEffect, useLayoutEffect } from 'react'
 import { useLocation } from 'react-router'
 
@@ -32,14 +33,14 @@ export default function IndexView() {
   }, [breakpoint, setCollapsed])
 
   return (
-    <Layout hasSider className="h-full">
+    <Layout hasSider className={clsx('h-full bg-bg-base', !isMobile && 'gap-2.5 p-2.5')}>
       {isMobile ? (
         <Drawer
           placement="left"
           size={240}
           open={drawerOpen}
           closable={false}
-          classNames={{ body: 'bg-bg-elevated p-0' }}
+          classNames={{ body: 'bg-bg-base p-3' }}
           onClose={() => setDrawerOpen(false)}
         >
           <SideBar />
@@ -51,15 +52,19 @@ export default function IndexView() {
           collapsible
           collapsed={collapsed}
           width={siderWidth}
-          // 含 1px 边框
-          collapsedWidth={px(56) + 1}
-          className="border-r border-border-default"
+          collapsedWidth={px(48)}
+          className="bg-transparent"
         >
           <SideBar />
         </Layout.Sider>
       )}
-      <Layout>
-        <Layout.Header className="flex items-center border-b border-border-default bg-bg-elevated px-4">
+      <Layout className={clsx('min-w-0 bg-transparent', !isMobile && 'gap-2.5')}>
+        <Layout.Header
+          className={clsx(
+            'flex items-center bg-transparent',
+            isMobile ? 'border-b border-border-default bg-bg-glass px-3 backdrop-blur-xl' : 'px-0',
+          )}
+        >
           <AppHeader />
         </Layout.Header>
         <HealthBanner />

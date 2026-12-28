@@ -1,4 +1,4 @@
-/* 登录页和更新画面的背景 */
+/* 登录页和更新画面的极简黑白灰微网格与柔光背景 */
 .backdrop {
   isolation: isolate;
 
@@ -10,27 +10,27 @@
     content: '';
   }
 
-  /* 两角的光晕 */
+  /* 极克制的单色环境光晕 */
   &::before {
     background:
       radial-gradient(
-        circle 70vmax at 0% 0%,
-        color-mix(in srgb, var(--color-brand) 22%, transparent),
-        transparent
+        circle 65vmax at 12% 8%,
+        color-mix(in srgb, var(--color-text-primary) 6%, transparent),
+        transparent 62%
       ),
       radial-gradient(
-        circle 70vmax at 100% 100%,
-        color-mix(in srgb, var(--color-info) 16%, transparent),
-        transparent
+        circle 60vmax at 88% 92%,
+        color-mix(in srgb, var(--color-text-primary) 5%, transparent),
+        transparent 62%
       );
   }
 
-  /* 以卡片为中心向外淡出的网格 */
+  /* 以卡片为中心向外淡出的细腻点阵网格 */
   &::after {
-    --line: color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+    --line: color-mix(in srgb, var(--color-text-primary) 6%, transparent);
     background:
-      linear-gradient(var(--line) 1px, transparent 1px) center / 3rem 3rem,
-      linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 3rem 3rem;
-    mask-image: radial-gradient(closest-side, #000, transparent);
+      linear-gradient(var(--line) 1px, transparent 1px) center / 2.75rem 2.75rem,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 2.75rem 2.75rem;
+    mask-image: radial-gradient(closest-side, #000 18%, transparent 100%);
   }
 }

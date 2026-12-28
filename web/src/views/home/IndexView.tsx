@@ -8,7 +8,7 @@ import {
 } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { Alert, Button, Card, Dropdown, Flex, Skeleton, Tooltip, Typography } from 'antd'
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 
 import home from '@/api/panel/home'
@@ -85,19 +85,17 @@ export default function IndexView() {
           )}
         />
       )}
-      <Card variant="borderless">
-        <Flex vertical gap="medium">
-          <Flex wrap align="center" justify="space-between" gap="small">
-            <Identity info={systemInfo} failed={!!error} />
-            <Actions onRestarted={() => setPaused(true)} />
-          </Flex>
-          <Counts />
+      <Flex vertical gap="small" className="gap-2.5 px-0.5 pt-0.5">
+        <Flex wrap align="center" justify="space-between" gap="small">
+          <Identity info={systemInfo} failed={!!error} />
+          <Actions onRestarted={() => setPaused(true)} />
         </Flex>
-      </Card>
+        <Counts />
+      </Flex>
       <ResourceOverview {...source} />
       {/* 右侧图表随左侧两块的总高度伸缩，窄屏排成一列 */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
+      <div className="grid gap-2.5 lg:grid-cols-2">
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-2.5">
           <QuickApps />
           <Card
             variant="borderless"
@@ -123,13 +121,13 @@ function Identity({ info, failed }: { info: any; failed: boolean }) {
   if (!info) return failed ? '-' : <Skeleton.Input active size="small" />
 
   return (
-    <Flex wrap align="baseline" className="min-w-0 gap-x-3">
-      <Typography.Title level={4} className="m-0 break-all">
+    <Flex wrap align="center" className="min-w-0 gap-2.5">
+      <Typography.Title level={4} className="m-0 tracking-tight break-all">
         {info.hostname}
       </Typography.Title>
-      <Typography.Text type="secondary">
+      <span className="inline-flex items-center rounded-full bg-bg-elevated px-3 py-0.5 text-xs font-medium text-text-secondary tabular-nums shadow-sm">
         {$gettext('AcePanel')} {info.panel_version}
-      </Typography.Text>
+      </span>
     </Flex>
   )
 }
@@ -240,21 +238,21 @@ function Counts() {
   ].filter(({ to, value }) => menus.some(({ path }) => path === to) && (!data || value >= 0))
 
   return (
-    <div className="grid auto-cols-fr grid-flow-col gap-3 empty:hidden max-md:gap-1.5">
+    <div className="flex flex-wrap gap-2.5 empty:hidden max-md:gap-1.5">
       {items.map(({ label, value, to, tab, icon }) => (
         <Link
           key={to}
           to={to}
           onClick={() => tab && useTabStore.getState().setView(to, tab)}
-          className="group flex items-center justify-between rounded-md bg-bg-subtle px-4 py-3 transition-colors hover:bg-brand-subtle max-md:px-1 max-md:py-2 max-md:text-center"
+          className="group flex min-w-fit flex-1 items-center justify-between gap-2 rounded-2xl bg-bg-elevated p-3.5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md max-md:px-0.5 max-md:py-2.5 max-md:text-center"
         >
           <div className="min-w-0 max-md:w-full">
-            <div className="text-text-secondary max-md:text-xs">{label}</div>
-            <div className="text-2xl text-text-primary tabular-nums max-md:text-xl">
+            <div className="text-xs font-medium text-text-secondary">{label}</div>
+            <div className="mt-0.5 text-2xl font-semibold tracking-tight text-text-primary tabular-nums max-md:text-xl">
               {value ?? '-'}
             </div>
           </div>
-          <span className="text-2xl text-text-disabled transition-colors group-hover:text-brand max-md:hidden">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-bg-subtle text-base text-text-secondary transition-colors group-hover:text-text-primary max-lg:hidden">
             {icon}
           </span>
         </Link>
@@ -290,12 +288,17 @@ function EnvironmentInfo({ info, error, onRetry }: EnvironmentInfoProps) {
   ]
 
   return (
-    <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-3">
+    <dl className="m-0 divide-y divide-border-default/70">
       {items.map(([label, value]) => (
-        <Fragment key={label}>
-          <dt className="text-text-secondary">{label}</dt>
-          <dd className="m-0 wrap-anywhere">{value}</dd>
-        </Fragment>
+        <div
+          key={label}
+          className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 py-2 first:pt-0 last:pb-0"
+        >
+          <dt className="text-xs font-medium text-text-secondary">{label}</dt>
+          <dd className="m-0 text-end font-mono text-xs wrap-anywhere text-text-primary">
+            {value}
+          </dd>
+        </div>
       ))}
     </dl>
   )

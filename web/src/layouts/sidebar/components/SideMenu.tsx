@@ -33,20 +33,23 @@ export default function SideMenu({ menus, className }: SideMenuProps) {
   return (
     <Menu
       mode="inline"
-      inlineIndent={px(12)}
-      className={clsx('border-e-0', className)}
+      inlineIndent={px(10)}
+      className={clsx('border-e-0 bg-transparent py-1', className)}
       selectedKeys={[parents[pathname.split('/')[1]!] ?? pathname]}
       items={menus.map(({ path, title, group, icon: Icon }, index) => ({
         key: path,
         icon: <Icon />,
         // 外层文字已有变色过渡，再叠一层会比图标慢一倍
         label: (
-          <Link to={path} className="transition-none">
+          <Link to={path} className="font-medium transition-none">
             {translateTitle(title)}
           </Link>
         ),
         // 固定内边距和最小宽度，折叠动画中图标不移动也不被裁切
-        className: clsx('min-w-10 px-3', index > 0 && menus[index - 1]!.group !== group && 'mt-4'),
+        className: clsx(
+          'min-w-9 px-2.5',
+          index > 0 && menus[index - 1]!.group !== group && 'mt-1.5',
+        ),
         onMouseEnter: () => preload(path),
       }))}
       onClick={({ key }) => handleClick(key)}

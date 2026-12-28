@@ -49,6 +49,7 @@ export default function IndexView() {
   const px = usePx()
   const name = useThemeStore((state) => state.name)
   const logo = useThemeStore((state) => state.logo)
+  const [failedLogo, setFailedLogo] = useState('')
   const [redirect] = useState(
     () => new URLSearchParams(window.location.search).get('redirect') || '/',
   )
@@ -146,15 +147,21 @@ export default function IndexView() {
   if (isLogin) return <Navigate to={redirect} replace />
 
   return (
-    <div className={clsx('flex h-full cus-scroll-y p-4', styles.backdrop)}>
-      <ConfigProvider theme={{ token: { controlHeightLG: px(48) } }}>
+    <div className={clsx('flex h-full cus-scroll-y p-5', styles.backdrop)}>
+      <ConfigProvider theme={{ token: { controlHeightLG: px(46) } }}>
         <Card
-          className="m-auto w-full max-w-110 shrink-0 shadow-md"
-          classNames={{ body: 'p-6 md:p-10' }}
+          variant="borderless"
+          className="m-auto w-full max-w-100 shrink-0 rounded-3xl bg-bg-glass shadow-lg ring-1 ring-border-default backdrop-blur-2xl"
+          classNames={{ body: 'p-6 md:p-7' }}
         >
-          <Flex vertical align="center" gap="medium" className="mb-8">
-            <img src={logo || logoImg} alt={name} className="size-20 object-contain" />
-            <Typography.Title level={2} className="m-0 text-center">
+          <Flex vertical align="center" gap="small" className="mb-6">
+            <img
+              src={logo && logo !== failedLogo ? logo : logoImg}
+              onError={() => setFailedLogo(logo)}
+              alt={name}
+              className="size-14 rounded-2xl object-contain shadow-sm ring-1 ring-border-default"
+            />
+            <Typography.Title level={2} className="m-0 text-center tracking-tight">
               {name}
             </Typography.Title>
           </Flex>
@@ -181,7 +188,7 @@ export default function IndexView() {
                   autoFocus={!account}
                   autoComplete="username"
                   maxLength={32}
-                  prefix={<UserOutlined />}
+                  prefix={<UserOutlined className="text-text-tertiary" />}
                   placeholder={$gettext('Username')}
                   onBlur={(e) => setAccount(e.target.value)}
                 />
@@ -191,7 +198,7 @@ export default function IndexView() {
                   autoFocus={!!account}
                   autoComplete="current-password"
                   maxLength={32}
-                  prefix={<LockOutlined />}
+                  prefix={<LockOutlined className="text-text-tertiary" />}
                   placeholder={$gettext('Password')}
                 />
               </Form.Item>
@@ -202,7 +209,7 @@ export default function IndexView() {
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     maxLength={6}
-                    prefix={<MobileOutlined />}
+                    prefix={<MobileOutlined className="text-text-tertiary" />}
                     placeholder={$gettext('2FA Code')}
                   />
                 </Form.Item>
@@ -215,7 +222,7 @@ export default function IndexView() {
                 />
               )}
               <Form.Item>
-                <Flex wrap gap="medium">
+                <Flex wrap justify="space-between" gap="medium">
                   <Form.Item noStyle name="safe_login" valuePropName="checked">
                     <Checkbox>{$gettext('Safe Login')}</Checkbox>
                   </Form.Item>
@@ -224,12 +231,23 @@ export default function IndexView() {
                   </Checkbox>
                 </Flex>
               </Form.Item>
-              <Flex vertical gap="medium">
-                <Button block type="primary" htmlType="submit" loading={logining}>
+              <Flex vertical gap="small">
+                <Button
+                  block
+                  type="primary"
+                  htmlType="submit"
+                  loading={logining}
+                  className="font-medium"
+                >
                   {$gettext('Login')}
                 </Button>
                 {passkeyEnabled && (
-                  <Button block icon={<KeyOutlined />} onClick={() => loginWithPasskey()}>
+                  <Button
+                    block
+                    icon={<KeyOutlined />}
+                    className="font-medium"
+                    onClick={() => loginWithPasskey()}
+                  >
                     {$gettext('Login with Passkey')}
                   </Button>
                 )}
@@ -270,7 +288,7 @@ function CaptchaField({ image, loading, onRefresh }: CaptchaFieldProps) {
           inputMode="numeric"
           autoComplete="off"
           maxLength={4}
-          prefix={<SafetyOutlined />}
+          prefix={<SafetyOutlined className="text-text-tertiary" />}
           placeholder={$gettext('Captcha Code')}
         />
       </Form.Item>
@@ -279,7 +297,7 @@ function CaptchaField({ image, loading, onRefresh }: CaptchaFieldProps) {
           src={`data:image/png;base64,${image}`}
           alt={$gettext('Captcha Code')}
           title={$gettext('Refresh')}
-          className="h-12 cursor-pointer rounded-lg"
+          className="h-11.5 cursor-pointer rounded-md ring-1 ring-border-default"
           onClick={onRefresh}
         />
       </Spin>

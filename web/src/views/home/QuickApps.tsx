@@ -67,7 +67,7 @@ export default function QuickApps() {
     }
     return (
       <Spin spinning={isPending}>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(9.375rem,1fr))] gap-3 max-md:gap-2">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(9.25rem,1fr))] gap-2.5 max-md:gap-2">
           <Suspense
             fallback={apps.map((item) => (
               <AppTile key={item.slug} {...item} />
@@ -102,7 +102,7 @@ export default function QuickApps() {
           <Button
             type="text"
             size="small"
-            className="text-text-tertiary"
+            className="text-text-tertiary hover:text-text-primary"
             icon={<SettingOutlined />}
             title={$gettext('Customize')}
             aria-label={$gettext('Customize')}
@@ -149,7 +149,7 @@ function AppTile({ slug, name, version }: HomeApp) {
     <Link
       to={`/apps/${slug}`}
       draggable={false}
-      className="group relative block rounded-md border border-border-default p-3 transition-colors hover:border-brand"
+      className="group relative block rounded-xl bg-bg-subtle/75 p-3 transition-all hover:bg-bg-subtle hover:shadow-sm"
     >
       <Flex align="center" gap="small">
         <LocalIcon type="app" name={slug} size={28} />
@@ -163,7 +163,7 @@ function AppTile({ slug, name, version }: HomeApp) {
         </Flex>
       </Flex>
       {/* 悬停时盖在文字末尾，触屏上常驻并为它留出位置 */}
-      <span className="absolute inset-y-0 end-0 flex items-center rounded-e-md bg-linear-to-l from-bg-elevated from-65% to-transparent ps-5 pe-1 opacity-0 transition-opacity *:size-6 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:bg-none pointer-coarse:opacity-100 pointer-coarse:*:size-8">
+      <span className="absolute inset-y-0 end-0 flex items-center rounded-e-xl bg-linear-to-l from-bg-elevated from-65% to-transparent ps-5 pe-1.5 opacity-0 transition-opacity *:size-6 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:bg-none pointer-coarse:opacity-100 pointer-coarse:*:size-8">
         <DragHandle />
       </span>
     </Link>

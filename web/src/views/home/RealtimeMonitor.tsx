@@ -141,10 +141,10 @@ export default function RealtimeMonitor({
       type: 'line',
       smooth: true,
       data: points.map((point) => point[key]),
-      areaStyle: { opacity: 0.15 },
+      areaStyle: { opacity: 0.08 },
       markPoint: {
         symbol: 'circle',
-        symbolSize: px(8),
+        symbolSize: px(7),
         label: {
           position: 'top',
           // 靠近两端时不盖住刻度，也不超出图外
@@ -159,7 +159,7 @@ export default function RealtimeMonitor({
 
   const deviceSelect = (
     <Select
-      className="w-40 max-md:w-full"
+      className="w-32 max-md:w-full xl:w-40"
       mode="multiple"
       maxTagCount="responsive"
       placeholder={isNet ? $gettext('Network Card') : $gettext('Disk')}
@@ -177,7 +177,7 @@ export default function RealtimeMonitor({
     <Card
       variant="borderless"
       className="flex flex-col"
-      classNames={{ body: 'flex flex-1 flex-col' }}
+      classNames={{ title: 'whitespace-normal text-balance', body: 'flex flex-1 flex-col' }}
       title={$gettext('Real-time Monitoring')}
       extra={
         <Flex gap="small">
@@ -193,14 +193,19 @@ export default function RealtimeMonitor({
         </Flex>
       }
     >
-      <Flex vertical gap="medium" className="@container flex-1">
+      <Flex vertical gap="small" className="@container flex-1 gap-2.5">
         {isMobile && deviceSelect}
-        <div className="grid grid-cols-2 gap-4 @lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2.5 @lg:grid-cols-4">
           {metrics.map(({ label, value }) => (
-            <Statistic key={label} title={label} value={value ?? '-'} />
+            <div
+              key={label}
+              className="flex flex-col items-center justify-center rounded-xl bg-bg-subtle/75 p-3 text-center"
+            >
+              <Statistic title={label} value={value ?? '-'} />
+            </div>
           ))}
         </div>
-        <div className="relative min-h-64 flex-1">
+        <div className="relative min-h-56 flex-1">
           <EChart className="absolute inset-0" option={option} />
         </div>
       </Flex>

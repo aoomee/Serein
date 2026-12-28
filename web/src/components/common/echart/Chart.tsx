@@ -33,12 +33,12 @@ export interface EChartProps {
 }
 
 const colors = {
-  light: ['#0f7b48', '#3b82d6', '#c77700', '#9b6dd8'],
-  dark: ['#2ba56c', '#5b9be8', '#c98a1c', '#9b85e6'],
+  light: ['#18181b', '#71717a', '#2563eb', '#a1a1aa'],
+  dark: ['#f4f4f6', '#71717a', '#60a5fa', '#a1a1aa'],
 }
 
-const lineColors = { light: '#e4e7e5', dark: '#2b312e' }
-const labelColors = { light: '#66716b', dark: '#8a9690' }
+const lineColors = { light: '#e6e6eb', dark: '#25252b' }
+const labelColors = { light: '#71717a', dark: '#a1a1aa' }
 
 const themeName = (dark: boolean) => (dark ? 'dark' : 'default')
 
@@ -56,17 +56,21 @@ function withDefaults(option: Record<string, any>, dark: boolean, px: (value: nu
   return {
     backgroundColor: 'transparent',
     color: colors[mode],
-    textStyle: { fontSize: px(12) },
+    textStyle: {
+      fontSize: px(12),
+      fontFamily:
+        "ui-rounded, 'SF Pro Rounded', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif",
+    },
     ...option,
     ...(legend && {
       legend: {
         top: 0,
         right: 0,
-        icon: 'rect',
-        itemWidth: px(14),
-        itemHeight: px(3),
-        // 自带的灰色在深色下比选中的还亮
-        ...(dark && { inactiveColor: '#56605b' }),
+        icon: 'roundRect',
+        itemWidth: px(12),
+        itemHeight: px(4),
+        itemGap: px(14),
+        ...(dark && { inactiveColor: '#52525b' }),
         ...legend,
       },
     }),
@@ -74,7 +78,7 @@ function withDefaults(option: Record<string, any>, dark: boolean, px: (value: nu
       grid: {
         left: px(4),
         right: px(12),
-        top: px(40),
+        top: px(38),
         bottom: 0,
         outerBoundsMode: 'same',
         ...grid,
@@ -88,11 +92,13 @@ function withDefaults(option: Record<string, any>, dark: boolean, px: (value: nu
       yAxis: [yAxis].flat().map((axis) => ({
         ...axis,
         axisLabel: { ...axisLabel, ...axis.axisLabel },
-        splitLine: { lineStyle: { color: lineColors[mode] }, ...axis.splitLine },
+        splitLine: { lineStyle: { color: lineColors[mode], type: 'dashed' }, ...axis.splitLine },
       })),
     }),
     series: withIds(series).map((item) =>
-      item.type === 'line' ? { showSymbol: false, ...item } : item,
+      item.type === 'line'
+        ? { showSymbol: false, ...item, lineStyle: { width: 2, ...item.lineStyle } }
+        : item,
     ),
   }
 }

@@ -1,4 +1,4 @@
-import { KeyOutlined, LogoutOutlined } from '@ant-design/icons'
+import { KeyOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons'
 import { Button, Dropdown } from 'antd'
 import { lazy, Suspense, useState } from 'react'
 
@@ -49,8 +49,15 @@ export default function UserAvatar() {
           ],
         }}
       >
-        <Button type="text" size="large" className="text-base">
-          <span className="max-w-30 truncate">{username || $gettext('Unknown')}</span>
+        <Button
+          type="text"
+          aria-label={username || $gettext('Unknown')}
+          className="ms-1 flex h-9 items-center gap-2 rounded-full bg-bg-elevated px-3.5 text-base font-medium shadow-sm hover:bg-bg-elevated max-[400px]:w-9 max-[400px]:p-0"
+        >
+          <UserOutlined className="text-xs text-text-secondary" />
+          <span className="max-w-28 truncate max-[400px]:hidden">
+            {username || $gettext('Unknown')}
+          </span>
         </Button>
       </Dropdown>
       {passwordOpen !== undefined && (

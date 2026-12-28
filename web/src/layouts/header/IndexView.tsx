@@ -20,14 +20,14 @@ export default function IndexView() {
       {isMobile ? (
         <>
           <MenuCollapse />
-          <span className="min-w-0 flex-1 truncate text-lg font-semibold">
+          <span className="min-w-0 flex-1 truncate ps-1 text-lg font-semibold tracking-tight">
             {translateTitle(title)}
           </span>
         </>
       ) : (
         <AppTab />
       )}
-      <div className="flex shrink-0 items-center md:gap-2 md:pl-4">
+      <div className="flex shrink-0 items-center gap-1 md:gap-1.5 md:ps-4">
         <TaskStatus />
         <StickyNote />
         {!isMobile && (

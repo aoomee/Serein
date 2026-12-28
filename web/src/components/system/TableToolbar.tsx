@@ -14,7 +14,7 @@ interface TableToolbarProps {
 /** 手机上动作一行、筛选两个一排、搜索整行，页面不必写手机宽度 */
 export default function TableToolbar({ children, extra }: TableToolbarProps) {
   return (
-    <Flex wrap gap="small" className="mb-4">
+    <Flex wrap gap="small" className="mb-3">
       {children && (
         <Flex wrap align="center" gap="small" className={styles.actions}>
           {children}

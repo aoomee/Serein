@@ -1,4 +1,4 @@
-/* 标志与 index.html 的启动画面同样大小、位置，更新后重新加载时衔接 */
+/* 标志保持同心圆角与流畅微动效 */
 .brand {
   display: flex;
   flex-direction: column;
@@ -15,7 +15,7 @@
   place-items: center;
   overflow: hidden;
   background: var(--tone, color-mix(in srgb, var(--color-text-primary) 8%, transparent));
-  border-radius: 1.125em;
+  border-radius: 1.5em;
 
   &::before {
     position: absolute;
@@ -30,14 +30,15 @@
     inset: 0.1em;
     content: '';
     background: var(--color-bg-elevated);
-    border-radius: 1em;
+    border-radius: 1.38em;
   }
 
   & > img {
     z-index: 1;
-    width: 4em;
-    height: 4em;
+    width: 3.8em;
+    height: 3.8em;
     object-fit: contain;
+    border-radius: 0.75em;
   }
 }
 

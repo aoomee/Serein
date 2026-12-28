@@ -27,19 +27,27 @@ export default function MetricTile({
     <Root
       type={props.onClick && 'button'}
       className={clsx(
-        'flex min-w-0 flex-col rounded-md p-2 text-start transition-colors',
-        active ? 'bg-brand-subtle' : 'bg-bg-subtle',
+        'flex min-w-0 flex-col gap-0.5 rounded-xl px-3 py-2.5 text-start transition-all',
+        active
+          ? 'bg-brand-subtle ring-1 ring-border-strong'
+          : 'bg-bg-subtle/75 ring-1 ring-border-default/70',
         props.onClick && 'cursor-pointer',
-        props.onClick && !active && 'hover:bg-text-primary/8',
+        props.onClick && !active && 'hover:bg-bg-subtle hover:ring-border-strong',
         className,
       )}
       {...props}
     >
-      <span className="flex w-full justify-between gap-2">
-        <span className={active ? 'text-brand' : 'text-text-secondary'}>{label}</span>
+      <span className="flex w-full items-center justify-between gap-2">
+        <span
+          className={clsx('text-xs font-medium', active ? 'text-brand' : 'text-text-secondary')}
+        >
+          {label}
+        </span>
         {extra}
       </span>
-      <span className="text-xl whitespace-nowrap tabular-nums">{value}</span>
+      <span className="text-xl font-semibold tracking-tight whitespace-nowrap tabular-nums">
+        {value}
+      </span>
       <span className="text-xs whitespace-nowrap text-text-tertiary tabular-nums">{note}</span>
     </Root>
   )

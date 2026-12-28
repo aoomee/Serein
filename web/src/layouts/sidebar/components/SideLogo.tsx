@@ -1,32 +1,45 @@
 import { Typography } from 'antd'
 import clsx from 'clsx'
+import { useState } from 'react'
 import { Link } from 'react-router'
 
-import logoImg from '@/assets/images/logo.svg'
 import { useResponsive } from '@/hooks/useResponsive'
 import { useThemeStore } from '@/stores'
 
 export default function SideLogo() {
   const { isMobile } = useResponsive()
   const { name, logo, collapsed, setDrawerOpen } = useThemeStore()
+  const [failedLogo, setFailedLogo] = useState('')
+  const showLogo = logo && logo !== failedLogo
+  const compact = collapsed && !isMobile
 
   return (
     <Link
       to="/"
-      className="flex h-14 shrink-0 items-center gap-2 ps-3 pe-2"
+      aria-label={name}
+      className={clsx(
+        'flex h-11 shrink-0 items-center gap-2',
+        compact ? 'justify-center px-0' : 'px-3',
+      )}
       onClick={() => setDrawerOpen(false)}
     >
-      <img src={logo || logoImg} alt={name} className="h-8 max-w-full shrink-0 object-contain" />
-      <Typography.Text
-        strong
-        ellipsis={{ tooltip: name }}
-        className={clsx(
-          'text-lg transition-opacity duration-200',
-          collapsed && !isMobile && 'opacity-0',
-        )}
-      >
-        {name}
-      </Typography.Text>
+      {showLogo && (
+        <img
+          src={logo}
+          alt=""
+          onError={() => setFailedLogo(logo)}
+          className="size-6 shrink-0 object-contain"
+        />
+      )}
+      {(!compact || !showLogo) && (
+        <Typography.Text
+          strong
+          ellipsis={compact ? false : { tooltip: name }}
+          className="text-lg tracking-tight"
+        >
+          {compact ? Array.from(name.trim())[0]?.toUpperCase() || 'S' : name}
+        </Typography.Text>
+      )}
     </Link>
   )
 }

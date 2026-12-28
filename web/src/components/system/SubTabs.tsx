@@ -60,7 +60,7 @@ export default function SubTabs({
       }}
       // 右侧内容放在标签栏之外，换行后标签栏仍按整行宽度计算
       renderTabBar={(props, DefaultTabBar) => (
-        <Flex wrap align="center" className="mb-4 gap-x-4 gap-y-2">
+        <Flex wrap align="center" className="mb-3 gap-x-3 gap-y-2">
           <DefaultTabBar {...props} />
           <Flex
             wrap

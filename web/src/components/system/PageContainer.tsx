@@ -37,14 +37,14 @@ export default function PageContainer({
   return (
     <section
       className={clsx(
-        'flex min-h-0 flex-1 flex-col gap-4 p-3 md:p-4',
+        'flex min-h-0 flex-1 flex-col gap-2.5 p-2.5 md:p-0.5',
         // 避开右下角最小化的窗口
         'in-[body:has(>[data-dock]>:not(.hidden))]:mb-14',
         flex ? 'overflow-hidden' : 'cus-scroll-y',
       )}
     >
       {bare ? (
-        <Flex vertical gap="medium" className={clsx('flex-1', flex && 'min-h-0')}>
+        <Flex vertical gap="small" className={clsx('flex-1 gap-2.5', flex && 'min-h-0')}>
           {children}
         </Flex>
       ) : (
@@ -56,11 +56,11 @@ export default function PageContainer({
           onTabChange={onTabChange}
           tabBarExtraContent={tabExtra && <div className="ms-3">{tabExtra}</div>}
           // 缺省为悬停展开，触屏选中后不会收起
-          tabProps={{ more: { trigger: ['click'] }, tabBarGutter: isMobile ? 20 : undefined }}
+          tabProps={{ more: { trigger: ['click'] }, tabBarGutter: isMobile ? 16 : undefined }}
           className={flex ? 'flex min-h-0 flex-1 flex-col' : 'flex-auto shrink-0'}
           classNames={{
-            header: 'md:px-6',
-            body: clsx('max-md:p-3 md:p-6', flex && 'flex min-h-0 flex-1 cus-scroll-y flex-col'),
+            header: 'md:px-4',
+            body: clsx('max-md:p-3 md:p-4', flex && 'flex min-h-0 flex-1 cus-scroll-y flex-col'),
           }}
         >
           {children}

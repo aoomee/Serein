@@ -23,7 +23,7 @@ import type { Realtime } from './types'
 // 表格体积大，打开气泡时才加载
 const TopProcesses = lazy(() => import('./TopProcesses'))
 
-const gridClass = 'grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(11.5rem,1fr))] md:gap-y-5'
+const gridClass = 'grid gap-2.5 md:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]'
 
 const statusOf = (percent: number) => {
   if (percent >= 90) return { color: 'var(--color-error-solid)', text: $gettext('Running blocked') }
@@ -147,7 +147,7 @@ interface GaugeProps {
   top?: 'cpu' | 'memory'
 }
 
-/** 桌面为圆环，手机为一行进度条，悬停或点击显示详情 */
+/** 桌面为圆环卡片，手机为一行进度条，悬停或点击显示详情 */
 function Gauge({ title, percent, note, items, top }: GaugeProps) {
   const { isMobile } = useResponsive()
   const px = usePx()
@@ -197,18 +197,21 @@ function Gauge({ title, percent, note, items, top }: GaugeProps) {
       }
     >
       {isMobile ? (
-        <div className="cursor-pointer">
+        <div className="cursor-pointer rounded-xl bg-bg-subtle/65 px-3 py-2">
           <Flex justify="space-between" gap="small">
-            <span className="truncate">{title}</span>
+            <span className="truncate font-medium">{title}</span>
             {noteText}
           </Flex>
           <Progress {...progress} />
         </div>
       ) : (
-        <Flex align="center" className="min-w-0 cursor-pointer gap-3.5">
-          <Progress type="circle" size={px(76)} strokeWidth={8} {...progress} />
-          <Flex vertical className="min-w-0">
-            <span className="truncate font-semibold">{title}</span>
+        <Flex
+          align="center"
+          className="min-w-0 cursor-pointer gap-3 rounded-xl bg-bg-subtle/75 p-3.5 transition-colors hover:bg-bg-subtle"
+        >
+          <Progress type="circle" size={px(60)} strokeWidth={8} {...progress} />
+          <Flex vertical className="min-w-0 gap-0.5">
+            <span className="truncate font-semibold tracking-tight">{title}</span>
             {noteText}
           </Flex>
         </Flex>
@@ -227,8 +230,8 @@ function GaugesSkeleton() {
         isMobile ? (
           <Skeleton key={key} active title={false} paragraph={{ rows: 2 }} />
         ) : (
-          <Flex key={key} align="center" className="h-19">
-            <Skeleton.Avatar active size={px(76)} />
+          <Flex key={key} align="center" className="h-21 rounded-xl bg-bg-subtle/50 p-3">
+            <Skeleton.Avatar active size={px(60)} />
           </Flex>
         ),
       )}

@@ -17,10 +17,14 @@
 
   body {
     overflow: hidden;
+    font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
     color: var(--color-text-primary);
     background-color: var(--color-bg-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   strong {
@@ -52,6 +56,64 @@
     width: 100%;
   }
 
+  /* 无框超大圆角 Bento 卡片与弹层 */
+  .ant-card {
+    border-radius: var(--radius-2xl);
+  }
+
+  .ant-card-head {
+    border-bottom-color: transparent;
+  }
+
+  .ant-modal-mask,
+  .ant-drawer-mask {
+    backdrop-filter: blur(8px);
+  }
+
+  .ant-modal .ant-modal-container {
+    border-radius: var(--radius-3xl);
+  }
+
+  .ant-popover .ant-popover-inner,
+  .ant-dropdown .ant-dropdown-menu,
+  .ant-select-dropdown {
+    border-radius: var(--radius-xl);
+  }
+
+  .ant-descriptions-view {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .ant-dropdown .ant-dropdown-menu-item,
+  .ant-select-dropdown .ant-select-item {
+    border-radius: var(--radius-sm);
+  }
+
+  /* 独立悬浮胶囊侧栏菜单项：未选中淡白磨砂，选中纯白轻浮投影 */
+  .ant-layout-sider .ant-menu-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-bg-glass);
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .ant-layout-sider .ant-menu-item:not(.ant-menu-item-selected):hover {
+    background-color: var(--color-bg-elevated);
+  }
+
+  .ant-layout-sider .ant-menu-item-selected {
+    background-color: var(--color-brand-subtle);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dark .ant-switch.ant-switch-checked .ant-switch-handle::before {
+    background-color: #111114;
+  }
+
   /* 触屏上扩大小控件的点击区 */
   @media (pointer: coarse) {
     .ant-switch-small,
@@ -70,12 +132,11 @@
 
 /* 切换明暗时，新配色从按钮处向外扩散 */
 ::view-transition-old(root) {
-  /* 播完即隐藏 */
-  animation: theme-conceal 0.5s step-end both;
+  animation: theme-conceal 0.45s step-end both;
 }
 
 ::view-transition-new(root) {
-  animation: theme-reveal 0.5s ease-in-out both;
+  animation: theme-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* 组件自身的变色过渡会让刚露出的部分仍是旧颜色，缩放倍数切换见 design/scale.ts */

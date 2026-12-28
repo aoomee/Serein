@@ -38,6 +38,7 @@ func InfoCommand(t *gotext.Locale, cliService *service.CliService) *cli.Command 
 		Name:  "info",
 		Usage: t.Get("Output AcePanel basic information"),
 		Flags: []cli.Flag{
+			&cli.BoolFlag{Name: "local", Usage: "Show the loopback URL without public IP lookups"},
 			&cli.BoolFlag{
 				Name:    "force",
 				Aliases: []string{"f"},
@@ -93,6 +94,7 @@ func InitCommand(t *gotext.Locale, cliService *service.CliService) *cli.Command 
 		Name:   "init",
 		Usage:  t.Get("Initialize AcePanel (use only under guidance)"),
 		Hidden: true,
+		Flags:  []cli.Flag{&cli.BoolFlag{Name: "standalone"}},
 		Action: cliService.Init,
 	}
 }

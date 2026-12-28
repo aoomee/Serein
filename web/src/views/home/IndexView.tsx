@@ -126,7 +126,7 @@ function Identity({ info, failed }: { info: any; failed: boolean }) {
         {info.hostname}
       </Typography.Title>
       <span className="inline-flex items-center rounded-full bg-bg-elevated px-3 py-0.5 text-xs font-medium text-text-secondary tabular-nums shadow-sm">
-        {$gettext('AcePanel')} {info.panel_version}
+        SereinPanel {info.panel_version}
       </span>
     </Flex>
   )

@@ -35,6 +35,13 @@ func (s *CliService) HTTPSOff(ctx context.Context, cmd *cli.Command) error {
 func (s *CliService) HTTPSGenerate(ctx context.Context, cmd *cli.Command) error {
 	//nolint:contextcheck
 	names := tools.CollectLocalNames()
+	if err := s.generatePanelCertificate(ctx, names); err != nil {
+		return err
+	}
+	return s.Restart(ctx, cmd)
+}
+
+func (s *CliService) generatePanelCertificate(ctx context.Context, names []string) error {
 
 	var crt, key []byte
 	var err error
@@ -66,5 +73,5 @@ func (s *CliService) HTTPSGenerate(ctx context.Context, cmd *cli.Command) error 
 	}
 
 	fmt.Println(s.t.Get("HTTPS certificate generated"))
-	return s.Restart(ctx, cmd)
+	return nil
 }

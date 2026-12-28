@@ -111,6 +111,14 @@ func (s *CliService) Info(ctx context.Context, cmd *cli.Command) error {
 	}
 	fmt.Println(s.t.Get("Port: %d", port))
 	fmt.Println(s.t.Get("Entrance: %s", entrance))
+	if cmd.Bool("local") {
+		scheme := "http"
+		if s.conf.HTTP.IsHTTPS() {
+			scheme = "https"
+		}
+		fmt.Printf("%s://127.0.0.1:%d%s\n", scheme, port, entrance)
+		return nil
+	}
 	s.printAccessAddresses() //nolint:contextcheck
 
 	fmt.Println(s.t.Get("Please choose the appropriate address to access the panel based on your network situation"))
@@ -191,16 +199,14 @@ func (s *CliService) Init(ctx context.Context, cmd *cli.Command) error {
 	}
 
 	ips := make([]string, 0)
-	acme := false
-	rv6, err := tools.GetPublicIPv6()
-	if err == nil {
-		ips = append(ips, rv6)
-		acme = true
-	}
-	rv4, err := tools.GetPublicIPv4()
-	if err == nil {
-		ips = append(ips, rv4)
-		acme = true
+	standalone := cmd.Bool("standalone")
+	if !standalone {
+		if rv6, err := tools.GetPublicIPv6(); err == nil {
+			ips = append(ips, rv6)
+		}
+		if rv4, err := tools.GetPublicIPv4(); err == nil {
+			ips = append(ips, rv4)
+		}
 	}
 	ip, err := json.Marshal(ips)
 	if err != nil {
@@ -209,7 +215,7 @@ func (s *CliService) Init(ctx context.Context, cmd *cli.Command) error {
 
 	settings := []biz.Setting{
 		{Key: biz.SettingKeyPublicIPs, Value: string(ip)},
-		{Key: biz.SettingKeyName, Value: "AcePanel"},
+		{Key: biz.SettingKeyName, Value: "SereinPanel"},
 		{Key: biz.SettingKeyChannel, Value: "stable"},
 		{Key: biz.SettingKeyVersion, Value: app.Version},
 		{Key: biz.SettingKeyMonitor, Value: "true"},
@@ -247,27 +253,31 @@ func (s *CliService) Init(ctx context.Context, cmd *cli.Command) error {
 	conf.App.APIEndpoint = "api.acepanel.net"
 	conf.App.DownloadEndpoint = "dl.acepanel.net"
 	conf.HTTP.Entrance = "/" + str.Random(6)
-	if acme {
-		conf.HTTP.TLS = "acme"
-	}
+	if standalone {
+		conf.HTTP.TLS = "self-signed"
+	} else {
+		if len(ips) > 0 {
+			conf.HTTP.TLS = "acme"
+		}
 
-checkPort:
-	port := uint(rand.IntN(50000) + 10000) //nolint:gosec
-	//nolint:contextcheck
-	if os.TCPPortInUse(port) {
-		goto checkPort
-	}
-	conf.HTTP.Port = port
+	checkPort:
+		port := uint(rand.IntN(50000) + 10000) //nolint:gosec
+		//nolint:contextcheck
+		if os.TCPPortInUse(port) {
+			goto checkPort
+		}
+		conf.HTTP.Port = port
 
-	fw := firewall.NewFirewall()
-	_ = fw.Port(ctx, firewall.FireInfo{
-		Type:      firewall.TypeNormal,
-		PortStart: port,
-		PortEnd:   port,
-		Protocol:  firewall.ProtocolTCPUDP,
-		Strategy:  firewall.StrategyAccept,
-		Direction: firewall.DirectionIn,
-	}, firewall.OperationAdd)
+		fw := firewall.NewFirewall()
+		_ = fw.Port(ctx, firewall.FireInfo{
+			Type:      firewall.TypeNormal,
+			PortStart: port,
+			PortEnd:   port,
+			Protocol:  firewall.ProtocolTCPUDP,
+			Strategy:  firewall.StrategyAccept,
+			Direction: firewall.DirectionIn,
+		}, firewall.OperationAdd)
+	}
 
 	if err = config.Save(conf); err != nil {
 		return err
@@ -280,6 +290,10 @@ checkPort:
 
 	s.conf = conf // HTTPSGenerate 按 s.conf 选择证书来源
 
+	if standalone {
+		// 首次启动前准备本地证书，不探测公网或重启系统服务。
+		return s.generatePanelCertificate(ctx, []string{"localhost", "127.0.0.1", "::1"})
+	}
 	if err = s.HTTPSGenerate(ctx, cmd); err != nil {
 		return errors.New(s.t.Get("Initialization failed: %v", err))
 	}

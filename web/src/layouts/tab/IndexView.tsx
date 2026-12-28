@@ -1,4 +1,4 @@
-import { PushpinOutlined } from '@ant-design/icons'
+import { HomeOutlined, PushpinOutlined } from '@ant-design/icons'
 import { useLocation, useNavigate } from 'react-router'
 
 import SessionTabs from '@/components/system/SessionTabs'
@@ -20,7 +20,7 @@ export default function IndexView() {
       items={tabs.map(({ path, title, keepAlive }) => ({
         key: path,
         label: translateTitle(title),
-        icon: keepAlive && <PushpinOutlined />,
+        icon: keepAlive ? <PushpinOutlined /> : path === '/' && <HomeOutlined />,
         closable: tabs.length > 1,
       }))}
       onChange={(path) => navigate(path)}

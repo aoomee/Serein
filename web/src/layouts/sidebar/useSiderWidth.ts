@@ -16,7 +16,6 @@ export function useSiderWidth() {
   const px = usePx()
   const menus = useVisibleMenus()
   const name = useThemeStore((state) => state.name)
-  const hasLogo = useThemeStore((state) => !!state.logo)
   const { token } = theme.useToken()
 
   const menu = Math.max(
@@ -30,8 +29,5 @@ export function useSiderWidth() {
   const label = measure(name, `${token.fontWeightStrong} ${px(16)}px ${token.fontFamily}`)
 
   // 紧凑包裹图标占位与左右对称留白
-  return Math.min(
-    Math.ceil(Math.max(px(36) + menu, px(hasLogo ? 42 : 10) + label)) + px(14),
-    px(196),
-  )
+  return Math.min(Math.ceil(Math.max(px(68) + menu, px(66) + label, px(162))) + px(14), px(226))
 }

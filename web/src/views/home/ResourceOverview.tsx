@@ -23,7 +23,8 @@ import type { Realtime } from './types'
 // 表格体积大，打开气泡时才加载
 const TopProcesses = lazy(() => import('./TopProcesses'))
 
-const gridClass = 'grid gap-2.5 md:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]'
+const gridClass =
+  'flex flex-wrap gap-2.5 *:min-w-0 *:flex-[1_1_43%] lg:*:flex-[1_1_22%] xl:*:flex-[1_1_13.5rem]'
 
 const statusOf = (percent: number) => {
   if (percent >= 90) return { color: 'var(--color-error-solid)', text: $gettext('Running blocked') }
@@ -58,7 +59,11 @@ export default function ResourceOverview(source: RealtimeSource) {
   }
 
   return (
-    <Card variant="borderless" title={$gettext('Resource Overview')}>
+    <Card
+      variant="borderless"
+      classNames={{ body: 'pt-0 max-md:p-3 max-md:pt-0' }}
+      title={$gettext('Resource Overview')}
+    >
       {renderGauges()}
     </Card>
   )
@@ -121,7 +126,8 @@ function Gauges({ data: { cpus, percent, percents, load, mem, disk_usage } }: { 
       {disk_usage?.map((disk) => (
         <Gauge
           key={disk.path}
-          title={disk.path}
+          disk
+          title={disk.path === '/' ? $gettext('Disk') : disk.path}
           percent={disk.usedPercent}
           note={formatUsage(disk.used, disk.total)}
           items={[
@@ -141,26 +147,31 @@ function Gauges({ data: { cpus, percent, percents, load, mem, disk_usage } }: { 
 interface GaugeProps {
   title: string
   percent: number
+  disk?: boolean
   note: ReactNode
   items: DescriptionsProps['items']
   /** 在详情上方列出占用最高的进程 */
   top?: 'cpu' | 'memory'
 }
 
-/** 桌面为圆环卡片，手机为一行进度条，悬停或点击显示详情 */
-function Gauge({ title, percent, note, items, top }: GaugeProps) {
+/** 桌面为圆环卡片，手机为双列进度条，悬停或点击显示详情 */
+function Gauge({ title, percent, note, items, top, disk }: GaugeProps) {
   const { isMobile } = useResponsive()
   const px = usePx()
   const value = Math.round(percent)
   const progress = {
     status: 'normal',
     percent: value,
-    strokeColor: statusOf(value).color,
+    strokeColor:
+      value < 70 && (top === 'memory' || disk) ? 'var(--color-jade)' : statusOf(value).color,
     // 负载可以超过 100%
     format: () => `${value}%`,
   } as const
   const noteText = (
-    <Typography.Text type="secondary" className="text-xs whitespace-nowrap tabular-nums">
+    <Typography.Text
+      type="secondary"
+      className="text-xs wrap-anywhere tabular-nums xl:text-[0.8125rem]"
+    >
       {note}
     </Typography.Text>
   )
@@ -197,8 +208,8 @@ function Gauge({ title, percent, note, items, top }: GaugeProps) {
       }
     >
       {isMobile ? (
-        <div className="cursor-pointer rounded-xl bg-bg-subtle/65 px-3 py-2">
-          <Flex justify="space-between" gap="small">
+        <div className="cursor-pointer rounded-lg bg-bg-subtle px-2.5 py-2">
+          <Flex vertical>
             <span className="truncate font-medium">{title}</span>
             {noteText}
           </Flex>
@@ -207,11 +218,11 @@ function Gauge({ title, percent, note, items, top }: GaugeProps) {
       ) : (
         <Flex
           align="center"
-          className="min-w-0 cursor-pointer gap-3 rounded-xl bg-bg-subtle/75 p-3.5 transition-colors hover:bg-bg-subtle"
+          className="min-w-0 cursor-pointer justify-center gap-4 rounded-xl bg-bg-subtle px-2 py-[clamp(0.5rem,calc(4vh-1.25rem),1.625rem)] transition-colors hover:bg-brand-subtle lg:max-xl:gap-2"
         >
           <Progress type="circle" size={px(60)} strokeWidth={8} {...progress} />
-          <Flex vertical className="min-w-0 gap-0.5">
-            <span className="truncate font-semibold tracking-tight">{title}</span>
+          <Flex vertical className="min-w-0 gap-1 xl:min-w-26">
+            <span className="truncate font-semibold tracking-tight md:text-lg">{title}</span>
             {noteText}
           </Flex>
         </Flex>

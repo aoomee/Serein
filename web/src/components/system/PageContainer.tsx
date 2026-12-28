@@ -37,14 +37,14 @@ export default function PageContainer({
   return (
     <section
       className={clsx(
-        'flex min-h-0 flex-1 flex-col gap-2.5 p-2.5 md:p-0.5',
+        'flex min-h-0 flex-1 flex-col gap-2.5 p-2.5 md:p-0',
         // 避开右下角最小化的窗口
         'in-[body:has(>[data-dock]>:not(.hidden))]:mb-14',
         flex ? 'overflow-hidden' : 'cus-scroll-y',
       )}
     >
       {bare ? (
-        <Flex vertical gap="small" className={clsx('flex-1 gap-2.5', flex && 'min-h-0')}>
+        <Flex vertical gap="small" className={clsx('flex-1 gap-2.5 md:gap-3', flex && 'min-h-0')}>
           {children}
         </Flex>
       ) : (

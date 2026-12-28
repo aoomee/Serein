@@ -45,7 +45,7 @@ export const useThemeStore = create<ThemeState>()(
       collapsed: false,
       drawerOpen: false,
       locale: 'zh_CN',
-      name: 'AcePanel',
+      name: import.meta.env.VITE_APP_TITLE,
       logo: '',
       toggleDarkMode: () => set((state) => ({ darkMode: !state.darkMode })),
       setCollapsed: (collapsed) => set({ collapsed }),

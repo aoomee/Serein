@@ -5,15 +5,20 @@ import {
   GlobalOutlined,
   ProjectOutlined,
   ScheduleOutlined,
+  CloudDownloadOutlined,
+  CloudServerOutlined,
 } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { Alert, Button, Card, Dropdown, Flex, Skeleton, Tooltip, Typography } from 'antd'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
 
 import home from '@/api/panel/home'
 import LoadError from '@/components/system/LoadError'
 import PageContainer from '@/components/system/PageContainer'
+import { useResponsive } from '@/hooks/useResponsive'
+import { HeadingSlot } from '@/layouts/header/heading'
 import { useTabStore, useVisibleMenus } from '@/stores'
 import { formatDuration } from '@/utils/common'
 import { confirmAction } from '@/utils/confirm'
@@ -29,6 +34,7 @@ import ResourceOverview from './ResourceOverview'
 const updateTTL = 6 * 3600 * 1000
 
 export default function IndexView() {
+  const slot = useContext(HeadingSlot)
   const [nets, setNets] = useState<string[]>([])
   const [disks, setDisks] = useState<string[]>([])
   // 面板或服务器重启后停止采样
@@ -46,6 +52,12 @@ export default function IndexView() {
   // 固定的标签页切走再回来时恢复采样
   useEffect(() => () => setPaused(false), [])
 
+  const heading = (
+    <Flex align="center" justify="space-between" gap="small">
+      <Identity info={systemInfo} failed={!!error} />
+      <Actions onRestarted={() => setPaused(true)} />
+    </Flex>
+  )
   return (
     <PageContainer bare>
       {window.location.protocol === 'http:' && (
@@ -85,22 +97,18 @@ export default function IndexView() {
           )}
         />
       )}
-      <Flex vertical gap="small" className="gap-2.5 px-0.5 pt-0.5">
-        <Flex wrap align="center" justify="space-between" gap="small">
-          <Identity info={systemInfo} failed={!!error} />
-          <Actions onRestarted={() => setPaused(true)} />
-        </Flex>
-        <Counts />
-      </Flex>
+      {slot ? createPortal(heading, slot) : heading}
+      <Counts />
       <ResourceOverview {...source} />
       {/* 右侧图表随左侧两块的总高度伸缩，窄屏排成一列 */}
-      <div className="grid gap-2.5 lg:grid-cols-2">
-        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-2.5">
+      <div data-home-panels className="grid grow gap-2.5 md:gap-3 lg:grid-cols-2">
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           <QuickApps />
           <Card
             variant="borderless"
             title={$gettext('Environment Information')}
-            className="max-lg:order-last lg:flex-1"
+            className="flex flex-col max-lg:order-last lg:flex-auto"
+            classNames={{ body: 'flex flex-1 pt-0' }}
           >
             <EnvironmentInfo info={systemInfo} error={error} onRetry={refetch} />
           </Card>
@@ -121,11 +129,19 @@ function Identity({ info, failed }: { info: any; failed: boolean }) {
   if (!info) return failed ? '-' : <Skeleton.Input active size="small" />
 
   return (
-    <Flex wrap align="center" className="min-w-0 gap-2.5">
-      <Typography.Title level={4} className="m-0 tracking-tight break-all">
+    <Flex
+      align="center"
+      className="min-w-0 flex-1 gap-2.5 max-md:flex-col max-md:items-start max-md:gap-0"
+    >
+      <CloudServerOutlined className="text-xl text-brand max-md:hidden" />
+      <Typography.Title
+        level={4}
+        title={info.hostname}
+        className="m-0 min-w-0 truncate tracking-tight max-md:max-w-full max-md:text-lg"
+      >
         {info.hostname}
       </Typography.Title>
-      <span className="inline-flex items-center rounded-full bg-bg-elevated px-3 py-0.5 text-xs font-medium text-text-secondary tabular-nums shadow-sm">
+      <span className="shrink-0 text-xs text-text-secondary tabular-nums lg:max-[1100px]:hidden">
         SereinPanel {info.panel_version}
       </span>
     </Flex>
@@ -133,6 +149,7 @@ function Identity({ info, failed }: { info: any; failed: boolean }) {
 }
 
 function Actions({ onRestarted }: { onRestarted: () => void }) {
+  const { isMobile } = useResponsive()
   const [restarting, setRestarting] = useState(false)
   // 离线模式下后端直接拒绝，失败后不再重试
   const { data: hasUpdate } = useQuery({
@@ -178,7 +195,11 @@ function Actions({ onRestarted }: { onRestarted: () => void }) {
   return (
     <Flex wrap gap="small">
       <Tooltip title={hasUpdate && $gettext('A new version is available')}>
-        <Button type={hasUpdate ? 'primary' : 'default'} onClick={() => openPage('/update')}>
+        <Button
+          icon={!isMobile && <CloudDownloadOutlined />}
+          type={hasUpdate ? 'primary' : 'default'}
+          onClick={() => openPage('/update')}
+        >
           {$gettext('Update')}
         </Button>
       </Tooltip>
@@ -197,7 +218,7 @@ function Actions({ onRestarted }: { onRestarted: () => void }) {
           ],
         }}
       >
-        <Button loading={restarting} icon={<DownOutlined />} iconPlacement="end">
+        <Button type="primary" loading={restarting} icon={<DownOutlined />} iconPlacement="end">
           {$gettext('Restart')}
         </Button>
       </Dropdown>
@@ -238,21 +259,21 @@ function Counts() {
   ].filter(({ to, value }) => menus.some(({ path }) => path === to) && (!data || value >= 0))
 
   return (
-    <div className="flex flex-wrap gap-2.5 empty:hidden max-md:gap-1.5">
+    <div className="flex flex-wrap rounded-2xl bg-bg-elevated py-3 shadow-sm empty:hidden md:py-[clamp(0.5rem,calc(6vh-2.375rem),1.25rem)]">
       {items.map(({ label, value, to, tab, icon }) => (
         <Link
           key={to}
           to={to}
           onClick={() => tab && useTabStore.getState().setView(to, tab)}
-          className="group flex min-w-fit flex-1 items-center justify-between gap-2 rounded-2xl bg-bg-elevated p-3.5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md max-md:px-0.5 max-md:py-2.5 max-md:text-center"
+          className="group flex min-w-fit flex-1 items-center justify-center gap-3 border-border-default px-3 not-first:border-s max-lg:text-center max-md:px-0.5 lg:px-4"
         >
-          <div className="min-w-0 max-md:w-full">
-            <div className="text-xs font-medium text-text-secondary">{label}</div>
-            <div className="mt-0.5 text-2xl font-semibold tracking-tight text-text-primary tabular-nums max-md:text-xl">
+          <div className="min-w-0 max-lg:w-full lg:min-w-14">
+            <div className="text-xs font-medium text-text-secondary md:text-base">{label}</div>
+            <div className="text-2xl font-semibold tracking-tight text-text-primary tabular-nums max-md:text-xl">
               {value ?? '-'}
             </div>
           </div>
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-bg-subtle text-base text-text-secondary transition-colors group-hover:text-text-primary max-lg:hidden">
+          <span className="order-first flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-subtle text-xl text-brand transition-colors group-hover:bg-brand group-hover:text-white max-lg:hidden">
             {icon}
           </span>
         </Link>
@@ -288,14 +309,14 @@ function EnvironmentInfo({ info, error, onRetry }: EnvironmentInfoProps) {
   ]
 
   return (
-    <dl className="m-0 divide-y divide-border-default/70">
+    <dl className="m-0 grid w-full divide-y divide-border-default">
       {items.map(([label, value]) => (
         <div
           key={label}
-          className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 py-2 first:pt-0 last:pb-0"
+          className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 py-1.5 [@media(max-height:850px)_and_(min-width:1024px)]:py-1"
         >
-          <dt className="text-xs font-medium text-text-secondary">{label}</dt>
-          <dd className="m-0 text-end font-mono text-xs wrap-anywhere text-text-primary">
+          <dt className="text-xs font-medium text-text-secondary md:text-base">{label}</dt>
+          <dd className="m-0 text-end font-mono text-xs wrap-anywhere text-text-primary md:text-[0.8125rem]">
             {value}
           </dd>
         </div>

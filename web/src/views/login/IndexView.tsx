@@ -151,7 +151,7 @@ export default function IndexView() {
       <ConfigProvider theme={{ token: { controlHeightLG: px(46) } }}>
         <Card
           variant="borderless"
-          className="m-auto w-full max-w-100 shrink-0 rounded-3xl bg-bg-glass shadow-lg ring-1 ring-border-default backdrop-blur-2xl"
+          className="m-auto w-full max-w-100 shrink-0 rounded-3xl bg-bg-elevated shadow-lg ring-1 ring-border-default backdrop-blur-2xl"
           classNames={{ body: 'p-6 md:p-7' }}
         >
           <Flex vertical align="center" gap="small" className="mb-6">
@@ -159,9 +159,9 @@ export default function IndexView() {
               src={logo && logo !== failedLogo ? logo : logoImg}
               onError={() => setFailedLogo(logo)}
               alt={name}
-              className="size-14 rounded-2xl object-contain shadow-sm ring-1 ring-border-default"
+              className="size-14 rounded-2xl object-contain"
             />
-            <Typography.Title level={2} className="m-0 text-center tracking-tight">
+            <Typography.Title level={2} className="m-0 text-center tracking-tight wrap-anywhere">
               {name}
             </Typography.Title>
           </Flex>

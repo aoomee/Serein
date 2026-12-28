@@ -1,4 +1,4 @@
-/* 登录页和更新画面的极简黑白灰微网格与柔光背景 */
+/* 登录页和更新画面的柔光网格背景 */
 .backdrop {
   isolation: isolate;
 
@@ -10,17 +10,16 @@
     content: '';
   }
 
-  /* 极克制的单色环境光晕 */
   &::before {
     background:
       radial-gradient(
-        circle 65vmax at 12% 8%,
-        color-mix(in srgb, var(--color-text-primary) 6%, transparent),
+        circle 65vmax at 50% 0%,
+        color-mix(in srgb, var(--color-brand) 13%, transparent),
         transparent 62%
       ),
       radial-gradient(
-        circle 60vmax at 88% 92%,
-        color-mix(in srgb, var(--color-text-primary) 5%, transparent),
+        circle 60vmax at 50% 100%,
+        color-mix(in srgb, var(--color-jade) 8%, transparent),
         transparent 62%
       );
   }

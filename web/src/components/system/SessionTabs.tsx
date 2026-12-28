@@ -2,7 +2,7 @@ import { Tabs, type TabsProps } from 'antd'
 
 import { tabItem } from './tabItem'
 
-/** 可关闭的多开悬浮胶囊标签 */
+/** 可关闭的多开标签 */
 export default function SessionTabs(props: Omit<TabsProps, 'type' | 'classNames' | 'more'>) {
   return (
     <Tabs

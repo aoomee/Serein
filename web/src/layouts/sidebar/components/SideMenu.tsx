@@ -33,7 +33,7 @@ export default function SideMenu({ menus, className }: SideMenuProps) {
   return (
     <Menu
       mode="inline"
-      inlineIndent={px(10)}
+      inlineIndent={px(14)}
       className={clsx('border-e-0 bg-transparent py-1', className)}
       selectedKeys={[parents[pathname.split('/')[1]!] ?? pathname]}
       items={menus.map(({ path, title, group, icon: Icon }, index) => ({
@@ -47,8 +47,8 @@ export default function SideMenu({ menus, className }: SideMenuProps) {
         ),
         // 固定内边距和最小宽度，折叠动画中图标不移动也不被裁切
         className: clsx(
-          'min-w-9 px-2.5',
-          index > 0 && menus[index - 1]!.group !== group && 'mt-1.5',
+          'min-w-9 shrink-0 px-3.5',
+          index > 0 && menus[index - 1]!.group !== group && 'mt-1',
         ),
         onMouseEnter: () => preload(path),
       }))}

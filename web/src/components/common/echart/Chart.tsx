@@ -33,12 +33,12 @@ export interface EChartProps {
 }
 
 const colors = {
-  light: ['#18181b', '#71717a', '#2563eb', '#a1a1aa'],
-  dark: ['#f4f4f6', '#71717a', '#60a5fa', '#a1a1aa'],
+  light: ['#345de3', '#0d998c', '#905dd7', '#d78527'],
+  dark: ['#87aaff', '#43cfbe', '#ba94ff', '#f3b25d'],
 }
 
-const lineColors = { light: '#e6e6eb', dark: '#25252b' }
-const labelColors = { light: '#71717a', dark: '#a1a1aa' }
+const lineColors = { light: '#e3e9f3', dark: '#2c3950' }
+const labelColors = { light: '#687992', dark: '#9aa9bf' }
 
 const themeName = (dark: boolean) => (dark ? 'dark' : 'default')
 

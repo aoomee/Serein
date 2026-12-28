@@ -3,6 +3,7 @@ import clsx from 'clsx'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
+import logoImg from '@/assets/images/logo.svg'
 import { useResponsive } from '@/hooks/useResponsive'
 import { useThemeStore } from '@/stores'
 
@@ -18,26 +19,20 @@ export default function SideLogo() {
       to="/"
       aria-label={name}
       className={clsx(
-        'flex h-11 shrink-0 items-center gap-2',
-        compact ? 'justify-center px-0' : 'px-3',
+        'flex h-13 shrink-0 items-center gap-2.5 border-b border-border-default',
+        compact ? 'justify-center px-0' : 'px-2',
       )}
       onClick={() => setDrawerOpen(false)}
     >
-      {showLogo && (
-        <img
-          src={logo}
-          alt=""
-          onError={() => setFailedLogo(logo)}
-          className="size-6 shrink-0 object-contain"
-        />
-      )}
-      {(!compact || !showLogo) && (
-        <Typography.Text
-          strong
-          ellipsis={compact ? false : { tooltip: name }}
-          className="text-lg tracking-tight"
-        >
-          {compact ? Array.from(name.trim())[0]?.toUpperCase() || 'S' : name}
+      <img
+        src={showLogo ? logo : logoImg}
+        alt=""
+        onError={() => setFailedLogo(logo)}
+        className="size-7 shrink-0 object-contain"
+      />
+      {!compact && (
+        <Typography.Text strong ellipsis={{ tooltip: name }} className="text-lg tracking-tight">
+          {name}
         </Typography.Text>
       )}
     </Link>

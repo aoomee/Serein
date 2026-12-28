@@ -128,12 +128,19 @@ export default function RealtimeMonitor({
 
   const option: EChartsCoreOption = {
     tooltip: { trigger: 'axis', valueFormatter: formatSpeed },
-    legend: {},
+    legend: { textStyle: { color: token.colorTextSecondary } },
+    animation: false,
+    grid: { top: px(38), right: px(22), left: 0 },
     xAxis: {
       type: 'category',
       boundaryGap: false,
       data: points.map((point) => point.time),
-      axisLabel: { hideOverlap: true, formatter: (time: string) => time.slice(11) },
+      axisLabel: {
+        hideOverlap: true,
+        interval: Math.max(0, Math.ceil(points.length / (isMobile ? 3 : 6)) - 1),
+        showMaxLabel: true,
+        formatter: (time: string) => time.slice(11),
+      },
     },
     yAxis: byteAxis(peak, 5, formatSpeed),
     series: lines.map(({ name, key }) => ({
@@ -141,7 +148,7 @@ export default function RealtimeMonitor({
       type: 'line',
       smooth: true,
       data: points.map((point) => point[key]),
-      areaStyle: { opacity: 0.08 },
+      areaStyle: { opacity: 0.1 },
       markPoint: {
         symbol: 'circle',
         symbolSize: px(7),
@@ -159,7 +166,7 @@ export default function RealtimeMonitor({
 
   const deviceSelect = (
     <Select
-      className="w-32 max-md:w-full xl:w-40"
+      className="w-32 max-md:w-full xl:w-36"
       mode="multiple"
       maxTagCount="responsive"
       placeholder={isNet ? $gettext('Network Card') : $gettext('Disk')}
@@ -176,8 +183,11 @@ export default function RealtimeMonitor({
   return (
     <Card
       variant="borderless"
-      className="flex flex-col"
-      classNames={{ title: 'whitespace-normal text-balance', body: 'flex flex-1 flex-col' }}
+      className="flex min-w-0 flex-col"
+      classNames={{
+        title: 'whitespace-normal text-balance',
+        body: 'flex flex-1 flex-col pt-0 max-md:p-3 max-md:pt-0',
+      }}
       title={$gettext('Real-time Monitoring')}
       extra={
         <Flex gap="small">
@@ -193,19 +203,19 @@ export default function RealtimeMonitor({
         </Flex>
       }
     >
-      <Flex vertical gap="small" className="@container flex-1 gap-2.5">
+      <Flex vertical gap="small" className="@container flex-1 gap-3">
         {isMobile && deviceSelect}
-        <div className="grid grid-cols-2 gap-2.5 @lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 @min-[29rem]:grid-cols-4">
           {metrics.map(({ label, value }) => (
             <div
               key={label}
-              className="flex flex-col items-center justify-center rounded-xl bg-bg-subtle/75 p-3 text-center"
+              className="flex flex-col items-center justify-center rounded-lg bg-bg-subtle p-2 text-center [&_.ant-statistic-content]:text-base [&_.ant-statistic-content]:font-semibold [&_.ant-statistic-content]:tabular-nums [&_.ant-statistic-title]:text-xs"
             >
               <Statistic title={label} value={value ?? '-'} />
             </div>
           ))}
         </div>
-        <div className="relative min-h-56 flex-1">
+        <div className="relative min-h-44 flex-1">
           <EChart className="absolute inset-0" option={option} />
         </div>
       </Flex>

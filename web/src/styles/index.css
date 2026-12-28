@@ -56,13 +56,23 @@
     width: 100%;
   }
 
-  /* 无框超大圆角 Bento 卡片与弹层 */
+  /* 卡片与弹层 */
   .ant-card {
     border-radius: var(--radius-2xl);
   }
 
   .ant-card-head {
     border-bottom-color: transparent;
+  }
+
+  @media (min-width: 1024px) and (max-height: 850px) {
+    main section:has([data-home-panels]) .ant-card-head {
+      min-height: 2.625rem;
+    }
+
+    main section:has([data-home-panels]) .ant-card-body {
+      padding-bottom: 0.75rem;
+    }
   }
 
   .ant-modal-mask,
@@ -90,24 +100,19 @@
     border-radius: var(--radius-sm);
   }
 
-  /* 独立悬浮胶囊侧栏菜单项：未选中淡白磨砂，选中纯白轻浮投影 */
   .ant-layout-sider .ant-menu-item {
     display: flex;
     align-items: center;
-    background-color: var(--color-bg-glass);
-    transition:
-      background-color 0.2s ease,
-      box-shadow 0.2s ease,
-      color 0.2s ease;
   }
 
-  .ant-layout-sider .ant-menu-item:not(.ant-menu-item-selected):hover {
-    background-color: var(--color-bg-elevated);
+  .ant-layout-sider .ant-menu-inline-collapsed .ant-menu-item {
+    justify-content: center;
+    padding-inline: 0;
   }
 
-  .ant-layout-sider .ant-menu-item-selected {
-    background-color: var(--color-brand-subtle);
-    box-shadow: var(--shadow-sm);
+  .ant-layout-sider .ant-menu-inline-collapsed .ant-menu-title-content {
+    position: absolute;
+    width: 0;
   }
 
   .dark .ant-switch.ant-switch-checked .ant-switch-handle::before {

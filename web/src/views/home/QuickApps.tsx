@@ -58,16 +58,17 @@ export default function QuickApps() {
     }
     if (!apps.length) {
       return (
-        <Empty description={$gettext('You have not set any apps to display here!')}>
-          <Button type="primary" onClick={() => openPage('/app', 'app')}>
-            {$gettext('Apps')}
-          </Button>
-        </Empty>
+        <div className="flex items-center justify-between gap-2 rounded-lg bg-bg-subtle p-3">
+          <Typography.Text type="secondary">
+            {$gettext('You have not set any apps to display here!')}
+          </Typography.Text>
+          <Button onClick={() => openPage('/app', 'app')}>{$gettext('Apps')}</Button>
+        </div>
       )
     }
     return (
       <Spin spinning={isPending}>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(9.25rem,1fr))] gap-2.5 max-md:gap-2">
+        <div className="flex flex-wrap gap-2.5 *:min-w-0 *:flex-[1_1_28%] max-md:gap-2 max-md:*:flex-[1_1_43%]">
           <Suspense
             fallback={apps.map((item) => (
               <AppTile key={item.slug} {...item} />
@@ -89,6 +90,7 @@ export default function QuickApps() {
   return (
     <Card
       variant="borderless"
+      classNames={{ body: 'pt-0 max-md:p-3 max-md:pt-0' }}
       title={$gettext('Quick Apps')}
       extra={
         <Popover
@@ -149,11 +151,11 @@ function AppTile({ slug, name, version }: HomeApp) {
     <Link
       to={`/apps/${slug}`}
       draggable={false}
-      className="group relative block rounded-xl bg-bg-subtle/75 p-3 transition-all hover:bg-bg-subtle hover:shadow-sm"
+      className="group relative block rounded-lg bg-bg-subtle px-3 py-[clamp(0.375rem,calc(4vh-1.4rem),1.5rem)] transition-colors hover:bg-brand-subtle max-md:p-2 lg:max-xl:px-2"
     >
       <Flex align="center" gap="small">
-        <LocalIcon type="app" name={slug} size={28} />
-        <Flex vertical className="min-w-0 flex-1 pointer-coarse:pe-6">
+        <LocalIcon type="app" name={slug} size={30} />
+        <Flex vertical className="min-w-0 flex-1 pointer-coarse:pe-4">
           <Typography.Text strong ellipsis={{ tooltip: name }}>
             {name}
           </Typography.Text>

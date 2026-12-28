@@ -1,0 +1,13 @@
+[Unit]
+Description=SereinPanel
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/ace/panel
+ExecStart=/opt/ace/panel/ace
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+
+[Install]
+WantedBy=multi-user.target

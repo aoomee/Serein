@@ -1,0 +1,14 @@
+name: sereinpanel
+services:
+  panel:
+    image: ghcr.io/aoomee/sereinpanel:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - data:/opt/ace
+    stop_grace_period: 40s
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  data:

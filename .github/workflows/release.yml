@@ -1,0 +1,110 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (v3.4.2-serein.1)'
+        required: true
+        type: string
+
+concurrency: serein-release
+permissions:
+  contents: read
+env:
+  IMAGE: ghcr.io/aoomee/sereinpanel
+  TAG: ${{ inputs.tag }}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/build.yml
+
+  package:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: backend-${{ matrix.arch }}
+          path: bin
+      - name: Package native binaries
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-serein\.[0-9]+$ ]]
+          mkdir native out
+          install -m 755 "bin/ace-$ARCH" native/ace
+          install -m 755 "bin/cli-$ARCH" native/cli
+          cp LICENSE config.example.yml deploy/{acepanel.service,install.sh} native/
+          echo "$ARCH" > native/ARCH
+          tar -C native -czf "out/sereinpanel-linux-$ARCH.tar.gz" .
+      - name: Test systemd installation and login page
+        working-directory: native
+        run: ../deploy/smoke.sh native
+      - name: Build and test container with persistent data
+        run: |
+          cp deploy/entrypoint.sh native/
+          docker build --provenance=false -f deploy/Dockerfile -t "$IMAGE:$TAG" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.version=$TAG" native
+          sed -i "s/:latest$/:$TAG/" compose.yaml
+          deploy/smoke.sh docker
+          docker save "$IMAGE:$TAG" | gzip -1 > "out/sereinpanel-docker-$ARCH.tar.gz"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.arch }}
+          path: out/
+          compression-level: 0
+          retention-days: 3
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          merge-multiple: true
+          path: out
+      - name: Prepare checksums and pinned Compose file
+        run: |
+          sed "s/:latest$/:$TAG/" compose.yaml > out/compose.yaml
+          cd out
+          sha256sum *.tar.gz compose.yaml > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 1; fi
+      - name: Publish tested images to GHCR
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for arch in amd64 arm64; do
+            docker load -i "out/sereinpanel-docker-$arch.tar.gz"
+            docker tag "$IMAGE:$TAG" "$IMAGE:$TAG-$arch"
+            docker push "$IMAGE:$TAG-$arch"
+            docker image rm "$IMAGE:$TAG"
+          done
+          docker buildx imagetools create -t "$IMAGE:$TAG" -t "$IMAGE:latest" \
+            "$IMAGE:$TAG-amd64" "$IMAGE:$TAG-arm64"
+          docker buildx imagetools inspect "$IMAGE:$TAG"
+      - name: Publish release
+        run: |
+          gh release create "$TAG" out/* --target "$GITHUB_SHA" --latest \
+            --title "SereinPanel $TAG" \
+            --notes "Linux amd64 / arm64 · [部署说明](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/README.md)
+
+          Docker 离线试用请下载对应架构的 sereinpanel-docker 压缩包及 compose.yaml。全新服务器安装请使用 sereinpanel-linux 压缩包。SHA256SUMS 用于校验文件。"

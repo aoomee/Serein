@@ -42,7 +42,6 @@ func (s *CliService) HTTPSGenerate(ctx context.Context, cmd *cli.Command) error 
 }
 
 func (s *CliService) generatePanelCertificate(ctx context.Context, names []string) error {
-
 	var crt, key []byte
 	var err error
 

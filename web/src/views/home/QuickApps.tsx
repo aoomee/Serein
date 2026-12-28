@@ -153,15 +153,12 @@ function AppTile({ slug, name, version }: HomeApp) {
       draggable={false}
       className="group @container flex items-center justify-center rounded-xl bg-bg-subtle py-[clamp(0.5rem,calc(4vh-1.4rem),1.5rem)] transition-colors hover:bg-brand-subtle max-md:py-3 lg:max-xl:py-1"
     >
-      {/* 图标和手柄等宽，应用名称和版本始终共用卡片中线。 */}
-      <span className="flex w-10 shrink-0 justify-center @max-[10.25rem]:w-8">
-        <LocalIcon
-          type="app"
-          name={slug}
-          className="text-[1.75rem] @max-[10.25rem]:text-[1.375rem]"
-        />
-      </span>
-      <Flex vertical className="max-w-32 min-w-0 flex-1 text-center">
+      <LocalIcon
+        type="app"
+        name={slug}
+        className="shrink-0 text-[1.75rem] @max-[10.25rem]:text-[1.375rem]"
+      />
+      <Flex vertical className="mx-2 max-w-32 min-w-0 @max-[10.25rem]:mx-1.5">
         <Typography.Text strong className="@max-[9.5rem]:text-xs" ellipsis={{ tooltip: name }}>
           {name}
         </Typography.Text>
@@ -169,7 +166,7 @@ function AppTile({ slug, name, version }: HomeApp) {
           {version}
         </Typography.Text>
       </Flex>
-      <span className="flex w-10 shrink-0 justify-center opacity-55 transition-opacity *:size-8 group-hover:opacity-100 focus-within:opacity-100 @max-[10.25rem]:w-8 pointer-coarse:opacity-100">
+      <span className="flex shrink-0 opacity-55 transition-opacity *:size-8 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100">
         <DragHandle />
       </span>
     </Link>

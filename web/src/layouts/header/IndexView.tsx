@@ -21,13 +21,11 @@ export default function IndexView({
 
   return (
     <>
+      <MenuCollapse className="md:me-1" />
       {isMobile ? (
-        <>
-          <MenuCollapse />
-          <span className="min-w-0 flex-1 truncate ps-1 text-lg font-semibold tracking-tight">
-            {translateTitle(title)}
-          </span>
-        </>
+        <span className="min-w-0 flex-1 truncate ps-1 text-lg font-semibold tracking-tight">
+          {translateTitle(title)}
+        </span>
       ) : headingRef ? (
         <div
           ref={headingRef}

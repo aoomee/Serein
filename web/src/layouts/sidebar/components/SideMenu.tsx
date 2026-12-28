@@ -33,7 +33,7 @@ export default function SideMenu({ menus, className }: SideMenuProps) {
   return (
     <Menu
       mode="inline"
-      inlineIndent={px(14)}
+      inlineIndent={px(22)}
       className={clsx('border-e-0 bg-transparent before:hidden after:hidden', className)}
       selectedKeys={[parents[pathname.split('/')[1]!] ?? pathname]}
       items={menus.map(({ path, title, icon: Icon }) => ({
@@ -45,9 +45,8 @@ export default function SideMenu({ menus, className }: SideMenuProps) {
             {translateTitle(title)}
           </Link>
         ),
-        // 固定内边距和最小宽度，折叠动画中图标不移动也不被裁切
         className:
-          'min-w-9 bg-bg-elevated px-3.5 hover:bg-brand-subtle [&.ant-menu-item-selected]:bg-brand [&.ant-menu-item-selected]:text-text-inverse',
+          'flex min-w-9 items-center bg-bg-elevated px-3 hover:bg-brand-subtle [&.ant-menu-item-selected]:bg-brand [&.ant-menu-item-selected]:text-text-inverse',
         onMouseEnter: () => preload(path),
       }))}
       onClick={({ key }) => handleClick(key)}

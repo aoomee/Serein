@@ -15,19 +15,16 @@ function measure(text: string, font: string) {
 export function useSiderWidth() {
   const px = usePx()
   const menus = useVisibleMenus()
-  const name = useThemeStore((state) => state.name)
+  const { name, logo } = useThemeStore()
   const { token } = theme.useToken()
 
   const menu = Math.max(
-    ...menus.map(
-      ({ title, group }) =>
-        measure(translateTitle(title), `${token.fontSize}px ${token.fontFamily}`) +
-        // 设置右侧还有折叠按钮
-        (group === 'setting' ? px(36) : 0),
+    ...menus.map(({ title }) =>
+      measure(translateTitle(title), `500 ${token.fontSize}px ${token.fontFamily}`),
     ),
   )
-  const label = measure(name, `${token.fontWeightStrong} ${px(16)}px ${token.fontFamily}`)
+  const label = measure(name, `${token.fontWeightStrong} ${token.fontSize}px ${token.fontFamily}`)
 
-  // 紧凑包裹图标占位与左右对称留白
-  return Math.min(Math.ceil(Math.max(px(68) + menu, px(66) + label, px(162))) + px(14), px(226))
+  // 给菜单图标、间距和两侧留边预留空间，长名称和其他语言按实际字宽展开。
+  return Math.ceil(Math.min(px(200), Math.max(px(108), menu + px(64), label + px(logo ? 50 : 24))))
 }

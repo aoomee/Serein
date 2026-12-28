@@ -19,19 +19,21 @@ export default function SideLogo() {
       to="/"
       aria-label={name}
       className={clsx(
-        'flex h-13 shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-bg-elevated shadow-sm',
+        'flex h-13 shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-bg-elevated shadow-sm',
         compact ? 'px-0' : 'px-2',
       )}
       onClick={() => setDrawerOpen(false)}
     >
-      <img
-        src={showLogo ? logo : logoImg}
-        alt=""
-        onError={() => setFailedLogo(logo)}
-        className="size-7 shrink-0 object-contain"
-      />
+      {(compact || showLogo) && (
+        <img
+          src={showLogo ? logo : logoImg}
+          alt=""
+          onError={() => setFailedLogo(logo)}
+          className={clsx('shrink-0 object-contain', compact ? 'size-7' : 'size-5')}
+        />
+      )}
       {!compact && (
-        <Typography.Text strong ellipsis={{ tooltip: name }} className="text-lg tracking-tight">
+        <Typography.Text strong ellipsis={{ tooltip: name }} className="text-base tracking-tight">
           {name}
         </Typography.Text>
       )}

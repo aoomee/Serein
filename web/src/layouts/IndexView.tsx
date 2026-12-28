@@ -41,7 +41,7 @@ export default function IndexView() {
       {isMobile ? (
         <Drawer
           placement="left"
-          size={240}
+          size={siderWidth + px(24)}
           open={drawerOpen}
           closable={false}
           classNames={{ body: 'bg-bg-base p-3' }}

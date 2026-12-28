@@ -18,7 +18,7 @@ export default function SideSetting({ collapsed }: { collapsed: boolean }) {
     >
       <SideMenu
         menus={menus}
-        className="h-full max-h-13 min-h-0 min-w-0 flex-1 self-end [&>.ant-menu-item]:h-full"
+        className="h-full max-h-13 min-h-0 w-full min-w-0 flex-1 self-end [&>.ant-menu-item]:h-full"
       />
       <MenuCollapse
         className={clsx(

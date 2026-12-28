@@ -151,15 +151,20 @@ function AppTile({ slug, name, version }: HomeApp) {
     <Link
       to={`/apps/${slug}`}
       draggable={false}
-      className="group @container flex items-center justify-center rounded-xl bg-bg-subtle py-[clamp(0.5rem,calc(4vh-1.4rem),1.5rem)] transition-colors hover:bg-brand-subtle max-md:py-3 lg:max-xl:py-1"
+      className="group @container flex items-center justify-center rounded-xl bg-bg-subtle py-[clamp(0.5rem,calc(4vh-1.4rem),1.5rem)] ps-2 transition-colors hover:bg-brand-subtle max-md:py-3 lg:max-xl:py-1"
     >
       <LocalIcon
         type="app"
         name={slug}
-        className="shrink-0 text-[1.75rem] @max-[10.25rem]:text-[1.375rem]"
+        className="shrink-0 text-[1.75rem] @max-[10.25rem]:text-[1.375rem] @max-[9.5rem]:text-xl"
       />
-      <Flex vertical className="mx-2 max-w-32 min-w-0 @max-[10.25rem]:mx-1.5">
-        <Typography.Text strong className="@max-[9.5rem]:text-xs" ellipsis={{ tooltip: name }}>
+      {/* 统一文字列宽，避免名称长短改变同列图标和拖动手柄的位置。 */}
+      <Flex vertical className="ms-2 w-[5.25rem] min-w-0 @max-[10.25rem]:ms-1.5 @min-[14rem]:w-28">
+        <Typography.Text
+          strong
+          className="@max-[9.5rem]:text-xs @max-[9.5rem]:tracking-tight"
+          ellipsis={{ tooltip: name }}
+        >
           {name}
         </Typography.Text>
         <Typography.Text type="secondary" className="text-xs" ellipsis={{ tooltip: version }}>

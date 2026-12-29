@@ -1,6 +1,6 @@
 services:
   panel:
-    image: ghcr.io/aoomee/sereinpanel:latest
+    image: ghcr.io/aoomee/serein:latest
     restart: unless-stopped
     ports:
       - "${PANEL_BIND_IP:-127.0.0.1}:8888:8888"

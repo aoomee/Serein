@@ -4,7 +4,7 @@ services:
     image: ghcr.io/aoomee/serein:latest
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:12333:12333"
     volumes:
       - data:/opt/ace
     stop_grace_period: 40s

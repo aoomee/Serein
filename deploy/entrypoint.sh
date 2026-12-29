@@ -15,4 +15,8 @@ fi
 for file in config.yml panel.db cert.pem cert.key; do
     test -s "storage/$file" || { echo "Missing storage/$file" >&2; exit 1; }
 done
+# 旧版数据卷已保存监听端口，只迁移原默认值。
+if grep -Eq '^[[:space:]]+port: 8888$' storage/config.yml; then
+    sed -i -E '/^http:/,/^[^[:space:]]/s/^([[:space:]]+)port: 8888$/\1port: 12333/' storage/config.yml
+fi
 exec /usr/local/bin/ace

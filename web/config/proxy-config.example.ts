@@ -2,7 +2,7 @@ const proxyConfigMappings: Record<ProxyType, ProxyConfig[]> = {
   dev: [
     {
       prefix: '/api/ws',
-      target: 'ws://localhost:8888/api/ws',
+      target: 'ws://localhost:12333/api/ws',
       changeOrigin: true,
       secure: false,
       ws: true,

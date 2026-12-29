@@ -4,9 +4,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 COPY --chmod=755 entrypoint.sh /usr/local/bin/entrypoint
 WORKDIR /opt/ace
-EXPOSE 8888
+EXPOSE 12333
 HEALTHCHECK --interval=15s --start-period=30s --start-interval=2s --timeout=5s \
-    CMD curl -kfsS https://127.0.0.1:8888/robots.txt || exit 1
+    CMD curl -kfsS https://127.0.0.1:12333/robots.txt || exit 1
 ENTRYPOINT ["/usr/local/bin/entrypoint"]
 
 # Dockge 仅需公开发布包，无需登录镜像仓库或编译源码。

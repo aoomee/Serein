@@ -13,7 +13,7 @@ export default function SettingSafe(props: HttpsSectionProps) {
     <>
       <FormSection title={$gettext('Access Information')}>
         <Form.Item name="port" label={$gettext('Port')} rules={[{ required: true }]}>
-          <InputNumber className="w-full" min={1} max={65535} precision={0} placeholder="8888" />
+          <InputNumber className="w-full" min={1} max={65535} precision={0} placeholder="12333" />
         </Form.Item>
         <Form.Item
           name="entrance"

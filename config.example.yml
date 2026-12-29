@@ -7,7 +7,7 @@ app:
   api_endpoint: api.acepanel.net
   download_endpoint: dl.acepanel.net
 http:
-  port: 8888
+  port: 12333
   entrance: /
   entrance_error: "418"
   tls: true

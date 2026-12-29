@@ -93,7 +93,7 @@ export default function ConnectStep({
           // 两列时独占一行，令牌的编号和内容排在一起
           className={isPush ? 'max-2xl:col-span-full' : undefined}
         >
-          <Input placeholder="https://192.168.1.100:8888" />
+          <Input placeholder="https://192.168.1.100:12333" />
         </Form.Item>
         {isPush ? (
           <>

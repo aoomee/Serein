@@ -20,15 +20,15 @@ docker compose up -d --wait
 docker compose exec panel acepanel info --local
 ```
 
-Save the first password and the full HTTPS URL, including its random path. The initial certificate is self-signed. The port binds to loopback by default. On your computer, keep `ssh -N -L 8888:127.0.0.1:8888 user@server` running to open the URL. For LAN access, set `PANEL_BIND_IP` to the server's LAN address in Dockge's `.env` and replace only the host in the URL.
+Save the first password and the full HTTPS URL, including its random path. The initial certificate is self-signed. The port binds to loopback by default. On your computer, keep `ssh -N -L 12333:127.0.0.1:12333 user@server` running to open the URL. For LAN access, set `PANEL_BIND_IP` to the server's LAN address in Dockge's `.env` and replace only the host in the URL.
 
-The container only manages its own environment. Back up the `data` volume mounted at `/opt/ace` before updating. Pull and redeploy in Dockge. For existing stacks, change only the image address. Keep the stack name, `.env` and data volume. To pin a release, replace `:latest` with a tag such as `:v3.4.2-serein.5`.
+The container only manages its own environment. Back up the `data` volume mounted at `/opt/ace` before updating. Keep the stack name, `.env`, bind IP and data volume. If using the old default port, change the mapping to `12333:12333` before pulling and redeploying in Dockge. The container migrates the old default port and keeps the login path. To pin a release, replace `:latest` with a tag such as `:v3.4.2-serein.6`.
 
 When upgrading offline, set `COMPOSE_PROJECT_NAME` in `.env` to the original project name (previously `sereinpanel` by default) to reuse the same volume. For offline deployment, download `compose.yaml` and the matching Docker archive from the [same release](https://github.com/aoomee/Serein/releases/latest). Run `docker load -i serein-docker-amd64.tar.gz` (use `arm64` on ARM64), then `docker compose up -d --pull never --wait` and `docker compose exec panel acepanel info --local`.
 
 ## Native installation
 
-To manage host services, extract the matching Linux archive on a fresh systemd host with curl and ss, then run `sudo ./install.sh`. Restrict inbound access to port 8888 before installing. The native service listens on all interfaces and leaves firewall rules unchanged.
+To manage host services, extract the matching Linux archive on a fresh systemd host with curl and ss, then run `sudo ./install.sh`. Restrict inbound access to port 12333 before installing. The native service listens on all interfaces and leaves firewall rules unchanged.
 
 ## Build from source
 

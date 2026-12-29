@@ -120,7 +120,7 @@ export default function UpdateView() {
               placement="bottomRight"
               title={$gettext('Update Panel')}
               content={$gettext(
-                'This update will replace SereinPanel with upstream AcePanel. Continue?',
+                'This update will replace Serein with upstream AcePanel. Continue?',
               )}
               okText={$gettext('Update')}
               // 之后的进度由全屏画面显示

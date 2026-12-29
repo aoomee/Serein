@@ -14,21 +14,24 @@ FROM runtime AS dockge
 ARG TARGETARCH
 ARG VERSION
 RUN set -eu; \
-    url="https://github.com/aoomee/SereinPanel/releases/download/$VERSION"; \
-    file="sereinpanel-linux-$TARGETARCH.tar.gz"; \
+    url="https://github.com/aoomee/Serein/releases/download/$VERSION"; \
+    case "$VERSION" in \
+        v3.4.2-serein.[1-4]) file="sereinpanel-linux-$TARGETARCH.tar.gz" ;; \
+        *) file="serein-linux-$TARGETARCH.tar.gz" ;; \
+    esac; \
     work="$(mktemp -d)"; cd "$work"; \
     curl -fsSL --retry 3 "$url/SHA256SUMS" -o SHA256SUMS; \
     curl -fsSL --retry 3 "$url/$file" -o "$file"; \
     grep -F "  $file" SHA256SUMS | sha256sum --check -; \
     tar -xzf "$file" ./ARCH ./LICENSE ./config.example.yml ./ace ./cli; \
     test "$(cat ARCH)" = "$TARGETARCH"; \
-    install -Dm644 -t /usr/share/sereinpanel LICENSE config.example.yml; \
+    install -Dm644 -t /usr/share/serein LICENSE config.example.yml; \
     install -m755 ace /usr/local/bin/ace; \
     install -m755 cli /usr/local/bin/acepanel; \
     cd /; rm -rf "$work"
 
 # 发布工作流直接打包本次构建的文件。
 FROM runtime AS packaged
-COPY LICENSE config.example.yml /usr/share/sereinpanel/
+COPY LICENSE config.example.yml /usr/share/serein/
 COPY --chmod=755 ace /usr/local/bin/ace
 COPY --chmod=755 cli /usr/local/bin/acepanel

@@ -1,5 +1,5 @@
 [Unit]
-Description=SereinPanel
+Description=Serein
 After=network.target
 
 [Service]

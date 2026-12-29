@@ -215,7 +215,7 @@ func (s *CliService) Init(ctx context.Context, cmd *cli.Command) error {
 
 	settings := []biz.Setting{
 		{Key: biz.SettingKeyPublicIPs, Value: string(ip)},
-		{Key: biz.SettingKeyName, Value: "SereinPanel"},
+		{Key: biz.SettingKeyName, Value: "Serein"},
 		{Key: biz.SettingKeyChannel, Value: "stable"},
 		{Key: biz.SettingKeyVersion, Value: app.Version},
 		{Key: biz.SettingKeyMonitor, Value: "true"},

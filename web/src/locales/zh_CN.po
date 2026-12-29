@@ -10531,8 +10531,8 @@ msgid "Update Panel"
 msgstr "更新面板"
 
 #: src/views/home/update/UpdateView.tsx:122
-msgid "This update will replace SereinPanel with upstream AcePanel. Continue?"
-msgstr "本次更新将用 AcePanel 原版替换清霁面板，确定继续吗？"
+msgid "This update will replace Serein with upstream AcePanel. Continue?"
+msgstr "本次更新将用 AcePanel 原版替换 Serein，确定继续吗？"
 
 #: src/views/home/update/UpdateView.tsx:130
 msgid "Update Now"
@@ -11758,8 +11758,8 @@ msgid "Auto Update"
 msgstr "自动更新"
 
 #: src/views/setting/SettingBase.tsx:85
-msgid "Automatic updates install upstream AcePanel releases and overwrite SereinPanel changes."
-msgstr "自动更新会安装 AcePanel 原版，覆盖清霁面板的改动。"
+msgid "Automatic updates install upstream AcePanel releases and overwrite Serein changes."
+msgstr "自动更新会安装 AcePanel 原版，覆盖 Serein 的改动。"
 
 #: src/views/setting/SettingBase.tsx:93
 msgid "Offline Mode"

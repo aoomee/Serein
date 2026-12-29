@@ -10531,8 +10531,8 @@ msgid "Update Panel"
 msgstr "Cập nhật bảng điều khiển"
 
 #: src/views/home/update/UpdateView.tsx:122
-msgid "This update will replace SereinPanel with upstream AcePanel. Continue?"
-msgstr "Bản cập nhật này sẽ thay thế SereinPanel bằng AcePanel gốc. Tiếp tục?"
+msgid "This update will replace Serein with upstream AcePanel. Continue?"
+msgstr "Bản cập nhật này sẽ thay thế Serein bằng AcePanel gốc. Tiếp tục?"
 
 #: src/views/home/update/UpdateView.tsx:130
 msgid "Update Now"
@@ -11758,8 +11758,8 @@ msgid "Auto Update"
 msgstr "Tự động cập nhật"
 
 #: src/views/setting/SettingBase.tsx:85
-msgid "Automatic updates install upstream AcePanel releases and overwrite SereinPanel changes."
-msgstr "Tự động cập nhật sẽ cài đặt AcePanel gốc và ghi đè các thay đổi của SereinPanel."
+msgid "Automatic updates install upstream AcePanel releases and overwrite Serein changes."
+msgstr "Tự động cập nhật sẽ cài đặt AcePanel gốc và ghi đè các thay đổi của Serein."
 
 #: src/views/setting/SettingBase.tsx:93
 msgid "Offline Mode"

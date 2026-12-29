@@ -10534,8 +10534,8 @@ msgid "Update Panel"
 msgstr "Обновить панель"
 
 #: src/views/home/update/UpdateView.tsx:122
-msgid "This update will replace SereinPanel with upstream AcePanel. Continue?"
-msgstr "Обновление заменит SereinPanel на оригинальную версию AcePanel. Продолжить?"
+msgid "This update will replace Serein with upstream AcePanel. Continue?"
+msgstr "Обновление заменит Serein на оригинальную версию AcePanel. Продолжить?"
 
 #: src/views/home/update/UpdateView.tsx:130
 msgid "Update Now"
@@ -11761,8 +11761,8 @@ msgid "Auto Update"
 msgstr "Автообновление"
 
 #: src/views/setting/SettingBase.tsx:85
-msgid "Automatic updates install upstream AcePanel releases and overwrite SereinPanel changes."
-msgstr "Автоматическое обновление установит оригинальную версию AcePanel и перезапишет изменения SereinPanel."
+msgid "Automatic updates install upstream AcePanel releases and overwrite Serein changes."
+msgstr "Автоматическое обновление установит оригинальную версию AcePanel и перезапишет изменения Serein."
 
 #: src/views/setting/SettingBase.tsx:93
 msgid "Offline Mode"

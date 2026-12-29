@@ -11,7 +11,7 @@ concurrency: serein-release
 permissions:
   contents: read
 env:
-  IMAGE: ghcr.io/aoomee/sereinpanel
+  IMAGE: ghcr.io/aoomee/serein
   TAG: ${{ inputs.tag }}
 
 jobs:
@@ -46,7 +46,7 @@ jobs:
           install -m 755 "bin/cli-$ARCH" native/cli
           cp LICENSE config.example.yml deploy/{acepanel.service,install.sh} native/
           echo "$ARCH" > native/ARCH
-          tar -C native -czf "out/sereinpanel-linux-$ARCH.tar.gz" .
+          tar -C native -czf "out/serein-linux-$ARCH.tar.gz" .
       - name: Test systemd installation and login page
         working-directory: native
         run: ../deploy/smoke.sh native
@@ -59,7 +59,7 @@ jobs:
             --label "org.opencontainers.image.version=$TAG" native
           sed -i "s/:latest$/:$TAG/" compose.yaml
           deploy/smoke.sh docker
-          docker save "$IMAGE:$TAG" | gzip -1 > "out/sereinpanel-docker-$ARCH.tar.gz"
+          docker save "$IMAGE:$TAG" | gzip -1 > "out/serein-docker-$ARCH.tar.gz"
       - uses: actions/upload-artifact@v7
         with:
           name: package-${{ matrix.arch }}
@@ -93,7 +93,7 @@ jobs:
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for arch in amd64 arm64; do
-            docker load -i "out/sereinpanel-docker-$arch.tar.gz"
+            docker load -i "out/serein-docker-$arch.tar.gz"
             docker tag "$IMAGE:$TAG" "$IMAGE:$TAG-$arch"
             docker push "$IMAGE:$TAG-$arch"
             docker image rm "$IMAGE:$TAG"
@@ -104,7 +104,7 @@ jobs:
       - name: Publish release
         run: |
           gh release create "$TAG" out/* --target "$GITHUB_SHA" --latest \
-            --title "SereinPanel $TAG" \
+            --title "Serein $TAG" \
             --notes "Linux amd64 / arm64 · [部署说明](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/README.md)
 
-          Docker 离线试用请下载对应架构的 sereinpanel-docker 压缩包及 compose.yaml。全新服务器安装请使用 sereinpanel-linux 压缩包。SHA256SUMS 用于校验文件。"
+          Docker 离线试用请下载对应架构的 serein-docker 压缩包及 compose.yaml。全新服务器安装请使用 serein-linux 压缩包。SHA256SUMS 用于校验文件。"

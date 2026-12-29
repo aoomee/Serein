@@ -1,20 +1,20 @@
-# SereinPanel
+# Serein
 
 English · [简体中文](README.md)
 
-SereinPanel is an independent fork of [AcePanel](https://github.com/acepanel/panel) for managing websites, databases, containers, certificates and scheduled tasks on Linux (amd64 and arm64).
+Serein is an independent fork of [AcePanel](https://github.com/acepanel/panel) for managing websites, databases, containers, certificates and scheduled tasks on Linux (amd64 and arm64).
 
 The panel, CLI and default website templates omit promotional content. The original command names, configuration paths and Go module path are preserved for compatibility.
 
 ## Dockge and Docker Compose
 
-Create a stack named `sereinpanel` in Dockge, paste the [Compose file](https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml) and deploy. Dockge pulls the public [ghcr.io/aoomee/sereinpanel:latest](https://github.com/aoomee/SereinPanel/pkgs/container/sereinpanel) image for AMD64 or ARM64 without authentication or a local build. Once healthy, run `acepanel info --local` in the `panel` container terminal.
+Create a stack named `serein` in Dockge, paste the [Compose file](https://raw.githubusercontent.com/aoomee/Serein/main/compose.dockge.yaml) and deploy. Dockge pulls the public [ghcr.io/aoomee/serein:latest](https://github.com/aoomee/Serein/pkgs/container/serein) image for AMD64 or ARM64 without authentication or a local build. Once healthy, run `acepanel info --local` in the `panel` container terminal.
 
 For a command-line deployment, run these commands instead.
 
 ```sh
-mkdir -p sereinpanel && cd sereinpanel
-curl -fsSL https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml -o compose.yaml
+mkdir -p serein && cd serein
+curl -fsSL https://raw.githubusercontent.com/aoomee/Serein/main/compose.dockge.yaml -o compose.yaml
 docker compose pull
 docker compose up -d --wait
 docker compose exec panel acepanel info --local
@@ -22,9 +22,9 @@ docker compose exec panel acepanel info --local
 
 Save the first password and the full HTTPS URL, including its random path. The initial certificate is self-signed. The port binds to loopback by default. On your computer, keep `ssh -N -L 8888:127.0.0.1:8888 user@server` running to open the URL. For LAN access, set `PANEL_BIND_IP` to the server's LAN address in Dockge's `.env` and replace only the host in the URL.
 
-The container only manages its own environment. Back up the `data` volume mounted at `/opt/ace` before updating. Pull and redeploy in Dockge. When replacing the previous build-based configuration, keep the stack name, `.env` and data volume. To pin a release, replace `:latest` with a tag such as `:v3.4.2-serein.4`.
+The container only manages its own environment. Back up the `data` volume mounted at `/opt/ace` before updating. Pull and redeploy in Dockge. For existing stacks, change only the image address. Keep the stack name, `.env` and data volume. To pin a release, replace `:latest` with a tag such as `:v3.4.2-serein.5`.
 
-For offline deployment, download `compose.yaml` and the matching Docker archive from the [same release](https://github.com/aoomee/SereinPanel/releases/latest). Run `docker load -i sereinpanel-docker-amd64.tar.gz` (use `arm64` on ARM64), then `docker compose up -d --pull never --wait` and `docker compose exec panel acepanel info --local`.
+When upgrading offline, set `COMPOSE_PROJECT_NAME` in `.env` to the original project name (previously `sereinpanel` by default) to reuse the same volume. For offline deployment, download `compose.yaml` and the matching Docker archive from the [same release](https://github.com/aoomee/Serein/releases/latest). Run `docker load -i serein-docker-amd64.tar.gz` (use `arm64` on ARM64), then `docker compose up -d --pull never --wait` and `docker compose exec panel acepanel info --local`.
 
 ## Native installation
 

@@ -1,13 +1,13 @@
-# SereinPanel · 清霁面板
+# Serein
 
 简洁的 Linux 服务器管理面板，支持网站、数据库、容器和证书管理。无推广、无赞助入口。
 
-[下载最新版本](https://github.com/aoomee/SereinPanel/releases/latest) · [English](README_EN.md) · [BSD-3-Clause](LICENSE)
+[下载最新版本](https://github.com/aoomee/Serein/releases/latest) · [English](README_EN.md) · [BSD-3-Clause](LICENSE)
 
 ## Dockge 部署
 
-1. 在 Dockge 新建堆栈 `sereinpanel`，把 [Compose 配置](https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml) 完整粘贴到编辑器。
-2. 点击部署。Dockge 会直接拉取公开镜像 [ghcr.io/aoomee/sereinpanel:latest](https://github.com/aoomee/SereinPanel/pkgs/container/sereinpanel)，自动选择 AMD64 或 ARM64，无需登录或本地构建。
+1. 在 Dockge 新建堆栈 `serein`，把 [Compose 配置](https://raw.githubusercontent.com/aoomee/Serein/main/compose.dockge.yaml) 完整粘贴到编辑器。
+2. 点击部署。Dockge 会直接拉取公开镜像 [ghcr.io/aoomee/serein:latest](https://github.com/aoomee/Serein/pkgs/container/serein)，自动选择 AMD64 或 ARM64，无需登录或本地构建。
 3. 服务健康后，打开 `panel` 容器的终端，执行 `acepanel info --local`。保存用户名、首次显示的密码和带随机路径的完整 HTTPS 地址。
 
 默认只监听服务器本机。远程访问时，在自己的电脑上运行以下命令并保持连接，然后打开上一步的完整地址。面板初始使用自签名证书。
@@ -18,14 +18,14 @@ ssh -N -L 8888:127.0.0.1:8888 用户名@服务器
 
 **局域网直连**　部署前在 Dockge 的 `.env` 填写服务器的实际内网地址，例如 `PANEL_BIND_IP=192.168.1.20`。访问时只把地址中的 `127.0.0.1` 换成该 IP，保留端口和入口路径。
 
-**数据和更新**　数据保存在命名卷 `data`，挂载到 `/opt/ace`。更新前先备份，再用 Dockge 拉取新镜像并重新部署。旧版堆栈可直接替换 Compose 配置，保留堆栈名、`.env` 和数据卷。若需固定版本，将 `:latest` 换成发布标签，例如 `:v3.4.2-serein.4`。
+**数据和更新**　数据保存在命名卷 `data`，挂载到 `/opt/ace`。更新前先备份，再用 Dockge 拉取新镜像并重新部署。从旧版升级时，保留原堆栈名、`.env` 和数据卷，只替换 `image` 地址。若需固定版本，将 `:latest` 换成发布标签，例如 `:v3.4.2-serein.5`。
 
 <details>
 <summary>Docker Compose 命令行</summary>
 
 ```sh
-mkdir -p sereinpanel && cd sereinpanel
-curl -fsSL https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml -o compose.yaml
+mkdir -p serein && cd serein
+curl -fsSL https://raw.githubusercontent.com/aoomee/Serein/main/compose.dockge.yaml -o compose.yaml
 docker compose pull
 docker compose up -d --wait
 docker compose exec panel acepanel info --local
@@ -38,10 +38,12 @@ docker compose exec panel acepanel info --local
 <details>
 <summary>离线导入预构建镜像</summary>
 
-从[发布页](https://github.com/aoomee/SereinPanel/releases/latest)下载同一版本的 `compose.yaml` 和对应架构的 Docker 压缩包放在同一目录。ARM64 请将下方的 `amd64` 换为 `arm64`。
+已有离线部署请在 `.env` 中设置 `COMPOSE_PROJECT_NAME` 为原项目名（旧版默认为 `sereinpanel`），以便复用原数据卷。
+
+从[发布页](https://github.com/aoomee/Serein/releases/latest)下载同一版本的 `compose.yaml` 和对应架构的 Docker 压缩包放在同一目录。ARM64 请将下方的 `amd64` 换为 `arm64`。
 
 ```sh
-docker load -i sereinpanel-docker-amd64.tar.gz
+docker load -i serein-docker-amd64.tar.gz
 docker compose up -d --pull never --wait
 docker compose exec panel acepanel info --local
 ```
@@ -54,8 +56,8 @@ docker compose exec panel acepanel info --local
 Docker 版只管理容器内环境。需要管理宿主机服务和防火墙时，请在全新、运行 systemd 的 Linux 主机安装原生版。需要 curl 和 ss，安装目录为 `/opt/ace`。
 
 ```sh
-mkdir sereinpanel && cd sereinpanel
-tar -xzf ../sereinpanel-linux-amd64.tar.gz
+mkdir serein && cd serein
+tar -xzf ../serein-linux-amd64.tar.gz
 sudo ./install.sh
 ```
 

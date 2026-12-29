@@ -238,6 +238,16 @@ func init() {
 			return tx.AutoMigrate(&biz.DailySummary{})
 		},
 	})
+	Migrations = append(Migrations, &gormigrate.Migration{
+		ID:      "20261229-serein-default-name",
+		Migrate: renameDefaultPanel,
+	})
+}
+
+func renameDefaultPanel(tx *gorm.DB) error {
+	return tx.Model(&biz.Setting{}).
+		Where("key = ? AND value = ?", biz.SettingKeyName, "SereinPanel").
+		Update("value", "Serein").Error
 }
 
 // normalizeDatabaseUsers 合并重复的用户记录

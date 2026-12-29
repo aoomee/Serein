@@ -10522,7 +10522,7 @@ msgid "Update Panel"
 msgstr ""
 
 #: src/views/home/update/UpdateView.tsx:122
-msgid "This update will replace SereinPanel with upstream AcePanel. Continue?"
+msgid "This update will replace Serein with upstream AcePanel. Continue?"
 msgstr ""
 
 #: src/views/home/update/UpdateView.tsx:130
@@ -11749,7 +11749,7 @@ msgid "Auto Update"
 msgstr ""
 
 #: src/views/setting/SettingBase.tsx:85
-msgid "Automatic updates install upstream AcePanel releases and overwrite SereinPanel changes."
+msgid "Automatic updates install upstream AcePanel releases and overwrite Serein changes."
 msgstr ""
 
 #: src/views/setting/SettingBase.tsx:93

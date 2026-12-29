@@ -143,7 +143,7 @@ function Identity({ info, failed }: { info: any; failed: boolean }) {
         {info.hostname}
       </Typography.Title>
       <span className="shrink-0 text-xs text-text-secondary tabular-nums lg:max-[1100px]:hidden">
-        SereinPanel {info.panel_version}
+        Serein {info.panel_version}
       </span>
     </Flex>
   )

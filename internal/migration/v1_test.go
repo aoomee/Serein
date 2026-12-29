@@ -73,3 +73,26 @@ func TestNormalizeDatabaseUsers(t *testing.T) {
 	must.NoError(t, normalizeDatabaseUsers(db))
 	check.DeepEqual(t, rows(), want)
 }
+
+func TestRenameDefaultPanel(t *testing.T) {
+	db, err := gorm.Open(sqlite.Open("file::memory:"), &gorm.Config{})
+	must.NoError(t, err)
+	sqlDB, err := db.DB()
+	must.NoError(t, err)
+	sqlDB.SetMaxOpenConns(1)
+	t.Cleanup(func() { _ = sqlDB.Close() })
+	must.NoError(t, db.AutoMigrate(&biz.Setting{}))
+	must.NoError(t, db.Create(&biz.Setting{Key: biz.SettingKeyMemo, Value: "SereinPanel"}).Error)
+	for _, tc := range []struct{ before, after string }{
+		{"SereinPanel", "Serein"},
+		{"My Server", "My Server"},
+	} {
+		name := &biz.Setting{Key: biz.SettingKeyName, Value: tc.before}
+		must.NoError(t, db.Create(name).Error)
+		must.NoError(t, renameDefaultPanel(db))
+		var got []string
+		must.NoError(t, db.Model(&biz.Setting{}).Order("id").Pluck("value", &got).Error)
+		check.DeepEqual(t, got, []string{"SereinPanel", tc.after})
+		must.NoError(t, db.Delete(name).Error)
+	}
+}

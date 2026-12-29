@@ -83,7 +83,7 @@ export default function SettingBase() {
           name="auto_update"
           label={$gettext('Auto Update')}
           extra={$gettext(
-            'Automatic updates install upstream AcePanel releases and overwrite SereinPanel changes.',
+            'Automatic updates install upstream AcePanel releases and overwrite Serein changes.',
           )}
         >
           <Switch />

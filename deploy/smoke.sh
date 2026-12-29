@@ -10,7 +10,7 @@ check_login() {
     [[ "$url" =~ ^https://127\.0\.0\.1:8888/[A-Za-z0-9]+$ ]]
     curl -kfsSL --compressed -c "$cookies" -b "$cookies" "$url" -o /tmp/panel-login.html
     grep -q 'id="app"' /tmp/panel-login.html
-    curl -kfsS -b "$cookies" https://127.0.0.1:8888/api/home/panel | grep -q SereinPanel
+    curl -kfsS -b "$cookies" https://127.0.0.1:8888/api/home/panel | grep -q Serein
     rm -f "$cookies" /tmp/panel-login.html
 }
 

@@ -1,7 +1,7 @@
-name: sereinpanel
+name: serein
 services:
   panel:
-    image: ghcr.io/aoomee/sereinpanel:latest
+    image: ghcr.io/aoomee/serein:latest
     restart: unless-stopped
     ports:
       - "127.0.0.1:8888:8888"

@@ -8,7 +8,7 @@ if [ ! -f storage/.serein-ready ]; then
         echo "Existing or incomplete installation detected. Check the data volume before starting." >&2
         exit 1
     fi
-    install -m 600 /usr/share/sereinpanel/config.example.yml storage/config.yml
+    install -m 600 /usr/share/serein/config.example.yml storage/config.yml
     acepanel init --standalone
     touch storage/.serein-ready
 fi

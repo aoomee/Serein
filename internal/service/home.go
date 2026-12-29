@@ -84,7 +84,7 @@ func NewHomeService(
 func (s *HomeService) Panel(w http.ResponseWriter, r *http.Request) {
 	name, _ := s.settingRepo.Get(biz.SettingKeyName)
 	if name == "" {
-		name = s.t.Get("AcePanel")
+		name = "Serein"
 	}
 	hiddenMenu, _ := s.settingRepo.GetSlice(biz.SettingHiddenMenu)
 	customLogo, _ := s.settingRepo.Get(biz.SettingKeyCustomLogo)

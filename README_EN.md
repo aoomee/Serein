@@ -6,17 +6,24 @@ SereinPanel is an independent fork of [AcePanel](https://github.com/acepanel/pan
 
 The panel, CLI and default website templates omit promotional content. The original command names, configuration paths and Go module path are preserved for compatibility.
 
-## Try Docker
+## Dockge and Docker Compose
 
-Download `compose.yaml` and the matching offline image from the [latest release](https://github.com/aoomee/SereinPanel/releases/latest). Use `arm64` instead of `amd64` on ARM64.
+Create a stack named `sereinpanel` in Dockge, paste the [Compose file](https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml) and deploy. The build downloads and verifies the public Linux release for your architecture. No GitHub login is needed. Once healthy, run `acepanel info --local` in the `panel` container terminal.
+
+For a command-line deployment, run these commands instead.
 
 ```sh
-docker load -i sereinpanel-docker-amd64.tar.gz
-docker compose up -d --wait
+mkdir -p sereinpanel && cd sereinpanel
+curl -fsSL https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml -o compose.yaml
+docker compose up -d --build --wait
 docker compose exec panel acepanel info --local
 ```
 
-Open the full HTTPS URL printed by the command. The certificate is self-signed and the password is displayed once. For a remote server, keep `ssh -N -L 8888:127.0.0.1:8888 user@server` running locally. The container manages its own environment and stores its data in a named volume.
+Save the first password and the full HTTPS URL, including its random path. The initial certificate is self-signed. The port binds to loopback by default. On your computer, keep `ssh -N -L 8888:127.0.0.1:8888 user@server` running to open the URL. For LAN access, set `PANEL_BIND_IP` to the server's LAN address in Dockge's `.env` and replace only the host in the URL.
+
+The container only manages its own environment. Back up the `data` volume mounted at `/opt/ace` before changing `VERSION` to a new release tag. Rebuild and redeploy under the same stack name without deleting the volume.
+
+For offline deployment, download `compose.yaml` and the matching Docker archive from the [same release](https://github.com/aoomee/SereinPanel/releases/latest). Run `docker load -i sereinpanel-docker-amd64.tar.gz` (use `arm64` on ARM64), then `docker compose up -d --pull never --wait` and `docker compose exec panel acepanel info --local`.
 
 ## Native installation
 

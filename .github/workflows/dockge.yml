@@ -1,0 +1,30 @@
+name: Dockge
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - compose.dockge.yaml
+      - deploy/Dockerfile
+      - deploy/entrypoint.sh
+      - deploy/smoke.sh
+      - .github/workflows/dockge.yml
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    env:
+      COMPOSE_FILE: compose.dockge.yaml
+      COMPOSE_PROJECT_NAME: serein-smoke-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build from public release assets
+        run: docker compose build panel
+      - name: Check first login and persistence after recreation
+        run: deploy/smoke.sh docker

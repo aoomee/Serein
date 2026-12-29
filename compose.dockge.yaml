@@ -1,10 +1,6 @@
 services:
   panel:
-    build:
-      context: https://github.com/aoomee/SereinPanel.git#main:deploy
-      target: dockge
-      args:
-        VERSION: v3.4.2-serein.4
+    image: ghcr.io/aoomee/sereinpanel:latest
     restart: unless-stopped
     ports:
       - "${PANEL_BIND_IP:-127.0.0.1}:8888:8888"

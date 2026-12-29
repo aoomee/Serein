@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Build from public release assets
-        run: docker compose build panel
+      - name: Pull public image without registry credentials
+        run: docker --config "$(mktemp -d)" compose pull panel
       - name: Check first login and persistence after recreation
         run: deploy/smoke.sh docker

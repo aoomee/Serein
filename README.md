@@ -7,7 +7,7 @@
 ## Dockge 部署
 
 1. 在 Dockge 新建堆栈 `sereinpanel`，把 [Compose 配置](https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml) 完整粘贴到编辑器。
-2. 点击部署。首次构建会下载并校验对应架构的发布包，无需登录 GitHub。需要能访问 GitHub、Docker Hub 和 Debian 软件源。
+2. 点击部署。Dockge 会直接拉取公开镜像 [ghcr.io/aoomee/sereinpanel:latest](https://github.com/aoomee/SereinPanel/pkgs/container/sereinpanel)，自动选择 AMD64 或 ARM64，无需登录或本地构建。
 3. 服务健康后，打开 `panel` 容器的终端，执行 `acepanel info --local`。保存用户名、首次显示的密码和带随机路径的完整 HTTPS 地址。
 
 默认只监听服务器本机。远程访问时，在自己的电脑上运行以下命令并保持连接，然后打开上一步的完整地址。面板初始使用自签名证书。
@@ -18,7 +18,7 @@ ssh -N -L 8888:127.0.0.1:8888 用户名@服务器
 
 **局域网直连**　部署前在 Dockge 的 `.env` 填写服务器的实际内网地址，例如 `PANEL_BIND_IP=192.168.1.20`。访问时只把地址中的 `127.0.0.1` 换成该 IP，保留端口和入口路径。
 
-**数据和更新**　数据保存在命名卷 `data`，挂载到 `/opt/ace`。更新前先备份，修改配置里的 `VERSION` 为新发布的标签，重新构建并部署。保留原堆栈名和数据卷，勿用面板内置更新。
+**数据和更新**　数据保存在命名卷 `data`，挂载到 `/opt/ace`。更新前先备份，再用 Dockge 拉取新镜像并重新部署。旧版堆栈可直接替换 Compose 配置，保留堆栈名、`.env` 和数据卷。若需固定版本，将 `:latest` 换成发布标签，例如 `:v3.4.2-serein.4`。
 
 <details>
 <summary>Docker Compose 命令行</summary>
@@ -26,7 +26,8 @@ ssh -N -L 8888:127.0.0.1:8888 用户名@服务器
 ```sh
 mkdir -p sereinpanel && cd sereinpanel
 curl -fsSL https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml -o compose.yaml
-docker compose up -d --build --wait
+docker compose pull
+docker compose up -d --wait
 docker compose exec panel acepanel info --local
 ```
 

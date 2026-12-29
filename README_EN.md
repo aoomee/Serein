@@ -8,20 +8,21 @@ The panel, CLI and default website templates omit promotional content. The origi
 
 ## Dockge and Docker Compose
 
-Create a stack named `sereinpanel` in Dockge, paste the [Compose file](https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml) and deploy. The build downloads and verifies the public Linux release for your architecture. No GitHub login is needed. Once healthy, run `acepanel info --local` in the `panel` container terminal.
+Create a stack named `sereinpanel` in Dockge, paste the [Compose file](https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml) and deploy. Dockge pulls the public [ghcr.io/aoomee/sereinpanel:latest](https://github.com/aoomee/SereinPanel/pkgs/container/sereinpanel) image for AMD64 or ARM64 without authentication or a local build. Once healthy, run `acepanel info --local` in the `panel` container terminal.
 
 For a command-line deployment, run these commands instead.
 
 ```sh
 mkdir -p sereinpanel && cd sereinpanel
 curl -fsSL https://raw.githubusercontent.com/aoomee/SereinPanel/main/compose.dockge.yaml -o compose.yaml
-docker compose up -d --build --wait
+docker compose pull
+docker compose up -d --wait
 docker compose exec panel acepanel info --local
 ```
 
 Save the first password and the full HTTPS URL, including its random path. The initial certificate is self-signed. The port binds to loopback by default. On your computer, keep `ssh -N -L 8888:127.0.0.1:8888 user@server` running to open the URL. For LAN access, set `PANEL_BIND_IP` to the server's LAN address in Dockge's `.env` and replace only the host in the URL.
 
-The container only manages its own environment. Back up the `data` volume mounted at `/opt/ace` before changing `VERSION` to a new release tag. Rebuild and redeploy under the same stack name without deleting the volume.
+The container only manages its own environment. Back up the `data` volume mounted at `/opt/ace` before updating. Pull and redeploy in Dockge. When replacing the previous build-based configuration, keep the stack name, `.env` and data volume. To pin a release, replace `:latest` with a tag such as `:v3.4.2-serein.4`.
 
 For offline deployment, download `compose.yaml` and the matching Docker archive from the [same release](https://github.com/aoomee/SereinPanel/releases/latest). Run `docker load -i sereinpanel-docker-amd64.tar.gz` (use `arm64` on ARM64), then `docker compose up -d --pull never --wait` and `docker compose exec panel acepanel info --local`.
 

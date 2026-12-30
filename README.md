@@ -86,12 +86,32 @@ acepanel info --local
 
 ### 访问与维护
 
-| 场景 | 说明 |
-| --- | --- |
-| **SSH 隧道** | 默认仅绑定 `127.0.0.1:12333`，本地执行 `ssh -N -L 12333:127.0.0.1:12333 用户名@服务器` 后打开完整 HTTPS 地址。 |
-| **局域网直连** | 在 Dockge 的 `.env` 中设置 `PANEL_BIND_IP=服务器内网IP`，访问时仅替换地址中的 `127.0.0.1`。 |
-| **升级与版本** | 数据保存在命名卷 `data`（`/opt/ace`）。升级前请备份并保留堆栈名与数据卷；需固定版本时可将 `:latest` 改为发布标签（如 `:v3.4.2-serein.6`）。 |
-| **旧端口迁移** | 使用旧版 `8888` 端口的堆栈将映射改为 `12333:12333` 后拉取重建即可，容器会自动迁移默认端口并保留原登录路径。 |
+<table>
+  <thead>
+    <tr>
+      <th width="16%" align="left">场景</th>
+      <th align="left">说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>SSH 隧道</strong></td>
+      <td>默认仅绑定 <code>127.0.0.1:12333</code>，本地执行 <code>ssh -N -L 12333:127.0.0.1:12333 用户名@服务器</code> 后打开完整 HTTPS 地址。</td>
+    </tr>
+    <tr>
+      <td><strong>局域网</strong></td>
+      <td>在 Dockge 的 <code>.env</code> 中设置 <code>PANEL_BIND_IP=服务器内网IP</code>，访问时仅替换地址中的 <code>127.0.0.1</code>。</td>
+    </tr>
+    <tr>
+      <td><strong>版本升级</strong></td>
+      <td>数据保存在命名卷 <code>data</code>（<code>/opt/ace</code>）。升级前请备份并保留堆栈名与数据卷；固定版本可将 <code>:latest</code> 改为发布标签（如 <code>:v3.4.2-serein.6</code>）。</td>
+    </tr>
+    <tr>
+      <td><strong>端口迁移</strong></td>
+      <td>使用旧版 <code>8888</code> 端口的堆栈将映射改为 <code>12333:12333</code> 后拉取重建即可，容器会自动迁移默认端口并保留原登录路径。</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 更多部署方式
 

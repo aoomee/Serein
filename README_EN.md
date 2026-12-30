@@ -86,12 +86,32 @@ acepanel info --local
 
 ### Access & Maintenance
 
-| Topic | Details |
-| --- | --- |
-| **SSH Tunnel** | Loopback-only by default (`127.0.0.1:12333`). Run `ssh -N -L 12333:127.0.0.1:12333 user@server` locally, then open the full HTTPS URL. |
-| **LAN Access** | Set `PANEL_BIND_IP=<server-lan-ip>` in Dockge's `.env` and replace only `127.0.0.1` in the URL. |
-| **Updates** | Data persists in the `data` volume (`/opt/ace`). Back up before updating and keep the stack name and volume. Pin a version by replacing `:latest` with a release tag (e.g. `:v3.4.2-serein.6`). |
-| **Migration** | Stacks using the old `8888` default only need `12333:12333` in Compose before pulling and redeploying; the entrypoint migrates the default port while keeping the login path. |
+<table>
+  <thead>
+    <tr>
+      <th width="16%" align="left">Topic</th>
+      <th align="left">Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>SSH Tunnel</strong></td>
+      <td>Loopback-only by default (<code>127.0.0.1:12333</code>). Run <code>ssh -N -L 12333:127.0.0.1:12333 user@server</code> locally, then open the full HTTPS URL.</td>
+    </tr>
+    <tr>
+      <td><strong>LAN Access</strong></td>
+      <td>Set <code>PANEL_BIND_IP=&lt;server-lan-ip&gt;</code> in Dockge's <code>.env</code> and replace only <code>127.0.0.1</code> in the URL.</td>
+    </tr>
+    <tr>
+      <td><strong>Updates</strong></td>
+      <td>Data persists in the <code>data</code> volume (<code>/opt/ace</code>). Back up before updating and keep the stack name and volume. Pin a version by replacing <code>:latest</code> with a release tag (e.g. <code>:v3.4.2-serein.6</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Migration</strong></td>
+      <td>Stacks using the old <code>8888</code> default only need <code>12333:12333</code> in Compose before pulling and redeploying; the entrypoint migrates the default port while keeping the login path.</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Other Installation Methods
 

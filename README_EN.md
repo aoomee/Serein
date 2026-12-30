@@ -1,16 +1,97 @@
-# Serein
+<div align="center">
+  <img src="web/src/assets/images/logo.svg" width="64" height="64" alt="Serein" />
+  <h1>Serein</h1>
+  <p>Minimal, ad-free Linux server management panel for AMD64 and ARM64</p>
 
-English · [简体中文](README.md)
+  <p>
+    <a href="https://github.com/aoomee/Serein/releases/latest"><img src="https://img.shields.io/github/v/release/aoomee/Serein?style=flat-square&label=Release&color=345de3" alt="Latest Release" /></a>
+    <a href="https://github.com/aoomee/Serein/pkgs/container/serein"><img src="https://img.shields.io/badge/GHCR-serein-345de3?style=flat-square&logo=docker&logoColor=white" alt="GHCR Image" /></a>
+    <img src="https://img.shields.io/badge/Arch-amd64%20%7C%20arm64-475569?style=flat-square" alt="Arch amd64 | arm64" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-475569?style=flat-square" alt="BSD-3-Clause License" /></a>
+  </p>
 
-Serein is an independent fork of [AcePanel](https://github.com/acepanel/panel) for managing websites, databases, containers, certificates and scheduled tasks on Linux (amd64 and arm64).
+  <p>
+    <a href="README.md">简体中文</a> ·
+    <strong>English</strong> ·
+    <a href="https://github.com/aoomee/Serein/releases/latest">Releases</a> ·
+    <a href="https://github.com/aoomee/Serein/pkgs/container/serein">Container Image</a>
+  </p>
+</div>
 
-The panel, CLI and default website templates omit promotional content. The original command names, configuration paths and Go module path are preserved for compatibility.
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/preview-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/preview-light.png" />
+    <img src=".github/assets/preview-light.png" alt="Serein Dashboard Preview" width="100%" />
+  </picture>
+</div>
 
-## Dockge and Docker Compose
+## Highlights
 
-Create a stack named `serein` in Dockge, paste the [Compose file](https://raw.githubusercontent.com/aoomee/Serein/main/compose.dockge.yaml) and deploy. Dockge pulls the public [ghcr.io/aoomee/serein:latest](https://github.com/aoomee/Serein/pkgs/container/serein) image for AMD64 or ARM64 without authentication or a local build. Once healthy, run `acepanel info --local` in the `panel` container terminal.
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Distraction-Free</strong><br />
+      All promotional links, sponsor entries, and footer banners are removed. Clean, balanced light and dark UI.
+    </td>
+    <td width="50%">
+      <strong>Ready to Pull</strong><br />
+      Public multi-arch image (AMD64 / ARM64) on GHCR — deploy directly in Dockge with no login or local build.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>Secure Defaults</strong><br />
+      Generates a random login path and self-signed HTTPS certificate on first boot, bound to <code>127.0.0.1:12333</code> by default.
+    </td>
+    <td width="50%">
+      <strong>Full Stack Control</strong><br />
+      Manage websites, databases, Docker containers, SSL certificates, files, terminal, cron jobs, and live telemetry.
+    </td>
+  </tr>
+</table>
 
-For a command-line deployment, run these commands instead.
+## Quick Start (Dockge)
+
+1. Create a stack named `serein` in Dockge and paste the configuration below (synced with [compose.dockge.yaml](https://raw.githubusercontent.com/aoomee/Serein/main/compose.dockge.yaml)):
+
+```yaml
+services:
+  panel:
+    image: ghcr.io/aoomee/serein:latest
+    restart: unless-stopped
+    ports:
+      - "${PANEL_BIND_IP:-127.0.0.1}:12333:12333"
+    volumes:
+      - data:/opt/ace
+    stop_grace_period: 40s
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:
+```
+
+2. Deploy and wait until the container reports healthy.
+3. Open the `panel` container terminal and run the command below to retrieve the initial password and full HTTPS login URL:
+
+```sh
+acepanel info --local
+```
+
+### Access & Maintenance
+
+| Topic | Details |
+| --- | --- |
+| **SSH Tunnel** | Loopback-only by default (`127.0.0.1:12333`). Run `ssh -N -L 12333:127.0.0.1:12333 user@server` locally, then open the full HTTPS URL. |
+| **LAN Access** | Set `PANEL_BIND_IP=<server-lan-ip>` in Dockge's `.env` and replace only `127.0.0.1` in the URL. |
+| **Updates & Pinning** | Data persists in the `data` volume (`/opt/ace`). Back up before updating and keep the stack name and volume. Pin a version by replacing `:latest` with a release tag (e.g. `:v3.4.2-serein.6`). |
+| **Port Migration** | Stacks using the old `8888` default only need `12333:12333` in Compose before pulling and redeploying; the entrypoint migrates the default port while keeping the login path. |
+
+## Other Installation Methods
+
+<details>
+<summary><strong>Docker Compose CLI</strong></summary>
 
 ```sh
 mkdir -p serein && cd serein
@@ -20,19 +101,42 @@ docker compose up -d --wait
 docker compose exec panel acepanel info --local
 ```
 
-Save the first password and the full HTTPS URL, including its random path. The initial certificate is self-signed. The port binds to loopback by default. On your computer, keep `ssh -N -L 12333:127.0.0.1:12333 user@server` running to open the URL. For LAN access, set `PANEL_BIND_IP` to the server's LAN address in Dockge's `.env` and replace only the host in the URL.
+Reset credentials with `docker compose exec panel acepanel info --local -f`.
 
-The container only manages its own environment. Back up the `data` volume mounted at `/opt/ace` before updating. Keep the stack name, `.env`, bind IP and data volume. If using the old default port, change the mapping to `12333:12333` before pulling and redeploying in Dockge. The container migrates the old default port and keeps the login path. To pin a release, replace `:latest` with a tag such as `:v3.4.2-serein.6`.
+</details>
 
-When upgrading offline, set `COMPOSE_PROJECT_NAME` in `.env` to the original project name (previously `sereinpanel` by default) to reuse the same volume. For offline deployment, download `compose.yaml` and the matching Docker archive from the [same release](https://github.com/aoomee/Serein/releases/latest). Run `docker load -i serein-docker-amd64.tar.gz` (use `arm64` on ARM64), then `docker compose up -d --pull never --wait` and `docker compose exec panel acepanel info --local`.
+<details>
+<summary><strong>Offline Prebuilt Archive</strong></summary>
 
-## Native installation
+Download `compose.yaml` and the matching Docker archive from the [same release](https://github.com/aoomee/Serein/releases/latest) (`arm64` for ARM64). When upgrading an earlier offline install, set `COMPOSE_PROJECT_NAME` in `.env` to the original project name (previously `sereinpanel`) to reuse the volume.
 
-To manage host services, extract the matching Linux archive on a fresh systemd host with curl and ss, then run `sudo ./install.sh`. Restrict inbound access to port 12333 before installing. The native service listens on all interfaces and leaves firewall rules unchanged.
+```sh
+docker load -i serein-docker-amd64.tar.gz
+docker compose up -d --pull never --wait
+docker compose exec panel acepanel info --local
+```
 
-## Build from source
+</details>
 
-Use Linux with Go, Node.js 26 and pnpm. See [go.mod](go.mod) and [web/package.json](web/package.json) for the Go and pnpm versions. Run these commands from the repository root to build the frontend and embed it in the panel.
+<details>
+<summary><strong>Native Linux Install (Host Management)</strong></summary>
+
+The container manages its own environment. To manage host services and firewall rules, extract the matching Linux archive on a fresh systemd host with `curl` and `ss`, then install to `/opt/ace`:
+
+```sh
+mkdir serein && cd serein
+tar -xzf ../serein-linux-amd64.tar.gz
+sudo ./install.sh
+```
+
+The native service listens on all interfaces on port `12333` without modifying firewall rules. Restrict inbound access before installing and use `sudo acepanel info --local` to view the entrance URL.
+
+</details>
+
+<details>
+<summary><strong>Build from Source</strong></summary>
+
+Requires Linux with Go, Node.js 26, and pnpm (see [go.mod](go.mod) and [web/package.json](web/package.json)):
 
 ```sh
 (
@@ -46,12 +150,12 @@ go build -o ace ./cmd/ace &&
 go build -o cli ./cmd/cli
 ```
 
-The build produces the panel executable (`ace`) and its command-line tool (`cli`). It does not install or start services.
+Produces the panel binary (`ace`) and CLI (`cli`) without installing or starting services.
 
-## Updates
+</details>
 
-Automatic updates are off by default for new installations. Existing installations keep their settings, so check **Auto Update** in the panel. The built-in updater and upstream installer replace this fork with upstream AcePanel. To keep the changes, track upstream security fixes, merge them into this fork and rebuild.
+---
 
-## License
-
-This fork retains the original copyright notice and disclaimer under the [BSD 3-Clause license](LICENSE).
+<div align="center">
+  <sub>Forked from <a href="https://github.com/acepanel/panel">AcePanel</a> · Licensed under <a href="LICENSE">BSD-3-Clause</a> · Update via this repository (the built-in updater replaces this fork)</sub>
+</div>

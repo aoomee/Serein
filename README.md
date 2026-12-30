@@ -1,27 +1,97 @@
-# Serein
+<div align="center">
+  <img src="web/src/assets/images/logo.svg" width="64" height="64" alt="Serein" />
+  <h1>Serein</h1>
+  <p>简洁纯粹的 Linux 服务器管理面板 · 无广告、无赞助入口</p>
 
-简洁的 Linux 服务器管理面板，支持网站、数据库、容器和证书管理。无推广、无赞助入口。
+  <p>
+    <a href="https://github.com/aoomee/Serein/releases/latest"><img src="https://img.shields.io/github/v/release/aoomee/Serein?style=flat-square&label=Release&color=345de3" alt="Latest Release" /></a>
+    <a href="https://github.com/aoomee/Serein/pkgs/container/serein"><img src="https://img.shields.io/badge/GHCR-serein-345de3?style=flat-square&logo=docker&logoColor=white" alt="GHCR Image" /></a>
+    <img src="https://img.shields.io/badge/Arch-amd64%20%7C%20arm64-475569?style=flat-square" alt="Arch amd64 | arm64" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSD--3--Clause-475569?style=flat-square" alt="BSD-3-Clause License" /></a>
+  </p>
 
-[下载最新版本](https://github.com/aoomee/Serein/releases/latest) · [English](README_EN.md) · [BSD-3-Clause](LICENSE)
+  <p>
+    <strong>简体中文</strong> ·
+    <a href="README_EN.md">English</a> ·
+    <a href="https://github.com/aoomee/Serein/releases/latest">发布下载</a> ·
+    <a href="https://github.com/aoomee/Serein/pkgs/container/serein">容器镜像</a>
+  </p>
+</div>
 
-## Dockge 部署
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/preview-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/preview-light.png" />
+    <img src=".github/assets/preview-light.png" alt="Serein 界面预览" width="100%" />
+  </picture>
+</div>
 
-1. 在 Dockge 新建堆栈 `serein`，把 [Compose 配置](https://raw.githubusercontent.com/aoomee/Serein/main/compose.dockge.yaml) 完整粘贴到编辑器。
-2. 点击部署。Dockge 会直接拉取公开镜像 [ghcr.io/aoomee/serein:latest](https://github.com/aoomee/Serein/pkgs/container/serein)，自动选择 AMD64 或 ARM64，无需登录或本地构建。
-3. 服务健康后，打开 `panel` 容器的终端，执行 `acepanel info --local`。保存用户名、首次显示的密码和带随机路径的完整 HTTPS 地址。
+## 特性
 
-默认只监听服务器本机的 `12333` 端口。远程访问时，在自己的电脑上运行以下命令并保持连接，然后打开上一步的完整地址。面板初始使用自签名证书。
+<table>
+  <tr>
+    <td width="50%">
+      <strong>纯净无扰</strong><br />
+      移除全部广告、赞助入口、推广链接与冗余页脚，界面克制对称，支持浅色与深色模式。
+    </td>
+    <td width="50%">
+      <strong>开箱即用</strong><br />
+      公开多架构镜像（AMD64 / ARM64），Dockge 免登录直接拉取，无需本地编译。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <strong>默认安全</strong><br />
+      首次启动自动生成随机登录入口与自签名 HTTPS 证书，默认仅监听本机 <code>12333</code> 端口。
+    </td>
+    <td width="50%">
+      <strong>能力完整</strong><br />
+      覆盖网站、数据库、Docker 容器、SSL 证书、文件、终端、计划任务与实时监控。
+    </td>
+  </tr>
+</table>
 
-```sh
-ssh -N -L 12333:127.0.0.1:12333 用户名@服务器
+## 快速部署（Dockge）
+
+1. 在 Dockge 新建堆栈 `serein`，粘贴以下配置（同步自 [compose.dockge.yaml](https://raw.githubusercontent.com/aoomee/Serein/main/compose.dockge.yaml)）：
+
+```yaml
+services:
+  panel:
+    image: ghcr.io/aoomee/serein:latest
+    restart: unless-stopped
+    ports:
+      - "${PANEL_BIND_IP:-127.0.0.1}:12333:12333"
+    volumes:
+      - data:/opt/ace
+    stop_grace_period: 40s
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:
 ```
 
-**局域网直连**　部署前在 Dockge 的 `.env` 填写服务器的实际内网地址，例如 `PANEL_BIND_IP=192.168.1.20`。访问时只把地址中的 `127.0.0.1` 换成该 IP，保留端口和入口路径。
+2. 点击部署，等待容器进入健康状态。
+3. 打开 `panel` 容器终端，执行以下命令获取用户名、首次显示的密码与完整 HTTPS 登录地址：
 
-**数据和更新**　数据保存在命名卷 `data`，挂载到 `/opt/ace`。升级前先备份，保留原堆栈名、`.env` 和数据卷。使用旧默认端口的堆栈需把端口映射改为 `12333:12333`，保留原绑定 IP，再拉取新镜像并重新部署。容器会同步更新旧默认端口，登录路径不变。若需固定版本，将 `:latest` 换成发布标签，例如 `:v3.4.2-serein.6`。
+```sh
+acepanel info --local
+```
+
+### 访问与维护
+
+| 场景 | 说明 |
+| --- | --- |
+| **SSH 隧道访问** | 默认仅绑定 `127.0.0.1:12333`，本地执行 `ssh -N -L 12333:127.0.0.1:12333 用户名@服务器` 后打开完整 HTTPS 地址。 |
+| **局域网直连** | 在 Dockge 的 `.env` 中设置 `PANEL_BIND_IP=服务器内网IP`，访问时仅替换地址中的 `127.0.0.1`。 |
+| **升级与固定版本** | 数据保存在命名卷 `data`（`/opt/ace`）。升级前请备份并保留堆栈名与数据卷；需固定版本时可将 `:latest` 改为发布标签（如 `:v3.4.2-serein.6`）。 |
+| **旧端口迁移** | 使用旧版 `8888` 端口的堆栈将映射改为 `12333:12333` 后拉取重建即可，容器会自动迁移默认端口并保留原登录路径。 |
+
+## 更多部署方式
 
 <details>
-<summary>Docker Compose 命令行</summary>
+<summary><strong>Docker Compose 命令行</strong></summary>
 
 ```sh
 mkdir -p serein && cd serein
@@ -31,16 +101,14 @@ docker compose up -d --wait
 docker compose exec panel acepanel info --local
 ```
 
-如需重置用户名和密码，执行 `docker compose exec panel acepanel info --local -f`。
+如需重置用户名与密码，执行 `docker compose exec panel acepanel info --local -f`。
 
 </details>
 
 <details>
-<summary>离线导入预构建镜像</summary>
+<summary><strong>离线导入预构建镜像</strong></summary>
 
-已有离线部署请在 `.env` 中设置 `COMPOSE_PROJECT_NAME` 为原项目名（旧版默认为 `sereinpanel`），以便复用原数据卷。
-
-从[发布页](https://github.com/aoomee/Serein/releases/latest)下载同一版本的 `compose.yaml` 和对应架构的 Docker 压缩包放在同一目录。ARM64 请将下方的 `amd64` 换为 `arm64`。
+从 [发布页](https://github.com/aoomee/Serein/releases/latest) 下载同一版本的 `compose.yaml` 与对应架构的 Docker 压缩包放在同一目录（ARM64 将 `amd64` 换为 `arm64`）。已有旧离线部署请在 `.env` 设置 `COMPOSE_PROJECT_NAME` 为原项目名（旧版默认为 `sereinpanel`）以复用数据卷。
 
 ```sh
 docker load -i serein-docker-amd64.tar.gz
@@ -51,9 +119,9 @@ docker compose exec panel acepanel info --local
 </details>
 
 <details>
-<summary>管理整台服务器 · 原生 Linux 安装</summary>
+<summary><strong>原生 Linux 安装（管理整台宿主机）</strong></summary>
 
-Docker 版只管理容器内环境。需要管理宿主机服务和防火墙时，请在全新、运行 systemd 的 Linux 主机安装原生版。需要 curl 和 ss，安装目录为 `/opt/ace`。
+Docker 版仅管理容器内环境。如需管理宿主机服务与防火墙，请在全新且运行 systemd 的 Linux 主机安装原生版（依赖 `curl`、`ss`，安装目录 `/opt/ace`）：
 
 ```sh
 mkdir serein && cd serein
@@ -61,8 +129,12 @@ tar -xzf ../serein-linux-amd64.tar.gz
 sudo ./install.sh
 ```
 
-原生版监听所有网卡的 12333 端口，不自动开放防火墙。请先限制入站访问，使用上面的 SSH 隧道连接。通过 `sudo acepanel info --local` 查看入口。
+原生版监听所有网卡的 `12333` 端口且不自动修改防火墙，请先限制入站访问并优先通过 SSH 隧道连接。使用 `sudo acepanel info --local` 查看入口。
 
 </details>
 
-基于 [AcePanel](https://github.com/acepanel/panel)。请使用本仓库发布包，面板内置更新会覆盖此分支。
+---
+
+<div align="center">
+  <sub>基于 <a href="https://github.com/acepanel/panel">AcePanel</a> 构建 · 遵循 <a href="LICENSE">BSD-3-Clause</a> 协议 · 请通过本仓库更新（内置更新会覆盖此分支）</sub>
+</div>

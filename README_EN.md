@@ -1,6 +1,11 @@
 <div align="center">
-  <img src="web/src/assets/images/logo.svg" width="64" height="64" alt="Serein" />
-  <h1>Serein</h1>
+  <p>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/header-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset=".github/assets/header-light.svg" />
+      <img src=".github/assets/header-light.svg" alt="Serein" width="172" height="52" />
+    </picture>
+  </p>
   <p>Minimal, ad-free Linux server management panel for AMD64 and ARM64</p>
 
   <p>
@@ -85,8 +90,8 @@ acepanel info --local
 | --- | --- |
 | **SSH Tunnel** | Loopback-only by default (`127.0.0.1:12333`). Run `ssh -N -L 12333:127.0.0.1:12333 user@server` locally, then open the full HTTPS URL. |
 | **LAN Access** | Set `PANEL_BIND_IP=<server-lan-ip>` in Dockge's `.env` and replace only `127.0.0.1` in the URL. |
-| **Updates & Pinning** | Data persists in the `data` volume (`/opt/ace`). Back up before updating and keep the stack name and volume. Pin a version by replacing `:latest` with a release tag (e.g. `:v3.4.2-serein.6`). |
-| **Port Migration** | Stacks using the old `8888` default only need `12333:12333` in Compose before pulling and redeploying; the entrypoint migrates the default port while keeping the login path. |
+| **Updates** | Data persists in the `data` volume (`/opt/ace`). Back up before updating and keep the stack name and volume. Pin a version by replacing `:latest` with a release tag (e.g. `:v3.4.2-serein.6`). |
+| **Migration** | Stacks using the old `8888` default only need `12333:12333` in Compose before pulling and redeploying; the entrypoint migrates the default port while keeping the login path. |
 
 ## Other Installation Methods
 

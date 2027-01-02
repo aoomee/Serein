@@ -159,11 +159,18 @@ function Gauge({ title, percent, note, items, top, disk }: GaugeProps) {
   const { isMobile } = useResponsive()
   const px = usePx()
   const value = Math.round(percent)
+  const healthyColor =
+    top === 'cpu'
+      ? 'var(--color-iris)'
+      : top === 'memory'
+        ? 'var(--color-jade)'
+        : disk
+          ? 'var(--color-sky)'
+          : 'var(--color-brand)'
   const progress = {
     status: 'normal',
     percent: value,
-    strokeColor:
-      value < 70 && (top === 'memory' || disk) ? 'var(--color-jade)' : statusOf(value).color,
+    strokeColor: value < 70 ? healthyColor : statusOf(value).color,
     // 负载可以超过 100%
     format: () => `${value}%`,
   } as const
@@ -208,7 +215,7 @@ function Gauge({ title, percent, note, items, top, disk }: GaugeProps) {
       }
     >
       {isMobile ? (
-        <div className="flex cursor-pointer flex-col justify-between rounded-xl bg-bg-subtle px-3 py-2.5">
+        <div className="flex cursor-pointer flex-col justify-between rounded-[20px] bg-bg-subtle px-3 py-2.5 ring-1 ring-border-default/60">
           <Flex vertical>
             <span className="truncate font-medium">{title}</span>
             {noteText}
@@ -218,7 +225,7 @@ function Gauge({ title, percent, note, items, top, disk }: GaugeProps) {
       ) : (
         <Flex
           align="center"
-          className="min-w-0 cursor-pointer justify-center gap-4 rounded-xl bg-bg-subtle px-2 py-[clamp(0.5rem,calc(4vh-1.25rem),1.625rem)] transition-colors hover:bg-brand-subtle lg:max-xl:gap-2"
+          className="min-w-0 cursor-pointer justify-center gap-4 rounded-[20px] bg-bg-subtle px-2 py-[clamp(0.5rem,calc(4vh-1.25rem),1.625rem)] ring-1 ring-border-default/55 transition-all hover:bg-bg-elevated hover:shadow-pill lg:max-xl:gap-2"
         >
           <Progress type="circle" size={px(60)} strokeWidth={8} {...progress} />
           <Flex vertical className="min-w-0 gap-1 xl:min-w-26">

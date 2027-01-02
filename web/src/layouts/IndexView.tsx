@@ -66,7 +66,7 @@ export default function IndexView() {
         <Layout.Header
           className={clsx(
             'flex items-center bg-bg-elevated',
-            isMobile ? 'border-b border-border-default px-2' : 'rounded-2xl px-3 shadow-sm',
+            isMobile ? 'border-b border-border-default px-2' : 'rounded-full px-2.5 shadow-sm',
           )}
         >
           <AppHeader headingRef={mergeHeader ? setSlot : undefined} />

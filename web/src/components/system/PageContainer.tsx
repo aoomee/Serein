@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 
 import { useResponsive } from '@/hooks/useResponsive'
 
+import { tabItem } from './tabItem'
+
 interface PageTab {
   key: string
   label: ReactNode
@@ -56,7 +58,11 @@ export default function PageContainer({
           onTabChange={onTabChange}
           tabBarExtraContent={tabExtra && <div className="ms-3">{tabExtra}</div>}
           // 缺省为悬停展开，触屏选中后不会收起
-          tabProps={{ more: { trigger: ['click'] }, tabBarGutter: isMobile ? 16 : undefined }}
+          tabProps={{
+            type: 'card',
+            more: { trigger: ['click'] },
+            classNames: { header: 'm-0 pt-2.5 pb-1 before:border-none', item: tabItem },
+          }}
           className={flex ? 'flex min-h-0 flex-1 flex-col' : 'flex-auto shrink-0'}
           classNames={{
             header: 'md:px-4',

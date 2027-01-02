@@ -52,11 +52,11 @@ export default function SubTabs({
       destroyOnHidden={!keepMounted}
       // 缺省为悬停展开，触屏选中后不会收起
       more={{ trigger: ['click'] }}
-      className={className}
+      className={clsx('serein-pill-tabs', className)}
       classNames={{
         // 手机上放不下时收进“更多”，单个按钮仍与标签同行
         header: 'm-0 min-w-0 flex-auto before:border-none max-md:basis-3/4',
-        item: `${tabItem} not-has-[[aria-selected=true]]:hover:bg-bg-subtle`,
+        item: tabItem,
       }}
       // 右侧内容放在标签栏之外，换行后标签栏仍按整行宽度计算
       renderTabBar={(props, DefaultTabBar) => (

@@ -235,19 +235,33 @@ function Counts() {
   })
 
   const items = [
-    { label: $gettext('Website'), value: data?.website, to: '/website', icon: <GlobalOutlined /> },
+    {
+      label: $gettext('Website'),
+      value: data?.website,
+      to: '/website',
+      icon: <GlobalOutlined />,
+      accent: 'bg-brand-subtle text-brand group-hover:bg-brand group-hover:text-white',
+    },
     {
       label: $gettext('Database'),
       value: data?.database,
       to: '/database',
       icon: <DatabaseOutlined />,
+      accent: 'bg-iris-subtle text-iris group-hover:bg-iris group-hover:text-white',
     },
-    { label: $gettext('Project'), value: data?.project, to: '/project', icon: <ProjectOutlined /> },
+    {
+      label: $gettext('Project'),
+      value: data?.project,
+      to: '/project',
+      icon: <ProjectOutlined />,
+      accent: 'bg-jade-subtle text-jade group-hover:bg-jade group-hover:text-white',
+    },
     {
       label: $gettext('Container'),
       value: data?.container,
       to: '/container',
       icon: <DockerOutlined />,
+      accent: 'bg-sky-subtle text-sky group-hover:bg-sky group-hover:text-white',
     },
     {
       label: $gettext('Scheduled Tasks'),
@@ -255,18 +269,19 @@ function Counts() {
       to: '/task',
       tab: 'cron',
       icon: <ScheduleOutlined />,
+      accent: 'bg-amber-subtle text-amber group-hover:bg-amber group-hover:text-white',
     },
     // 容器引擎未安装时后端返回 -1
   ].filter(({ to, value }) => menus.some(({ path }) => path === to) && (!data || value >= 0))
 
   return (
-    <div className="flex flex-wrap rounded-2xl bg-bg-elevated py-3 shadow-sm empty:hidden md:py-[clamp(0.5rem,calc(6vh-2.375rem),1.25rem)]">
-      {items.map(({ label, value, to, tab, icon }) => (
+    <div className="flex flex-wrap gap-1.5 rounded-[28px] bg-bg-elevated p-2 shadow-sm empty:hidden">
+      {items.map(({ label, value, to, tab, icon, accent }) => (
         <Link
           key={to}
           to={to}
           onClick={() => tab && useTabStore.getState().setView(to, tab)}
-          className="group flex min-w-fit flex-1 items-center justify-center gap-3 border-border-default px-3 not-first:border-s max-lg:text-center max-md:px-0.5 lg:px-4"
+          className="group flex min-w-fit flex-1 items-center justify-center gap-3 rounded-[20px] px-3 py-1.5 transition-all hover:bg-bg-subtle max-lg:text-center max-md:px-1 lg:px-4 md:py-[clamp(0.375rem,calc(4vh-1.5rem),0.875rem)]"
         >
           <div className="min-w-0 max-lg:w-full lg:min-w-14">
             <div className="text-xs font-medium text-text-secondary xl:text-base">{label}</div>
@@ -274,7 +289,9 @@ function Counts() {
               {value ?? '-'}
             </div>
           </div>
-          <span className="order-first flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-subtle text-xl text-brand transition-colors group-hover:bg-brand group-hover:text-white max-lg:hidden">
+          <span
+            className={`order-first flex size-11 shrink-0 items-center justify-center rounded-full text-xl transition-colors max-lg:hidden ${accent}`}
+          >
             {icon}
           </span>
         </Link>

@@ -155,12 +155,16 @@ export default function IndexView() {
           classNames={{ body: 'p-6 md:p-7' }}
         >
           <Flex vertical align="center" gap="small" className="mb-6">
-            <img
-              src={logo && logo !== failedLogo ? logo : logoImg}
-              onError={() => setFailedLogo(logo)}
-              alt={name}
-              className="size-14 rounded-2xl object-contain"
-            />
+            <div className="serein-tray p-1.5">
+              <div className="serein-island flex size-14 items-center justify-center">
+                <img
+                  src={logo && logo !== failedLogo ? logo : logoImg}
+                  onError={() => setFailedLogo(logo)}
+                  alt={name}
+                  className="size-10 rounded-xl object-contain"
+                />
+              </div>
+            </div>
             <Typography.Title level={2} className="m-0 text-center tracking-tight wrap-anywhere">
               {name}
             </Typography.Title>

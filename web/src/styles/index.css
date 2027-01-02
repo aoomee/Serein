@@ -56,6 +56,55 @@
     width: 100%;
   }
 
+  /* 全局分段控件与胶囊标签：凹槽轨道内嵌悬浮白胶囊 */
+  .ant-segmented {
+    box-shadow: var(--shadow-tray);
+  }
+
+  .ant-segmented .ant-segmented-item-selected,
+  .ant-segmented .ant-segmented-thumb {
+    box-shadow: var(--shadow-pill);
+  }
+
+  /* 单行输入框与选择器采用柔和胶囊风格，多行文本域保留圆角矩形 */
+  .ant-input-outlined:not(textarea),
+  .ant-input-affix-wrapper-outlined,
+  .ant-input-number-outlined,
+  .ant-select-outlined {
+    border-color: color-mix(in srgb, var(--color-border-default) 78%, transparent);
+    border-radius: var(--radius-full);
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+
+    &:hover {
+      border-color: var(--color-border-strong);
+    }
+
+    &:focus,
+    &:focus-within {
+      border-color: var(--color-brand);
+    }
+  }
+
+  .ant-select-outlined .ant-select-selector {
+    border-color: color-mix(in srgb, var(--color-border-default) 78%, transparent) !important;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .ant-select-outlined:hover .ant-select-selector {
+    border-color: var(--color-border-strong) !important;
+  }
+
+  .ant-select-focused.ant-select-outlined .ant-select-selector {
+    border-color: var(--color-brand) !important;
+    background-color: var(--color-bg-elevated) !important;
+  }
+
   /* 卡片与弹层 */
   .ant-card {
     border-radius: var(--radius-2xl);
@@ -63,6 +112,45 @@
 
   .ant-card-head {
     border-bottom-color: transparent;
+  }
+
+  /* PageContainer 顶层标签栏采用嵌套胶囊轨道 */
+  .ant-card-head-tabs.ant-tabs-card {
+    & > .ant-tabs-nav {
+      margin-bottom: 0;
+
+      &::before {
+        border-bottom: none;
+      }
+
+      .ant-tabs-nav-list {
+        padding: 0.25rem;
+        border-radius: var(--radius-full);
+        background-color: var(--color-bg-tray);
+        box-shadow: var(--shadow-tray);
+      }
+
+      .ant-tabs-tab {
+        margin: 0 !important;
+        border: none !important;
+        border-radius: var(--radius-full) !important;
+        background: transparent !important;
+        transition:
+          background-color 0.18s ease,
+          color 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+
+      .ant-tabs-tab:not(.ant-tabs-tab-active):hover {
+        color: var(--color-text-primary);
+        background-color: color-mix(in srgb, var(--color-bg-elevated) 55%, transparent) !important;
+      }
+
+      .ant-tabs-tab-active {
+        background-color: var(--color-bg-elevated) !important;
+        box-shadow: var(--shadow-pill);
+      }
+    }
   }
 
   @media (min-width: 1024px) and (max-height: 850px) {
@@ -77,7 +165,7 @@
 
   .ant-modal-mask,
   .ant-drawer-mask {
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
   }
 
   .ant-modal .ant-modal-container {
@@ -88,6 +176,7 @@
   .ant-dropdown .ant-dropdown-menu,
   .ant-select-dropdown {
     border-radius: var(--radius-xl);
+    padding: 0.375rem;
   }
 
   .ant-descriptions-view {
@@ -105,6 +194,10 @@
     align-items: center;
   }
 
+  .ant-layout-sider .ant-menu-item-selected {
+    box-shadow: var(--shadow-brand);
+  }
+
   .ant-layout-sider .ant-menu-inline-collapsed .ant-menu-item {
     justify-content: center;
     padding-inline: 0;
@@ -116,7 +209,7 @@
   }
 
   .dark .ant-switch.ant-switch-checked .ant-switch-handle::before {
-    background-color: #111114;
+    background-color: #101726;
   }
 
   /* 触屏上扩大小控件的点击区 */
@@ -174,5 +267,72 @@
 
   &:hover {
     scrollbar-color: var(--color-border-strong) transparent;
+  }
+}
+
+/* 嵌套悬浮胶囊：柔和凹槽轨道 + 纯白悬浮岛 + 圆形触感按钮 + 胶囊标签栏 */
+@utility serein-tray {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-tray);
+  box-shadow: var(--shadow-tray);
+}
+
+@utility serein-island {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-elevated);
+  box-shadow: var(--shadow-pill);
+}
+
+@utility serein-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-tray);
+  }
+}
+
+@utility serein-pill-tabs {
+  & > .ant-tabs-nav .ant-tabs-nav-list {
+    padding: 0.25rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-tray);
+    box-shadow: var(--shadow-tray);
+  }
+
+  & > .ant-tabs-nav .ant-tabs-tab {
+    margin: 0 !important;
+    border: none !important;
+    border-radius: var(--radius-full) !important;
+    background: transparent !important;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  & > .ant-tabs-nav .ant-tabs-tab:not(.ant-tabs-tab-active):hover {
+    color: var(--color-text-primary);
+    background-color: color-mix(in srgb, var(--color-bg-elevated) 55%, transparent) !important;
+  }
+
+  & > .ant-tabs-nav .ant-tabs-tab-active {
+    background-color: var(--color-bg-elevated) !important;
+    box-shadow: var(--shadow-pill);
   }
 }

@@ -58,7 +58,12 @@ export default function StickyNote() {
       title={$gettext('Sticky Note')}
       content={<NoteEditor />}
     >
-      <Button type="text" size="large" icon={<FormOutlined />} title={$gettext('Sticky Note')} />
+      <Button
+        type="text"
+        className="serein-icon-btn"
+        icon={<FormOutlined />}
+        title={$gettext('Sticky Note')}
+      />
     </Popover>
   )
 }

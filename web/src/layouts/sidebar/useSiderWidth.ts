@@ -15,7 +15,7 @@ function measure(text: string, font: string) {
 export function useSiderWidth() {
   const px = usePx()
   const menus = useVisibleMenus()
-  const { name, logo } = useThemeStore()
+  const { name } = useThemeStore()
   const { token } = theme.useToken()
 
   const menu = Math.max(
@@ -26,5 +26,5 @@ export function useSiderWidth() {
   const label = measure(name, `${token.fontWeightStrong} ${token.fontSize}px ${token.fontFamily}`)
 
   // 给菜单图标、间距和两侧留边预留空间，长名称和其他语言按实际字宽展开。
-  return Math.ceil(Math.min(px(200), Math.max(px(108), menu + px(64), label + px(logo ? 50 : 24))))
+  return Math.ceil(Math.min(px(212), Math.max(px(120), menu + px(74), label + px(58))))
 }

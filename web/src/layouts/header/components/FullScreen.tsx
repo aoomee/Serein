@@ -10,7 +10,7 @@ export default function FullScreen() {
   return (
     <Button
       type="text"
-      size="large"
+      className="serein-icon-btn"
       icon={isFullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />}
       title={$gettext('Fullscreen Display')}
       onClick={toggleFullscreen}

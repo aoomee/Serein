@@ -33,7 +33,7 @@ export default function SideMenu({ menus, className }: SideMenuProps) {
   return (
     <Menu
       mode="inline"
-      inlineIndent={px(22)}
+      inlineIndent={px(16)}
       className={clsx('border-e-0 bg-transparent before:hidden after:hidden', className)}
       selectedKeys={[parents[pathname.split('/')[1]!] ?? pathname]}
       items={menus.map(({ path, title, icon: Icon }) => ({
@@ -46,7 +46,7 @@ export default function SideMenu({ menus, className }: SideMenuProps) {
           </Link>
         ),
         className:
-          'flex min-w-9 items-center bg-bg-elevated px-3 hover:bg-brand-subtle [&.ant-menu-item-selected]:bg-brand [&.ant-menu-item-selected]:text-text-inverse',
+          'flex min-w-9 items-center bg-transparent px-3 transition-colors hover:bg-bg-tray [&.ant-menu-item-selected]:bg-brand [&.ant-menu-item-selected]:text-text-inverse',
         onMouseEnter: () => preload(path),
       }))}
       onClick={({ key }) => handleClick(key)}

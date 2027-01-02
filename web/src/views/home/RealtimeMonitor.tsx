@@ -130,7 +130,7 @@ export default function RealtimeMonitor({
     tooltip: { trigger: 'axis', valueFormatter: formatSpeed },
     legend: { textStyle: { color: token.colorTextSecondary } },
     animation: false,
-    grid: { top: px(38), right: px(22), left: 0 },
+    grid: { top: px(36), right: px(22), left: 0, bottom: px(6) },
     xAxis: {
       type: 'category',
       boundaryGap: false,
@@ -209,7 +209,7 @@ export default function RealtimeMonitor({
           {metrics.map(({ label, value }) => (
             <div
               key={label}
-              className="flex flex-col items-center justify-center rounded-xl bg-bg-subtle p-2 text-center [&_.ant-statistic-content]:text-base [&_.ant-statistic-content]:font-semibold [&_.ant-statistic-content]:tabular-nums [&_.ant-statistic-title]:text-xs"
+              className="flex flex-col items-center justify-center rounded-[20px] bg-bg-subtle p-2 text-center ring-1 ring-border-default/55 [&_.ant-statistic-content]:text-base [&_.ant-statistic-content]:font-semibold [&_.ant-statistic-content]:tabular-nums [&_.ant-statistic-title]:text-xs"
             >
               <Statistic title={label} value={value ?? '-'} />
             </div>

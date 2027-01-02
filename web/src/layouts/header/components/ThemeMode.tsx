@@ -1,5 +1,6 @@
 import { MoonOutlined, SunOutlined } from '@ant-design/icons'
 import { Button } from 'antd'
+import clsx from 'clsx'
 import type { MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 
@@ -23,7 +24,12 @@ export default function ThemeMode() {
   return (
     <Button
       type="text"
-      size="large"
+      className={clsx(
+        'flex size-8 shrink-0 items-center justify-center rounded-full p-0 transition-colors',
+        darkMode
+          ? 'bg-amber-subtle text-amber hover:bg-amber/20'
+          : 'bg-iris-subtle text-iris hover:bg-iris/15',
+      )}
       icon={darkMode ? <SunOutlined /> : <MoonOutlined />}
       title={$gettext('Switch Theme')}
       onClick={handleClick}

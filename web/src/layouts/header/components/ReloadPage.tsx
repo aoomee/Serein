@@ -10,7 +10,7 @@ export default function ReloadPage() {
   return (
     <Button
       type="text"
-      size="large"
+      className="serein-icon-btn"
       icon={<ReloadOutlined />}
       title={$gettext('Refresh Tab')}
       onClick={reloadTab}

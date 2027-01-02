@@ -102,8 +102,9 @@ export default function TaskStatus() {
         <Button
           color="primary"
           variant="filled"
+          size="small"
           icon={<LoadingOutlined />}
-          className="max-w-60"
+          className="h-7.5 max-w-52 rounded-full px-3"
           classNames={{ content: 'truncate' }}
           title={$gettext('Panel Tasks')}
           onClick={() => show()}
@@ -116,12 +117,12 @@ export default function TaskStatus() {
           count={tasks.length}
           size="small"
           color="var(--ant-color-primary)"
-          offset={[px(-6), px(10)]}
+          offset={[px(-5), px(8)]}
           className="flex"
         >
           <Button
             type="text"
-            size="large"
+            className="serein-icon-btn"
             icon={<ProfileOutlined />}
             title={$gettext('Panel Tasks')}
             onClick={() => show()}

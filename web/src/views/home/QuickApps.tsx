@@ -151,7 +151,7 @@ function AppTile({ slug, name, version }: HomeApp) {
     <Link
       to={`/apps/${slug}`}
       draggable={false}
-      className="group @container flex items-center justify-center rounded-xl bg-bg-subtle py-[clamp(0.5rem,calc(4vh-1.4rem),1.5rem)] ps-2 transition-colors hover:bg-brand-subtle max-md:py-3 lg:max-xl:py-1"
+      className="group @container flex items-center justify-center rounded-[20px] bg-bg-subtle py-[clamp(0.5rem,calc(4vh-1.4rem),1.5rem)] ps-2 ring-1 ring-border-default/55 transition-all hover:bg-bg-elevated hover:shadow-pill max-md:py-3 lg:max-xl:py-1"
     >
       <LocalIcon
         type="app"
